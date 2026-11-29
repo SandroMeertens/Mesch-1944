@@ -28,6 +28,12 @@ header button{pointer-events:auto}
 h1,h2,p{margin:0}
 h1{font:700 clamp(22px,4.7cqh,46px)/1.05 Georgia,serif;text-shadow:0 2px 12px #111}
 #plek{font-size:clamp(13px,2.5cqh,19px);color:var(--muted);text-shadow:0 2px 5px #000;margin-top:3px}
+#onderzoeksvraag{margin-top:clamp(7px,1.3cqh,14px);max-width:min(66cqw,500px);padding:clamp(6px,1.25cqh,11px) clamp(9px,1.9cqw,16px);border:1px solid #e6d7a477;border-left:3px solid #e6d7a4;border-radius:8px;background:#1a221be5;color:#fff4d8;font-size:clamp(12px,2.05cqh,18px);font-weight:650;line-height:1.28;text-shadow:0 1px 3px #000}
+#onderzoeksvraag strong{color:#e9d8a2;font-size:.81em;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:3px}
+#eindkaart .eind-vergelijk{max-width:680px;color:#f1e8d5;font-size:clamp(12px,2.15cqh,18px);line-height:1.3}
+#eindkaart .eind-logboek{max-width:680px;display:grid;gap:2px;color:#f8e4b7;font-size:clamp(12px,2.15cqh,18px);line-height:1.25;font-weight:650}
+#eindkaart .eind-museum{max-width:680px;color:#d9d4c6;font-size:clamp(11px,1.95cqh,16px);line-height:1.28}
+@media(max-height:460px){#eindkaart{gap:clamp(3px,.8cqh,6px)}#eindkaart h2{font-size:clamp(25px,6cqh,38px)}#eindkaart .eind-tekst,#eindkaart .eind-vergelijk,#eindkaart .eind-logboek{font-size:clamp(11px,3cqh,14px)}#eindkaart .eind-museum{font-size:clamp(10px,2.7cqh,12px)}#eindkaart .eind-acties{padding-top:2px}#eindkaart .eind-acties .knop{min-height:33px;padding:4px 10px;font-size:12px}}
 .knop{background:#202118dc;border:1px solid var(--edge);border-radius:999px;min-width:44px;min-height:44px;padding:6px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 2px 14px #18160e44}
 .knop:hover{background:#49442e;border-color:var(--accent)}
 #routes{--route-onder:calc(96% - 72px)}
@@ -240,7 +246,8 @@ main{padding:0}
 <img id="plaat" class="beeld" alt="" decoding="async">
 <div class="schaduw"></div>
 <header>
-<div><h1>Mesch</h1><p id="plek" aria-live="polite" tabindex="-1"></p></div>
+<div><h1>Mesch</h1><p id="plek" aria-live="polite" tabindex="-1"></p>
+<p id="onderzoeksvraag" hidden><strong>Jouw onderzoek</strong>Wat veranderde er voor de inwoners van Mesch toen de bevrijders kwamen?</p></div>
 <div class="kopknoppen">
 <button class="kopknop" id="herstart" type="button" aria-label="Nieuwe ronde" title="Nieuwe ronde">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.7M4 5v6h6"/></svg>
@@ -300,9 +307,15 @@ main{padding:0}
   <div id="eindkaart">
     <p class="eind-kicker">Mesch · 12 september 1944</p>
     <h2 id="eind-titel">Je tocht is voltooid</h2>
-    <p id="eind-uitleg" class="eind-tekst">Je zag Amerikaanse soldaten aankomen, hoorde hoe bewoners moesten schuilen en ontdekte wat de bevrijding voor Jean betekende.</p>
-    <p class="eind-tekst">Mesch was bevrijd. Maar de oorlog was nog niet voorbij en niet heel Nederland was al vrij.</p>
-    <p class="eind-vraag">Welk verhaal uit Mesch zou jij doorvertellen?</p>
+    <p id="eind-uitleg" class="eind-tekst">Mesch werd op 12 september 1944 bevrijd. Maar de oorlog was nog niet voorbij en niet heel Nederland was al vrij.</p>
+    <p class="eind-vraag">Wat veranderde er voor de inwoners toen de bevrijders kwamen?</p>
+    <p class="eind-vergelijk">Vergelijk wat meester Warnier bij de school zag met wat de familie Van Hoven bij het café meemaakte. Wat konden ze zelf waarnemen?</p>
+    <div class="eind-logboek" aria-label="Schrijf in je bestaande logboek">
+      <p>In jullie logboek:</p>
+      <p>Mijn belangrijkste ontdekking over de bevrijding is …</p>
+      <p>Een vraag die ik nog heb, is …</p>
+    </div>
+    <p class="eind-museum">Gebruik twee perspectieven en controleer de bronnen voor jullie bestaande WOII-museum. De schilderingen zijn geen historische foto's.</p>
     <div class="eind-acties">
       <button class="knop eind-primair" id="eind-opnieuw" type="button">Speel opnieuw ↻</button>
       <button class="knop" id="eind-terug" type="button">Terug naar de veldkeuken</button>
@@ -313,7 +326,8 @@ main{padding:0}
 </main>
 <dialog id="over" aria-labelledby="over-titel">
 <h2 id="over-titel">Over deze game</h2>
-<p>Volg de groene pijl om verder te lopen. Met de andere pijl ga je terug. Tik op de persoon bij het tekstballonnetje om een gesprek te openen. Vertel elkaar wat je ontdekt.</p>
+<p>Dit is een interactieve doorontwikkeling van een bestaande praatplaat, geen nieuw lesonderdeel. Onderzoek: wat veranderde er voor de inwoners van Mesch toen de bevrijders kwamen?</p>
+<p>Volg de groene pijl om verder te lopen; met de andere ga je terug. Op vier belangrijke plekken beantwoord je de vragen van een ooggetuige. Op andere plekken kun je vrijwillig verder vragen stellen. Gebruik de antwoorden voor je bestaande logboek en WOII-museum.</p>
 <p>De game speelt rond de bevrijding van Mesch op 12 september 1944. De gesprekken zijn geschreven voor het spel. De schoolmeester is gebaseerd op het verslag van Jef Warnier. De andere rollen zijn samengesteld uit historische bronnen. De schilderingen zijn artistieke reconstructies, geen archieffoto’s: gezichten, gebouwen en precieze locaties kunnen afwijken van de historische werkelijkheid.</p>
 <button class="knop" id="nieuwe-ronde" type="button" hidden>Start een nieuwe lesronde</button>
 <form method="dialog"><button class="knop" autofocus>Sluiten</button></form>
@@ -736,6 +750,7 @@ const spel = document.querySelector("#spel");
 // De onderzoeksvraag verschijnt tijdens de ontmoetingen, niet over de openingsplaat.
 const plaat = document.querySelector("#plaat");
 const plek = document.querySelector("#plek");
+const onderzoeksvraag = document.querySelector("#onderzoeksvraag");
 const routes = document.querySelector("#routes");
 const praat = document.querySelector("#praat");
 const gesprekMelding = document.querySelector("#gesprek-melding");
@@ -771,6 +786,9 @@ let plaats = 0;
 let wissel = 0;
 let schoolVertrek;
 const gesprokenPlekken = new Set();
+// Vier kernontmoetingen volgen de bestaande praatplaat: aankomst, school, café en veldkeuken.
+// Alle overige gesprekken blijven bereikbaar, maar zijn geen verplichte doorklikstappen.
+const kernontmoetingen = new Set([0,schoolBuiten,plekken.findIndex(p => p.stem === "cafeBinnen"),veldkeuken]);
 const gesprokenSleutel = "mesch-gesproken-plekken-v1";
 try {
   const herstel = JSON.parse(window.sessionStorage.getItem(gesprokenSleutel));
@@ -779,10 +797,11 @@ try {
   }
 } catch { /* Zonder opslag werkt de gespreksplicht in deze lesronde gewoon door. */ }
 // Kinderen gaan verder nadat zij een inhoudelijke tegenvraag hebben beantwoord, zonder wachttijd.
-function gesprekNodig(){return Boolean(plekken[plaats]?.stem && !gesprokenPlekken.has(plaats));}
+function gesprekNodig(){return kernontmoetingen.has(plaats) && !gesprokenPlekken.has(plaats);}
 function verversGespreksRoutes(){
   const nodig=gesprekNodig();
   spel.toggleAttribute("data-gesprek-nodig",nodig);
+  onderzoeksvraag.hidden = !(plaats===0 && nodig);
   for(const knop of routes.querySelectorAll("button[data-verder]")){
     knop.toggleAttribute("data-locked",nodig);
     const uitleg="Beantwoord eerst de vraag van de persoon voordat je verderloopt";
