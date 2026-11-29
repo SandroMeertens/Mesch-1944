@@ -261,19 +261,48 @@ try {
     }finally{await page.close();}
   });
 
+  await test("Didactiek: vier kernscènes tonen direct historisch bewijs en herhalen de onderzoeksvraag", async () => {
+    const {page,errors}=await openGame(browser,{width:1366,height:768});
+    try{
+      await antwoordGesprek(page);
+      for(let i=1;i<=13;i++){
+        await page.locator("#routes button[data-heen]").click();
+        if([3,11,13].includes(i)){
+          assert.equal(await page.locator("#onderzoeksvraag").isVisible(),true,
+            "Onderzoeksvraag ontbreekt bij kernontmoeting "+i);
+          await page.locator("#praat").click();
+          const bericht=await page.locator("#antwoord").textContent();
+          if(i===3)assert.match(bericht,/Duitse soldaat met zijn handen omhoog tegenover een Amerikaan/);
+          if(i===11)assert.match(bericht,/verband en scharen/);
+          if(i===13)assert.match(bericht,/Jean Spons herinnerde zich later witbrood, chocolade en koekjes/);
+          await page.locator("#opties .keuze").first().click();
+          await page.locator("#opties .keuze").first().click();
+          await page.locator("#sluit").click();
+          assert.equal(await page.locator("#onderzoeksvraag").isHidden(),true,
+            "De herinnering verdwijnt weer na afronding");
+        }else{
+          assert.equal(await page.locator("#onderzoeksvraag").isHidden(),true,
+            "Onderzoeksvraag mag vrije verkenning niet bedekken");
+        }
+      }
+      await assertNoPageErrors(errors);
+    }finally{await page.close();}
+  });
+
   await test("Kindante: geen nieuw lesonderdeel; de bestaande praatplaat leidt naar het logboek", async () => {
     const {page,errors}=await openGame(browser,{width:1280,height:800});
     try{
       await page.locator("#info").click();
       const leerkracht=await page.locator("#over").textContent();
-      assert.match(leerkracht,/bestaande praatplaat, geen nieuw lesonderdeel/);
+      assert.match(leerkracht,/praatplaatwerkwijze, geen nieuw lesonderdeel/);
+      assert.match(leerkracht,/bezetting in 1940 blijft behouden/);
       assert.match(leerkracht,/bestaande logboek en WOII-museum/);
       await page.locator("#over form button").click();
       await naarVeldkeukenViaKernontmoetingen(page);
       await antwoordGesprek(page);
       await page.getByRole("button",{name:"Rond je tocht af"}).click();
       assert.equal(await page.locator("#eind-logboek").count(),0,"Geen los digitaal werkboek nodig");
-      assert.match(await page.locator(".eind-logboek").textContent(),/Mijn belangrijkste ontdekking.*Een vraag die ik nog heb/s);
+      assert.match(await page.locator(".eind-logboek").textContent(),/Mijn conclusie met een detail van de school én het café.*Een vraag die ik nog heb/s);
       assert.match(await page.locator(".eind-vergelijk").textContent(),/meester Warnier.*familie Van Hoven/);
       await assertNoPageErrors(errors);
     }finally{await page.close();}
@@ -296,10 +325,10 @@ try {
       assert.equal(await page.locator("#eind-titel").textContent(),"Je tocht is voltooid");
       assert.match(await page.locator("#eindkaart").textContent(),/12 september 1944/);
       assert.match(await page.locator("#eindkaart").textContent(),/niet heel Nederland was al vrij/);
-      assert.match(await page.locator("#eindkaart").textContent(),/Mijn belangrijkste ontdekking over de bevrijding is/);
+      assert.match(await page.locator("#eindkaart").textContent(),/Mijn conclusie met een detail van de school én het café is/);
       assert.match(await page.locator("#eindkaart").textContent(),/Een vraag die ik nog heb, is/);
       assert.match(await page.locator("#eindkaart").textContent(),/WOII-museum/);
-      assert.match(await page.locator("#eindkaart").textContent(),/geen historische foto's/);
+      assert.match(await page.locator("#eindkaart").textContent(),/de schilderingen zijn reconstructies/);
       assert.equal(await page.locator("#gesprek").isHidden(),true);
       assert.equal(await page.locator("#routes").evaluate(x=>x.inert),true);
       assert.equal(await page.locator("#eind-opnieuw").isVisible(),true);
