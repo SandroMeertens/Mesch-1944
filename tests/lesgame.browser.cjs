@@ -45,6 +45,16 @@ async function naarVeldkeuken(page){
   }
   await expectPlace(page,"Bij de veldkeuken");
 }
+async function naarVeldkeukenViaKernontmoetingen(page){
+  const verplichteStops=new Set([0,3,11]);
+  for(let i=0;i<13;i++){
+    if(verplichteStops.has(i))await antwoordGesprek(page);
+    else assert.equal(await page.locator("#routes button[data-heen]").getAttribute("data-locked"),null,
+      "Vrij wandelen bij plaat "+i);
+    await page.locator("#routes button[data-heen]").click();
+  }
+  await expectPlace(page,"Bij de veldkeuken");
+}
 async function antwoordGesprek(page) {
   await page.locator("#praat").click();
   await page.locator("#gesprek").waitFor({state:"visible"});
@@ -102,6 +112,8 @@ try {
     const {page,errors}=await openGame(browser,{width:1366,height:768});
     try{
       const verder=page.locator("#routes button[data-heen]");
+      assert.equal(await page.locator("#onderzoeksvraag").isVisible(),true,"Onderzoeksvraag op de eerste praatplaat");
+      assert.match(await page.locator("#onderzoeksvraag").textContent(),/Wat veranderde er voor de inwoners van Mesch/);
       assert.equal(await verder.getAttribute("data-locked"),"");
       await verder.click();
       await page.locator("#gesprek").waitFor({state:"visible"});
@@ -113,14 +125,16 @@ try {
       assert.equal(await verder.getAttribute("data-locked"),"","Eerste keuze telt niet als volledig gesprek");
       await page.locator("#opties .keuze").first().click();
       assert.equal(await verder.getAttribute("data-locked"),null,"Een beantwoorde tegenvraag geeft meteen toegang");
+      assert.equal(await page.locator("#onderzoeksvraag").isHidden(),true,"Onderzoeksvraag verdwijnt na de eerste opdracht");
       await page.locator("#sluit").click();
       await verder.click();
       await expectPlace(page,"Bij de heg");
-      assert.equal(await page.locator("#routes button[data-heen]").getAttribute("data-locked"),"","Per plaat opnieuw praten");
+      assert.equal(await page.locator("#routes button[data-heen]").getAttribute("data-locked"),null,"Bij de heg mag je vrijwillig praten");
       await page.keyboard.press("ArrowRight");
-      await page.locator("#gesprek").waitFor({state:"visible"});
+      await expectPlace(page,"Eerste contact");
+      assert.equal(await page.locator("#gesprek").isHidden(),true,"Vrije scènes openen geen gedwongen gesprek");
+      await page.getByRole("button",{name:"Terug langs de heg"}).click();
       await expectPlace(page,"Bij de heg");
-      await page.locator("#sluit").click();
       await page.getByRole("button",{name:"Dorpsrand",exact:true}).click();
       await expectPlace(page,"Dorpsrand");
       assert.equal(await page.locator("#routes button[data-heen]").getAttribute("data-locked"),null,"Gesprek blijft afgerond bij terugkeren");
@@ -214,6 +228,57 @@ try {
     }finally{await page.close();}
   });
 
+  await test("Kindante: vier kernontmoetingen, tussenplaten blijven vrij verkenbaar", async () => {
+    const {page,errors}=await openGame(browser,{width:1366,height:768});
+    try{
+      assert.equal(await page.locator("#onderzoeksvraag").isVisible(),true);
+      await antwoordGesprek(page);
+      for(let i=0;i<13;i++){
+        await expectPlace(page,[
+          "Dorpsrand","Bij de heg","Eerste contact","Bij de school","Aan de Grijzegraaf",
+          "Tussen de dorpshuizen","De dorpsstraat","Bij de buren","Het dorpshart",
+          "Langs de velden","Voor Café Van Hoven","In Café Van Hoven","In de schuilkelder"
+        ][i]);
+        const verplicht=[3,11].includes(i);
+        const verder=page.locator("#routes button[data-heen]");
+        assert.equal(await verder.getAttribute("data-locked"),verplicht?"":null,
+          "Verkeerde verplichte ontmoeting op positie "+i);
+        if(i===1){
+          await page.locator("#praat").click();
+          await page.locator("#gesprek").waitFor({state:"visible"});
+          await page.locator("#sluit").click();
+          assert.equal(await verder.getAttribute("data-locked"),null,"Vrijwillig gesprek blokkeert de route niet");
+        }
+        if(verplicht)await antwoordGesprek(page);
+        await verder.click();
+      }
+      await expectPlace(page,"Bij de veldkeuken");
+      assert.equal(await page.getByRole("button",{name:"Rond je tocht af"}).getAttribute("data-locked"),"");
+      await antwoordGesprek(page);
+      await page.getByRole("button",{name:"Rond je tocht af"}).click();
+      await page.locator("#eindscherm").waitFor({state:"visible"});
+      await assertNoPageErrors(errors);
+    }finally{await page.close();}
+  });
+
+  await test("Kindante: geen nieuw lesonderdeel; de bestaande praatplaat leidt naar het logboek", async () => {
+    const {page,errors}=await openGame(browser,{width:1280,height:800});
+    try{
+      await page.locator("#info").click();
+      const leerkracht=await page.locator("#over").textContent();
+      assert.match(leerkracht,/bestaande praatplaat, geen nieuw lesonderdeel/);
+      assert.match(leerkracht,/bestaande logboek en WOII-museum/);
+      await page.locator("#over form button").click();
+      await naarVeldkeukenViaKernontmoetingen(page);
+      await antwoordGesprek(page);
+      await page.getByRole("button",{name:"Rond je tocht af"}).click();
+      assert.equal(await page.locator("#eind-logboek").count(),0,"Geen los digitaal werkboek nodig");
+      assert.match(await page.locator(".eind-logboek").textContent(),/Mijn belangrijkste ontdekking.*Een vraag die ik nog heb/s);
+      assert.match(await page.locator(".eind-vergelijk").textContent(),/meester Warnier.*familie Van Hoven/);
+      await assertNoPageErrors(errors);
+    }finally{await page.close();}
+  });
+
   await test("Eindplaat: duidelijke afronding pas na het laatste gesprek", async () => {
     const {page,errors}=await openGame(browser,{width:1366,height:768});
     try{
@@ -231,6 +296,10 @@ try {
       assert.equal(await page.locator("#eind-titel").textContent(),"Je tocht is voltooid");
       assert.match(await page.locator("#eindkaart").textContent(),/12 september 1944/);
       assert.match(await page.locator("#eindkaart").textContent(),/niet heel Nederland was al vrij/);
+      assert.match(await page.locator("#eindkaart").textContent(),/Mijn belangrijkste ontdekking over de bevrijding is/);
+      assert.match(await page.locator("#eindkaart").textContent(),/Een vraag die ik nog heb, is/);
+      assert.match(await page.locator("#eindkaart").textContent(),/WOII-museum/);
+      assert.match(await page.locator("#eindkaart").textContent(),/geen historische foto's/);
       assert.equal(await page.locator("#gesprek").isHidden(),true);
       assert.equal(await page.locator("#routes").evaluate(x=>x.inert),true);
       assert.equal(await page.locator("#eind-opnieuw").isVisible(),true);
