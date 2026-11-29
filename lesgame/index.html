@@ -312,10 +312,10 @@ main{padding:0}
     <p class="eind-vergelijk">Vergelijk wat meester Warnier bij de school zag met wat de familie Van Hoven bij het café meemaakte. Wat konden ze zelf waarnemen?</p>
     <div class="eind-logboek" aria-label="Schrijf in je bestaande logboek">
       <p>In jullie logboek:</p>
-      <p>Mijn belangrijkste ontdekking over de bevrijding is …</p>
+      <p>Mijn conclusie met een detail van de school én het café is …</p>
       <p>Een vraag die ik nog heb, is …</p>
     </div>
-    <p class="eind-museum">Gebruik twee perspectieven en controleer de bronnen voor jullie bestaande WOII-museum. De schilderingen zijn geen historische foto's.</p>
+    <p class="eind-museum">Vertel wat ieder zelf zag of vond. Controleer dit met historische bronnen voor jullie bestaande WOII-museum; de schilderingen zijn reconstructies.</p>
     <div class="eind-acties">
       <button class="knop eind-primair" id="eind-opnieuw" type="button">Speel opnieuw ↻</button>
       <button class="knop" id="eind-terug" type="button">Terug naar de veldkeuken</button>
@@ -326,7 +326,7 @@ main{padding:0}
 </main>
 <dialog id="over" aria-labelledby="over-titel">
 <h2 id="over-titel">Over deze game</h2>
-<p>Dit is een interactieve doorontwikkeling van een bestaande praatplaat, geen nieuw lesonderdeel. Onderzoek: wat veranderde er voor de inwoners van Mesch toen de bevrijders kwamen?</p>
+<p>Dit is een interactieve uitwerking van de Kindante-praatplaatwerkwijze, geen nieuw lesonderdeel. De bestaande praatplaat over de bezetting in 1940 blijft behouden; Mesch laat de bevrijding in 1944 onderzoeken. Onderzoek: wat veranderde er voor de inwoners toen de bevrijders kwamen?</p>
 <p>Volg de groene pijl om verder te lopen; met de andere ga je terug. Op vier belangrijke plekken beantwoord je de vragen van een ooggetuige. Op andere plekken kun je vrijwillig verder vragen stellen. Gebruik de antwoorden voor je bestaande logboek en WOII-museum.</p>
 <p>De game speelt rond de bevrijding van Mesch op 12 september 1944. De gesprekken zijn geschreven voor het spel. De schoolmeester is gebaseerd op het verslag van Jef Warnier. De andere rollen zijn samengesteld uit historische bronnen. De schilderingen zijn artistieke reconstructies, geen archieffoto’s: gezichten, gebouwen en precieze locaties kunnen afwijken van de historische werkelijkheid.</p>
 <button class="knop" id="nieuwe-ronde" type="button" hidden>Start een nieuwe lesronde</button>
@@ -493,7 +493,7 @@ const gesprekken = {
   meester:{
     naam:"De schoolmeester",knop:"de schoolmeester",
     verhaal:[
-      "Ik ben Jef Warnier, de schoolmeester. Mijn gezin woonde bij de school. Toen we buiten schoten hoorden, gingen we naar de kelder.",
+      "Ik ben Jef Warnier, de schoolmeester. Bij de schoten schuilden we in de kelder. Toen het stiller werd, zag ik buiten een Duitse soldaat met zijn handen omhoog tegenover een Amerikaan.",
       "Beneden hoorden we een harde knal. Pas toen het stiller werd, ging ik naar boven. Ik zag een Duitse soldaat met zijn handen omhoog. Er stond een Amerikaan tegenover hem.",
       "Ik ging naar buiten om hem welkom te heten. Ik zag ook Amerikanen door de heg uit de wei komen. Aan de overkant woonde de familie Van Hoven, bij het café.",
       "Toen een Amerikaanse officier mij vroeg de weg te wijzen, reed ik mee in zijn jeep. Later heb ik mijn belevenissen met potlood opgeschreven."
@@ -570,7 +570,7 @@ const gesprekken = {
   cafeBinnen:{
     naam:"Een medewerker van het café",knop:"de cafémedewerker",
     verhaal:[
-      "Kijk naar die doeken. Duitse militairen maakten van dit café een tijdelijke plek om gewonden te verzorgen. De familie schuilde beneden.",
+      "De familie Van Hoven schuilde in de kelder. Boven hadden Duitse militairen een noodhospitaal ingericht. Later vond de familie bij het opruimen verband en scharen.",
       "Toen de Duitsers weg waren, kwam de familie weer boven. In het café lag verband tussen de scharen. Wat kun je uit zo’n vondst afleiden over wat zich boven hun hoofden had afgespeeld?"
     ],
     vraag:"Wat wil je weten over wat hier is gebeurd?",
@@ -672,7 +672,7 @@ const gesprekken = {
   veldkeuken:{
     naam:"Het verhaal van Jean",knop:"het verhaal van Jean Spons",label:"Lees het verhaal van Jean Spons",
     verhaal:[
-      "De eerste soldaten trokken verder. De volgende dag sloeg een andere groep Amerikaanse soldaten haar kamp op bij Mesch. Ze hadden een veldkeuken waar ze buiten konden koken.",
+      "Na de bevrijding kwam er bij Mesch een Amerikaanse veldkeuken. De vijfjarige Jean Spons herinnerde zich later witbrood, chocolade en koekjes. Kort daarvoor schuilde hij nog met zijn gezin.",
       "Jean Spons was vijf jaar toen hij de bevrijding meemaakte. Jaren later herinnerde hij zich het witbrood, de chocolade en de koekjes bij de veldkeuken. Kort daarvoor had hij nog met zijn gezin geschuild."
     ],
     vraag:"Welk deel van Jeans verhaal wil je verder onderzoeken?",
@@ -801,7 +801,8 @@ function gesprekNodig(){return kernontmoetingen.has(plaats) && !gesprokenPlekken
 function verversGespreksRoutes(){
   const nodig=gesprekNodig();
   spel.toggleAttribute("data-gesprek-nodig",nodig);
-  onderzoeksvraag.hidden = !(plaats===0 && nodig);
+  // Herhaal de onderzoeksvraag bij de vier kernontmoetingen; geen extra scherm of les.
+  onderzoeksvraag.hidden = !(kernontmoetingen.has(plaats) && nodig);
   for(const knop of routes.querySelectorAll("button[data-verder]")){
     knop.toggleAttribute("data-locked",nodig);
     const uitleg="Beantwoord eerst de vraag van de persoon voordat je verderloopt";
