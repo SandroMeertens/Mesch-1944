@@ -270,12 +270,40 @@ const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
 const dialogue=$("#dialogue"),portrait=$("#portrait"),role=$("#role"),personname=$("#personname"),story=$("#story"),choices=$("#choices"),close=$("#close");
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
+const STORAGE_KEY="dodendraad-spelroute-v2";
+function saveProgress(){
+ try{
+  sessionStorage.setItem(STORAGE_KEY,JSON.stringify({
+   current,history,completed:[...completed],bekeken:[...bekeken],
+   branch,evidence,pendingNext,currentChoice,earlierPerspective
+  }));
+ }catch(e){/* De geschiedeniswereld blijft zonder opslag speelbaar. */}
+}
+function restoreProgress(){
+ try{
+  const raw=sessionStorage.getItem(STORAGE_KEY);
+  if(!raw)return false;
+  const saved=JSON.parse(raw);
+  if(!saved||!byId.has(saved.current)||!Array.isArray(saved.history)||
+  saved.history.some(item=>!byId.has(item.id)||!item.choice||!byId.has(item.choice.next))||
+  !Array.isArray(saved.completed)||!Array.isArray(saved.bekeken)||!Array.isArray(saved.evidence))return false;
+  current=saved.current;history=saved.history;
+  completed=new Set(saved.completed.filter(id=>byId.has(id)));
+  bekeken.clear();saved.bekeken.filter(id=>byId.has(id)).forEach(id=>bekeken.add(id));
+  branch=["vluchteling","grensgezin","bewaking","atlas"].includes(saved.branch)?saved.branch:null;
+  evidence=saved.evidence.filter(x=>typeof x==="string").slice(0,30);
+  pendingNext=byId.has(saved.pendingNext)||saved.pendingNext==="einde"?saved.pendingNext:null;
+  currentChoice=saved.currentChoice||null;
+  earlierPerspective=saved.earlierPerspective&&typeof saved.earlierPerspective.name==="string"?saved.earlierPerspective:null;
+  return history.length>0||completed.size>0||bekeken.size>0;
+ }catch(e){return false}
+}
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice=entry;branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 if(entry.thread&&!branch)branch=entry.thread;
-remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
+remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 // Landschapslagen voor een rijkere, geschilderd-ogende wereld op elk schermformaat.
 // Alle bouwmassa's, bomen en sporen zijn illustratief; geen exacte historische geografie.
@@ -494,6 +522,7 @@ const done=completed.has(current);
 next.textContent=pendingNext==="einde"?"Bekijk jouw verhaal →":done?"→ "+(byId.get(pendingNext)?.place||"Verder"):"Kies jouw vervolg →";
 talk.toggleAttribute("data-required",!done);talk.textContent=done?"◉ Bekijk gesprek":"◉ Maak een keuze";
 mission.hidden=done;note.hidden=true;
+saveProgress();
 }
 function showNote(msg){note.textContent=msg;note.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{note.hidden=true},2500)}
 function showConversation(){
@@ -583,6 +612,11 @@ if(keepEarlier)earlierPerspective={name:branchName(),clue:evidence[0]||"Je hebt 
 else earlierPerspective=null;
 current="start";history=[];completed.clear();bekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
+const hasSavedJourney=restoreProgress();
+if(hasSavedJourney){
+ $("#start").textContent="Hervat jouw verhaal →";
+ $("#intro .panel small").textContent="Je eerdere keuzes en aanwijzingen zijn op deze tablet of computer tijdens deze browsersessie bewaard. Je kunt later in de game opnieuw beginnen.";
+}
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
 $("#intro-landscape").innerHTML=hills(byId.get("start"));
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
@@ -601,7 +635,7 @@ $("#looksave").onclick=()=>{
  bekeken.add(current);$("#lookpanel").hidden=true;
  $("#clue-count").textContent=String(evidence.length+bekeken.size);
  $("#lookpoint").textContent="✓ Detail bekeken";$("#lookpoint").dataset.observed="";
- $("#lookpoint").focus({preventScroll:true});
+ saveProgress();$("#lookpoint").focus({preventScroll:true});
 };
 $("#dossier-toggle").onclick=()=>{
  delete $("#dossier").dataset.check;$("#bronstart").textContent="Controleer een bron";
