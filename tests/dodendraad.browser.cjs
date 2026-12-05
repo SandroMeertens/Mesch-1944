@@ -683,6 +683,48 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Zes locaties zijn visueel en ruimtelijk geen herhaling van dezelfde grensweg",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const artworks=await page.evaluate(()=>{
+    const ids=["opvang","bevel","gevaar","atlaskade","atlasboot","slot"];
+    return ids.map(id=>({id,content:hills(byId.get(id)),useSpecial:andereWereldSVG(byId.get(id)).length>1800}));
+   });
+   assert.equal(new Set(artworks.map(a=>a.content)).size,6);
+   assert.ok(artworks.every(a=>a.useSpecial),JSON.stringify(artworks.map(({id,useSpecial})=>({id,useSpecial}))));
+   const find=id=>artworks.find(x=>x.id===id).content;
+   assert.match(find("opvang"),/id="wall"/);
+   assert.match(find("bevel"),/id="glow"/);
+   assert.match(find("gevaar"),/id="stone"/);
+   assert.match(find("atlaskade"),/id="riverNight"/);
+   assert.match(find("atlasboot"),/id="riverNight"/);
+   assert.match(find("slot"),/id="after"/);
+   for(const id of ["opvang","slot"])assert.doesNotMatch(find(id),/HOCHSPANNUNG|ACHTUNG|LEBENSGEFAHR/);
+   assert.notEqual(find("atlasboot"),find("atlaskade"));
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Zes unieke speellocaties passen op telefoon, iPad en digibord",async()=>{
+  const ids=["opvang","bevel","gevaar","atlaskade","atlasboot","slot"];
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    for(const id of ids){
+     const result=await page.evaluate(id=>{
+      current=id;history=[];completed.clear();pendingNext=null;currentChoice=null;
+      render();
+      const art=document.querySelector("#sceneart svg").getBoundingClientRect();
+      const root=document.documentElement;
+      return{svg:document.querySelector("#sceneart svg")!==null,art:{top:art.top,bottom:art.bottom,left:art.left,right:art.right},w:root.scrollWidth,h:root.scrollHeight,vw:innerWidth,vh:innerHeight};
+     },id);
+     assert.equal(result.svg,true,JSON.stringify({id,viewport,result}));
+     assert.ok(result.w<=result.vw+2&&result.h<=result.vh+2,JSON.stringify({id,viewport,result}));
+     assert.ok(result.art.top>=-2&&result.art.bottom<=viewport.height+2&&result.art.left>=-2&&result.art.right<=viewport.width+2,JSON.stringify({id,viewport,result}));
+    }
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
