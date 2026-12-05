@@ -23,13 +23,13 @@ async function pick(page,index=0){
 (async()=>{
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 try{
- await test("Keuzemoment aan de grens: drie verschillende verhaallijnen",async()=>{
-  for(const [index,name,location] of [[0,"De vluchteling","De weg naar Nederland"],[1,"Het grensgezin","De boerderij aan de grens"],[2,"De grensbewaking","Bij het wachthuis"]]){
+ await test("Keuzemoment aan de grens: vier verschillende verhaallijnen",async()=>{
+  for(const [index,name,location] of [[0,"De vluchteling","De weg naar Nederland"],[1,"Het grensgezin","De boerderij aan de grens"],[2,"De grensbewaking","Bij het wachthuis"],[3,"De Atlas V","Bij de Maas"]]){
    const {page,errors}=await open(browser);
    try{
     assert.equal(await page.locator("#choices .action").count(),0);
     await page.locator("#talk").click();
-    assert.equal(await page.locator("#choices .action").count(),3);
+    assert.equal(await page.locator("#choices .action").count(),4);
     await page.locator("#choices .action").nth(index).click();
     await page.locator("#choices .action.primary").click();
     assert.equal(await page.locator("#place").textContent(),location);
@@ -82,6 +82,48 @@ try{
    await pick(page,2);assert.equal(await page.locator("#place").textContent(),"Bij het wachthuis");
    assert.match(await page.locator("#chapter").textContent(),/De grensbewaking/);
    await pick(page,1);assert.equal(await page.locator("#place").textContent(),"De elektrische draad");
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Atlas V: twee verschillende perspectieven en historisch brononderscheid",async()=>{
+  for(const [choice,location] of [[0,"Aan boord van de Atlas V"],[1,"Aan de Nederlandse oever"]]){
+   const {page,errors}=await open(browser);
+   try{
+    await pick(page,3);
+    assert.equal(await page.locator("#place").textContent(),"Bij de Maas");
+    assert.equal(await page.locator("#clue-count").textContent(),"1");
+    await page.locator("#dossier-toggle").click();
+    assert.match(await page.locator("#clues").textContent(),/januari 1917/);
+    await page.locator("#dossier-close").click();
+    await pick(page,choice);
+    assert.equal(await page.locator("#place").textContent(),location);
+    await pick(page,0);await pick(page,0);
+    assert.equal(await page.locator("#outro").isVisible(),true);
+    assert.match(await page.locator("#endtitle").textContent(),/Atlas V/);
+    assert.match(await page.locator("#reflection").textContent(),/januari 1917/);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Teruglopen na samenkomst laat een andere tak kiezen zonder oude aanwijzingen",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,0);await pick(page,0);
+   assert.equal(await page.locator("#place").textContent(),"De opvangplaats");
+   await pick(page,0);
+   assert.equal(await page.locator("#place").textContent(),"Bij de grens na de oorlog");
+   await page.locator("#back").click();
+   assert.equal(await page.locator("#place").textContent(),"De opvangplaats");
+   await page.locator("#back").click();
+   assert.equal(await page.locator("#place").textContent(),"De weg naar Nederland");
+   await pick(page,1);
+   assert.equal(await page.locator("#place").textContent(),"Aan de overkant");
+   await page.locator("#dossier-toggle").click();
+   const clues=await page.locator("#clues").textContent();
+   assert.doesNotMatch(clues,/Vluchtelingen hadden onderdak en hulp nodig/);
+   await page.locator("#dossier-close").click();
+   await pick(page,0);await pick(page,0);
+   assert.equal(await page.locator("#outro").isVisible(),true);
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
