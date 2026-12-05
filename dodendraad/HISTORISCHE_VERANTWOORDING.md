@@ -57,6 +57,12 @@ Leerlingen kunnen nu vier routes kiezen: vluchteling, grensgezin, grensbewaking 
 
 ## Verder te verbeteren
 
-1. **Eigen hoog-res historische schilderingen** per scène en gezicht, gebaseerd op geverifieerde locaties en archieffoto's. De huidige illustraties zijn schematisch; de recent gemaakte olieverfconceptillustratie is nog niet als gehoste gameafbeelding ingebouwd.
+1. **Eigen hoog-res historische schilderingen** per scène en gezicht, gebaseerd op geverifieerde locaties en archieffoto's. Naast de schematische SVG-scènes is inmiddels één compacte olieverfschildering van 640 × 360 pixels in een scène vanaf 1915 ingebouwd, met een SVG-terugval voor oudere browsers. Die eerste laag-res versie is nog niet geschikt als definitieve hoog-res panoramaplaat.
 2. **Lokale bronkaarten** met daadwerkelijk gedocumenteerde foto's/kaarten, nadat digitale kopieën, exacte dateringen, locatietoeschrijving en publicatierechten zijn gecontroleerd.
 3. **Praktijktest met leerlingen**: kunnen zij na één of twee routes in het bestaande logboek onderscheid maken tussen waarneming, militair belang en historische conclusie?
+
+## Aansluiting met de lesopening (december 2026)
+
+De game herinnert leerlingen in de introductie aan de **startvraag uit hun eigen les**. Bij de afsluiting en in het gedownloade onderzoekslogboek keren ze naar die vraag terug. Dit voegt **geen verplichte lesinhoud of extra registratie** toe. Zie [KINDANTE_LESBRUG.md](./KINDANTE_LESBRUG.md) voor de praktische onderwijskoppeling.
+
+De exacte inhoud van de gedeelde Google Sites-trigger voor groep 8 is nog niet inhoudelijk geverifieerd. Die trigger betreft een andere, WOII-gerichte onderwijsroute; de Dodendraad in 1914–1918 moet daarmee niet worden verward.
