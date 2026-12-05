@@ -608,6 +608,57 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Echte gecomprimeerde olieverfschildering verschijnt alleen in juiste 1915-scène",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
+   assert.equal(await page.locator("#painting-caption").isHidden(),true);
+   assert.equal(await page.evaluate(()=>schilderijBij(byId.get("start"))),null);
+   assert.equal(await page.evaluate(()=>schilderijBij(byId.get("vlucht"))),null);
+   await pick(page,1);
+   assert.equal(await page.locator("#place").textContent(),"De boerderij aan de grens");
+   const painted=page.locator("#sceneart img.scene-painting");
+   await painted.waitFor({state:"visible"});
+   await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.complete,true);
+   const img=await painted.evaluate(el=>({src:el.getAttribute("src"),width:el.naturalWidth,height:el.naturalHeight,complete:el.complete}));
+   assert.equal(img.src,"assets/dodendraad_1915_schildering_mobile.avif");
+   assert.equal(img.width,640);
+   assert.equal(img.height,360);
+   assert.equal(img.complete,true);
+   assert.equal(await page.locator("#painting-caption").isVisible(),true);
+   assert.match(await page.locator("#painting-caption").textContent(),/geen archieffoto/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Geen AVIF? Dan blijft de oorspronkelijke schilderachtige SVG speelbaar",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await page.route("**/dodendraad/assets/dodendraad_1915_schildering_mobile.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"}));
+   await pick(page,1);
+   await page.waitForFunction(()=>!document.querySelector("#sceneart img.scene-painting"));
+   assert.equal(await page.locator("#sceneart svg").count(),1);
+   assert.equal(await page.locator("#painting-caption").isHidden(),true);
+   assert.equal(await page.locator("#talk").isVisible(),true);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Schildering en gesprek blijven bruikbaar in portret-, iPad- en digibordformaat",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await pick(page,1);
+    assert.equal(await page.locator("#sceneart img.scene-painting").count(),1);
+    await page.locator("#talk").click();
+    assert.equal(await page.locator("#dialogue").isVisible(),true);
+    const layout=await page.evaluate(()=>{
+     const selectors=["#personname","#story","#choices .action:first-child","#choices .action:last-child","#close"];
+     return selectors.map(s=>{const el=document.querySelector(s),r=el.getBoundingClientRect();return{s,hidden:el.hidden,top:r.top,bottom:r.bottom,left:r.left,right:r.right}});
+    });
+    assert.ok(layout.filter(x=>!x.hidden).every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),JSON.stringify({viewport,layout}));
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
