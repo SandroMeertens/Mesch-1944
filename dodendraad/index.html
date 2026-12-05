@@ -26,7 +26,8 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #dossier-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;background:#17251edc;font-weight:650;font-size:clamp(12px,1.35vw,15px)}
 #dossier .panel{width:min(720px,100%)}#clues{display:grid;gap:8px;max-height:min(53vh,430px);overflow:auto;scrollbar-width:thin}
 .clue{padding:10px 12px;border-left:3px solid var(--gold);background:#f9e4b10b;font-size:clamp(13px,1.6vw,18px);line-height:1.35}
-#stage[data-branch="atlas"] #weather{background:radial-gradient(ellipse at 60% 20%,#cbddea42,transparent 58%)}
+#stage[data-branch="atlas"] #weather{background:radial-gradient(ellipse at 60% 20%,#cbddea21,transparent 58%)}
+#stage[data-night="true"] #veil{background:linear-gradient(90deg,#0a1422c7,#1526344b 52%,#0a1420ae),linear-gradient(0deg,#071222df,transparent 25%,transparent 80%,#091525b6)}
 #tijdsprong{position:absolute;z-index:3;top:31%;left:50%;transform:translate(-50%,-50%);pointer-events:none;max-width:min(560px,84vw);padding:11px 20px;background:#1a271cda;border:1px solid #e6d3a275;border-radius:8px;box-shadow:0 6px 25px #000b;font:italic clamp(18px,2.4vw,27px)/1.2 Georgia,serif;text-align:center;color:#fff4d7;text-shadow:0 2px 6px #000;animation:cinematictime 1.5s ease both}
 @keyframes cinematictime{0%{opacity:0;transform:translate(-50%,-42%)}18%,78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%)}}
 #lookpoint{position:absolute;z-index:2;left:var(--look-x,70%);top:var(--look-y,54%);transform:translate(-50%,-50%);border:2px solid #fff1c6;border-radius:99px;background:#1a2e22ee;color:#fff4d8;padding:10px 14px;min-height:44px;box-shadow:0 0 0 7px #f7deb724,0 4px 18px #0009;font-size:clamp(12px,1.3vw,16px);font-weight:750;white-space:nowrap;animation:lookpulse 3s ease-in-out infinite}
@@ -207,15 +208,15 @@ const scenes=[
 {label:"Een historisch verslag van de gevolgen voor burgers",reply:"Zo voeg je menselijke ervaringen toe aan het beeld van de fysieke versperring.",next:"slot",evidence:"Getuigenissen kunnen de gevolgen van de draad voor burgers zichtbaar maken."},
 {label:"Een kaart waarop de versperring is aangegeven",reply:"Zo onderzoek je het verloop van de grensversperring. Een kaart alleen vertelt nog niet hoe mensen zich voelden.",next:"slot",evidence:"Een kaart toont waar iets lag, maar niet alle ervaringen van mensen."}
 ]},
-{id:"atlas",year:"1917",place:"Bij de Maas",sub:"De historische tocht van Atlas V",palette:["#5e7d89","#d4b69a","#58756b"],river:true,wire:true,person:"Een onderzoeker bij de Maas",role:"Historische gebeurtenis: januari 1917",story:"In de nacht van 3 op 4 januari 1917 probeerde de sleepboot Atlas V vanuit Luik via de Maas Nederland te bereiken. Volgens het regionale historische verslag werd het schip beschoten en moest het meerdere hindernissen overwinnen.",ask:"Welk perspectief wil je onderzoeken?",options:[
+{id:"atlas",year:"1917",place:"Bij de Maas",sub:"Nacht van 3 op 4 januari · Atlas V",palette:["#253b49","#5a7482","#263e4d"],river:true,night:true,wire:true,person:"Een onderzoeker bij de Maas",role:"Historische gebeurtenis: januari 1917",story:"In de nacht van 3 op 4 januari 1917 vertrok de sleepboot Atlas V onder leiding van kapitein Jules Hentjens vanuit Luik naar Nederland. Het schip werd beschoten en moest meerdere hindernissen overwinnen. Rond één uur 's nachts legde het in Eijsden aan.",ask:"Welk perspectief wil je onderzoeken?",options:[
 {label:"Volg de opvarenden die veiligheid zochten",reply:"Je kiest het verhaal van de mensen aan boord. Zij konden niet weten hoe hun tocht zou aflopen.",next:"atlasboot",evidence:"De opvarenden waagden een gevaarlijke reis om Nederlands gebied te bereiken."},
 {label:"Volg wat mensen bij Eijsden konden waarnemen",reply:"Je bekijkt dezelfde gebeurtenis vanaf de Nederlandse oever. Dat levert een ander soort bewijs op.",next:"atlaskade",evidence:"Wie aan de Nederlandse oever stond, zag iets anders dan wie aan boord was."}
 ]},
-{id:"atlasboot",year:"1917",place:"Aan boord van de Atlas V",sub:"Een gevaarlijke tocht naar Nederland",palette:["#536878","#b0a399","#506870"],river:true,wire:true,figures:1,person:"Verteller van de Atlas V",role:"Historische reconstructie van een vlucht",story:"De Atlas V werd vanaf de oevers beschoten en moest allerlei hindernissen in de Maas passeren. Het schip wist de versperringen bij de grens te doorbreken en Nederland te bereiken. De afloop kennen wij uit later opgeschreven bronnen.",ask:"Hoe vertel je hierover zonder details te verzinnen?",options:[
+{id:"atlasboot",year:"1917",place:"Aan boord van de Atlas V",sub:"Vlucht onder dekking van de nacht",palette:["#203542","#68818b","#223b48"],river:true,night:true,wire:true,figures:1,person:"Verteller van de Atlas V",role:"Historische reconstructie van een vlucht",story:"De Atlas V werd vanaf de oevers beschoten en moest allerlei hindernissen in de Maas passeren. Het schip wist de versperringen bij de grens te doorbreken en Nederland te bereiken. De afloop kennen wij uit later opgeschreven bronnen.",ask:"Hoe vertel je hierover zonder details te verzinnen?",options:[
 {label:"Ik beschrijf wat de bron over de tocht zegt",reply:"Goed. De schoten, de hindernissen en het bereiken van de grens zijn uit historische verslagen bekend. Wat één opvarende dacht, weten we niet zonder diens eigen getuigenis.",next:"slot",evidence:"Een historisch verslag beschrijft de tocht, maar niet automatisch ieders gedachten."},
 {label:"Ik vergelijk de tocht met de vluchtelingen over land",reply:"Zo zie je dat mensen verschillende routes probeerden. Een elektrische grensversperring beïnvloedde het reizen over land én over het water.",next:"slot",evidence:"De Atlas V laat zien dat het grensgebied ook via de Maas gevaarlijk was."}
 ]},
-{id:"atlaskade",year:"1917",place:"Aan de Nederlandse oever",sub:"Wat kon een getuige zien?",palette:["#647d85","#d2ba9b","#4d685c"],river:true,wire:false,house:true,person:"Een inwoner bij de Maas",role:"Samengesteld burgerperspectief",story:"Stel dat je vanuit Eijsden de rivier ziet. Dan kun je misschien een schip horen of zien. Wat mensen aan boord dachten of onderweg precies meemaakten, weet je vanaf de oever niet. Daar heb je andere bronnen voor nodig.",ask:"Welke bronnen zou jij vergelijken?",options:[
+{id:"atlaskade",year:"1917",place:"Aan de Nederlandse oever",sub:"Eijsden rond één uur ’s nachts",palette:["#293b48","#718991","#263c43"],river:true,night:true,wire:false,house:true,person:"Een inwoner bij de Maas",role:"Samengesteld burgerperspectief",story:"Stel dat je vanuit Eijsden de rivier ziet. Dan kun je misschien een schip horen of zien. Wat mensen aan boord dachten of onderweg precies meemaakten, weet je vanaf de oever niet. Daar heb je andere bronnen voor nodig.",ask:"Welke bronnen zou jij vergelijken?",options:[
 {label:"Een scheepsverslag en een getuigenis van de oever",reply:"Daarmee kun je gebeurtenissen vanaf verschillende plekken vergelijken. Let steeds op wat iemand zelf kon waarnemen.",next:"slot",evidence:"Het perspectief vanaf de oever verschilt van het perspectief aan boord."},
 {label:"Een kaart van de Maas en een historisch verslag",reply:"Een kaart helpt bij de ligging van de grens. Een verslag helpt bij het verloop van de tocht. Geen van beide maakt deze schildering tot een archieffoto.",next:"slot",evidence:"Een historische kaart en een verslag beantwoorden verschillende vragen."}
 ]},
@@ -237,9 +238,9 @@ kind:{label:"Het waarschuwingsbord",body:"De hoogspanning kon dodelijk zijn. De 
 bewaking:{label:"Het wachthuis",body:"De Duitse bezetter bewaakte de grens om bewegingen en contact te beperken. Een militair verslag toont bedoelingen van de bezetter, maar niet alle ervaringen van burgers.",fact:"Militaire documenten laten zien wat de bezetter wilde controleren.",x:74,y:49,source:"https://www.zeeuwseankers.nl/verhaal/de-doodendraad"},
 bevel:{label:"De grenspost",body:"Een veelgebruikte uitvoering had drie parallelle hekken, met een elektrische versperring in het midden. De constructie op deze plaat is schematisch; voor de werkelijke plek gebruik je foto's of technische beschrijvingen.",fact:"Een veelgebruikte uitvoering had drie rijen hekwerk, met een elektrische middelste rij.",x:73,y:53,source:"https://www.industriecultuur.be/militair/dodendraad-klinge"},
 gevaar:{label:"De isolatoren",body:"Isolatoren hielpen stroomvoerende draden aan palen te bevestigen. Aan een geschilderde isolator kun je niet afleiden hoeveel spanning er ter plaatse stond.",fact:"Een isolator op een foto kan een technisch detail tonen, maar bewijst niet de exacte spanning.",x:70,y:52,source:"https://www.industriecultuur.be/militair/dodendraad-klinge"},
-atlas:{label:"De Maasroute",body:"In de nacht van 3 op 4 januari 1917 maakte de sleepboot Atlas V de gevaarlijke tocht van Luik naar Nederland. De Maas was ook een vluchtroute.",fact:"Atlas V bereikte via de Maas bij Eijsden de Nederlandse grens in januari 1917.",x:61,y:60,source:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/"},
+atlas:{label:"De Maasroute",body:"In de nacht van 3 op 4 januari 1917 voer de Atlas V onder kapitein Jules Hentjens van Luik naar Eijsden. Volgens de regionale historische bron legde de sleepboot rond één uur ’s nachts aan bij Café du passage d’Eau.",fact:"Atlas V bereikte via de Maas bij Eijsden de Nederlandse grens in januari 1917.",x:61,y:60,source:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/"},
 atlasboot:{label:"De sleepboot",body:"De Atlas V werd tijdens de tocht beschoten en moest hindernissen overwinnen. Het geschilderde schip is geen bewezen portret van de echte Atlas V.",fact:"Het verhaal van Atlas V berust op regionale historische verslagen; de getekende boot is fictief.",x:59,y:63,source:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/"},
-atlaskade:{label:"De Nederlandse oever",body:"Een toeschouwer aan de oever zou niet hetzelfde hebben gezien als de mensen aan boord. Het verschil tussen waarneming en latere reconstructie is belangrijk.",fact:"Een getuigenis vanaf de oever en een scheepsverslag hebben verschillende gezichtspunten.",x:71,y:56,source:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/"},
+atlaskade:{label:"De Nederlandse oever",body:"Rond één uur ’s nachts legde de Atlas V bij Eijsden aan. Een denkbeeldige toeschouwer aan de oever zou niet hetzelfde hebben kunnen waarnemen als de opvarenden. De personagewoorden blijven fictief.",fact:"Een getuigenis vanaf de oever en een scheepsverslag hebben verschillende gezichtspunten.",x:71,y:56,source:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/"},
 slot:{label:"Een grens zonder draad",body:"Na de oorlog verdween de elektrische versperring uit gebruik. De herinnering bleef bewaard in bronnen, verhalen en monumenten.",fact:"Het landschap van na 1918 moet je vergelijken met archiefmateriaal om de versperring te reconstrueren.",x:65,y:58,source:"https://www.eijsdensverleden.nl/projecten/memorial-eijsden-1918-2018/"}
 };
 const bekeken=new Set();
@@ -293,7 +294,7 @@ function skyAtmosphereSVG(s){
   horizon+='<g opacity=".43"><path d="M'+x+' '+(y+38)+'v-58" stroke="#43534a" stroke-width="8"/>'+
   '<ellipse cx="'+x+'" cy="'+(y-35)+'" rx="'+(24+(i%4)*8)+'" ry="'+(30+(i%3)*9)+'" fill="#506556"/></g>';
  }
- return clouds+horizon;
+ return (s.night?'':clouds)+horizon;
 }
 function painterlyForegroundSVG(s){
  const n=scenes.indexOf(s),river=s.river;
@@ -326,9 +327,14 @@ function hills(scene){
 const [sky,light,ground]=scene.palette;
 return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geschilderd landschap aan de grens">'+
 '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient><linearGradient id="soil" x2="0" y2="1"><stop stop-color="'+ground+'"/><stop offset="1" stop-color="#293b2c"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e6c6" stop-opacity=".21"/><stop offset="1" stop-color="#f8e6c6" stop-opacity="0"/></linearGradient></defs>'+
-'<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1270" cy="210" r="115" fill="#f3e5b3" opacity=".27" filter="url(#soft)"/>'+skyAtmosphereSVG(scene)+
+'<rect width="1600" height="900" fill="url(#sky)"/>'+
+(scene.night?'<rect width="1600" height="900" fill="#101e2b" opacity=".32"/>'+
+'<ellipse cx="1060" cy="265" rx="370" ry="100" fill="#b8c5c6" opacity=".09" filter="url(#soft)"/>':
+'<circle cx="1270" cy="210" r="115" fill="#f3e5b3" opacity=".27" filter="url(#soft)"/>')+
+skyAtmosphereSVG(scene)+
 '<path d="M0 460Q250 350 450 423T850 405T1600 390V900H0Z" fill="#889179" opacity=".7"/>'+
-'<path d="M0 520Q370 450 710 515T1600 462V900H0Z" fill="'+ground+'"/><path d="M0 420H1600V680H0Z" fill="url(#haze)"/>'+
+'<path d="M0 520Q370 450 710 515T1600 462V900H0Z" fill="'+ground+'"/>'+
+(scene.night?'<path d="M0 420H1600V680H0Z" fill="#a2c2bf" opacity=".085"/>':'<path d="M0 420H1600V680H0Z" fill="url(#haze)"/>')+
 '<path d="M0 670Q400 520 720 630T1600 560V900H0Z" fill="url(#soil)"/>'+
 '<path d="M610 900L740 600Q815 552 875 600L1110 900Z" fill="#b9a489" opacity=".72"/>'+
 Array.from({length:18},(_,i)=>'<path d="M'+(i*100-55)+' '+(515+(i%4)*19)+'q-15 -60 3 -90q12 40 4 93" fill="none" stroke="#293b29" stroke-width="'+(2+i%3)+'" opacity=".25"/>').join('')+
@@ -339,6 +345,7 @@ Array.from({length:18},(_,i)=>'<path d="M'+(i*100-55)+' '+(515+(i%4)*19)+'q-15 -
 sceneDetailsSVG(scene)+
 painterlyForegroundSVG(scene)+
 '<path d="M0 740Q550 625 1600 745" fill="none" stroke="#e0d1a9" stroke-width="9" opacity=".15"/>'+
+(scene.night?'<rect width="1600" height="900" fill="#0b1930" opacity=".17" pointer-events="none"/>':'')+
 '</svg>';
 }
 // Artistieke reconstructie: ieder spoor heeft een eigen visueel herkenbare omgeving.
@@ -471,6 +478,7 @@ function portraitSVG(idx){
 }
 function render(){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
+$("#stage").dataset.night=s.night?"true":"false";
 $("#stage").dataset.branch=branch||"begin";
 $("#clue-count").textContent=String(evidence.length+bekeken.size);
 const kijk=kijkpunten[s.id];
