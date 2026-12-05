@@ -127,6 +127,22 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Twee verschillende routes leveren een bronvergelijking op in het logboek",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,3);await pick(page,0);await pick(page,1);await pick(page,0);
+   assert.equal(await page.locator("#outro").isVisible(),true);
+   assert.match(await page.locator("#endtitle").textContent(),/Atlas V/);
+   await page.locator("#compare").click();
+   assert.equal(await page.locator("#place").textContent(),"Bij de grensweg");
+   await pick(page,1);await pick(page,1);await pick(page,1);await pick(page,0);
+   assert.equal(await page.locator("#outro").isVisible(),true);
+   const comparison=await page.locator("#reflection").textContent();
+   assert.match(comparison,/eerder onderzocht je De Atlas V/);
+   assert.match(comparison,/Wat verklaart het verschil/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("Geen scrollen op telefoon, iPad en digibord",async()=>{
   for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1920,height:1080}]){
    const {page,errors}=await open(browser,viewport);
