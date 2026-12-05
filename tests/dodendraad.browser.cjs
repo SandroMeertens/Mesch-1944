@@ -409,6 +409,57 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Historische bronnen tonen exacte herkomst en onderscheid met spelreconstructie",async()=>{
+  for(const [route,title,place,incorrect,correct] of [
+   [0,/Belgische vluchtelingen, 1914/,/niet.*Eijsden|niet vastgesteld/i,/alle vluchtelingen kwamen via Eijsden/i,/plaats van de opname is niet vastgesteld/i],
+   [1,/Dodendraad bij Sluis/,/niet.*Eijsden/i,/overal precies hetzelfde/i,/situatie bij Sluis/i],
+   [2,/Dodendraad bij Sluis/,/niet.*Eijsden/i,/overal precies hetzelfde/i,/situatie bij Sluis/i]
+  ]){
+   const {page,errors}=await open(browser);
+   await page.route("https://upload.wikimedia.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL6KQAAAABJRU5ErkJggg==","base64")}));
+   try{
+    assert.equal(await page.locator("#archief-toggle").isHidden(),true);
+    await pick(page,route);
+    assert.equal(await page.locator("#archief-toggle").isVisible(),true);
+    await page.locator("#archief-toggle").click();
+    assert.match(await page.locator("#archive-title").textContent(),title);
+    assert.match(await page.locator("#archive-description").textContent(),place);
+    const href=await page.locator("#archive-source").getAttribute("href");
+    assert.ok(href.startsWith("https://commons.wikimedia.org/wiki/File:"),href);
+    assert.match(await page.locator("#archive-license").textContent(),/publiek domein/);
+    assert.match(await page.locator("#archive-photo").getAttribute("src"),/upload.wikimedia.org/);
+    assert.match(await page.locator("#archive-options .action").nth(1).textContent(),incorrect);
+    await page.locator("#archive-options .action").nth(1).click();
+    assert.match(await page.locator("#archive-feedback").textContent(),/Niet helemaal/);
+    await page.locator("#archive-options .action").first().click();
+    assert.match(await page.locator("#archive-feedback").textContent(),/Goed onderzocht/);
+    assert.match(await page.locator("#archief-toggle").textContent(),/Bron onderzocht/);
+    await page.locator("#archive-close").click();
+    await page.locator("#dossier-toggle").click();
+    assert.match(await page.locator("#clues").textContent(),/foto|vluchtelingenfoto/i);
+    await page.locator("#dossier-close").click();
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Bronnenvenster past zonder scrollen op mobiel, iPad en digibord",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   await page.route("https://upload.wikimedia.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL6KQAAAABJRU5ErkJggg==","base64")}));
+   try{
+    await pick(page,1);
+    await page.locator("#archief-toggle").click();
+    const layout=await page.evaluate(()=>{
+     const selectors=["#archive-title","#archive-description","#archive-question","#archive-options .action:first-child","#archive-options .action:last-child","#archive-source","#archive-license","#archive-close"];
+     return selectors.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return{s,top:r.top,bottom:r.bottom,left:r.left,right:r.right}});
+    });
+    assert.ok(layout.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),JSON.stringify({viewport,layout}));
+    const scroll=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,vw:innerWidth,vh:innerHeight}));
+    assert.ok(scroll.w<=scroll.vw+2&&scroll.h<=scroll.vh+2,JSON.stringify({viewport,scroll}));
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
