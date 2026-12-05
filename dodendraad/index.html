@@ -80,7 +80,7 @@ a{color:#f4d79a}
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
-<section id="intro"><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Ontdek zes plekken en luister naar verschillende stemmen. De gesprekken zijn gebaseerd op historische situaties, maar de personages zijn samengesteld.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
+<section id="intro"><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin of de grensbewaking. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
 <section id="dialogue" role="dialog" aria-modal="true" aria-labelledby="personname" hidden>
 <div id="portrait" aria-hidden="true"></div>
 <div id="chat"><p class="kicker" id="role"></p><h2 id="personname"></h2><p id="story"></p><div id="choices"></div></div>
@@ -95,26 +95,72 @@ a{color:#f4d79a}
 </div></section>
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="abouttitle" hidden><div class="panel">
 <p class="kicker">Voor leerlingen en leerkrachten</p><h2 id="abouttitle">Over deze wereld</h2>
-<p>Dit is een eerste interactieve praatplaat over de Eerste Wereldoorlog, passend bij het Kindante-thema over het neutrale Nederland en de Dodendraad.</p>
+<p>Deze interactieve praatplaat heeft drie verhaallijnen en meerdere keuzes die het vervolg veranderen. De Eerste Wereldoorlog blijft historisch dezelfde gebeurtenis; alleen je onderzoeksroute verandert.</p>
 <p>De grensversperring werd vanaf 1915 aangelegd door de Duitse bezetter langs België en Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
 <p><small>Bronnen voor verdieping: Stichting Eijsdens Verleden, ‘Schampschot’; Stichting Eijsdens Verleden, ‘Vlucht naar de vrijheid’; Industriecultuur.be, ‘Dodendraad’; NPO Kennis, ‘Hoe beleefde Nederland de Eerste Wereldoorlog?’</small></p>
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
 </div></section>
 </main><script>
 "use strict";
+// Elke verhaallijn vertelt een ander, historisch onderbouwd perspectief.
+// De personages zijn samengestelde rollen; keuzes veranderen het onderzoek, niet de feiten.
 const scenes=[
-{year:"1914",place:"Bij de grensweg",sub:"Vóór de elektrische versperring",palette:["#728b88","#c7b394","#667952"],wire:false,house:true,person:"Een grensbewoner",role:"Nederlandse inwoner",story:"Aan deze kant van de grens is Nederland. Wij zijn neutraal gebleven. Aan de andere kant ligt België, waar Duitse troepen zijn binnengevallen. Vroeger liep je gemakkelijker bij elkaar binnen.",ask:"Wat betekent ‘neutraal’ in deze oorlog?",opts:[["Nederland vecht niet als oorlogspartij mee.","Juist. Maar de oorlog heeft ook hier gevolgen voor mensen, handel en de grens."],["Hier merken mensen niets van de oorlog.","Toch merken mensen hier veel: vluchtelingen komen aan en het grensverkeer verandert."]]},
-{year:"1914",place:"Aan de opvangweg",sub:"Mensen zoeken een veilige plek",palette:["#87928c","#b7aba0","#52634d"],wire:false,house:true,figures:1,person:"Een Belgische vluchteling",role:"Burger uit bezet België",story:"Ik ben gevlucht uit België. Hier in Nederland hoop ik een veilige plek te vinden. We hebben spullen moeten achterlaten. Aan de grens ontmoeten we mensen die proberen te helpen.",ask:"Waarom komen mensen naar Nederland?",opts:[["Omdat Nederland niet door Duitsland bezet is.","Dat is een belangrijke reden. Nederland was neutraal en ving vluchtelingen op."],["Omdat de oorlog in België al voorbij is.","Nee. De oorlog en bezetting duren voort; juist daarom vluchten mensen."]]},
-{year:"1915",place:"De nieuwe versperring",sub:"Het landschap verandert",palette:["#7b8b83","#b6a887","#3c5a45"],wire:true,post:true,person:"Een boer aan de grens",role:"Grensbewoner",story:"Kijk naar de houten palen, de isolatoren en de draden. De Duitse bezetter liet deze versperring aanleggen. Er staat gevaarlijke elektrische spanning op. Wat eerst een pad naar de buren was, is nu afgesloten.",ask:"Waarom bouwde de bezetter deze versperring?",opts:[["Om beweging over de grens te controleren.","Precies. De bezetter wilde onder meer vlucht, smokkel en het doorgeven van berichten tegengaan."],["Om de grens voor iedereen veiliger te maken.","De elektrische versperring was juist dodelijk gevaarlijk."]]},
-{year:"1916",place:"De boerderij langs de draad",sub:"Buren raken van elkaar gescheiden",palette:["#718984","#d0bfa1","#506044"],wire:true,house:true,person:"Een meisje uit de grensstreek",role:"Samengesteld kinderperspectief",story:"Ik kan de boerderij aan de overkant zien. Toch kunnen we niet gewoon op bezoek. Mensen die vroeger samenwerkten, kwamen door de afsluiting van elkaar gescheiden te leven.",ask:"Wat laat deze plek zien over het dagelijks leven?",opts:[["Een grens kan mensen van familie en buren scheiden.","Ja. Niet alleen soldaten, maar ook gezinnen en dorpen merkten de gevolgen."],["Alleen militairen hadden last van de draad.","Ook gewone inwoners, boeren en kinderen leefden met de gevolgen."]]},
-{year:"1917",place:"Bij het wachthuis",sub:"Bewaking en gevaar",palette:["#6a7e7f","#a5aa98","#41544b"],wire:true,guard:true,person:"Een grenswacht",role:"Samengesteld Duits militair perspectief",story:"Ik moet deze grensversperring bewaken. De bezetter probeert te verhinderen dat mensen zonder toestemming oversteken of berichten doorgeven. Voor wie de draad nadert, kan het gevaar levensgroot zijn.",ask:"Wat kun je uit het verhaal van een grenswacht afleiden?",opts:[["Hoe de bezetter de grens wilde controleren.","Ja. Maar je hebt ook verhalen van burgers nodig om te begrijpen wat zij meemaakten."],["Hoe alle vluchtelingen zich precies voelden.","Nee. Een grenswacht kan niet namens alle vluchtelingen spreken. Vergelijk verschillende bronnen."]]},
-{year:"1918",place:"Een open grenslandschap",sub:"De oorlog loopt ten einde",palette:["#9ca796","#d3c7a6","#607d53"],wire:false,stumps:true,house:true,person:"Een inwoner na de oorlog",role:"Herinnering aan de draad",story:"De oorlog is voorbij. De draadversperring verdwijnt uit het landschap. Maar de herinneringen blijven. Voor sommige mensen betekende de grens jarenlang angst en verlies.",ask:"Hoe onderzoek je wat de draad voor mensen betekende?",opts:[["Ik vergelijk getuigenissen, foto’s en lokale bronnen.","Goed. Eén beeld laat niet alles zien. Verschillende bronnen geven samen een rijker verhaal."],["Ik gebruik alleen deze geschilderde spelwereld.","De schilderingen zijn reconstructies. Zoek echte bronnen om te controleren wat is gebeurd."]]}
+{id:"start",year:"1914",place:"Bij de grensweg",sub:"Kies wie je gaat volgen",palette:["#728b88","#c7b394","#667952"],wire:false,house:true,person:"Een inwoner van Eijsden",role:"Nederlandse grensbewoner",story:"Aan deze kant van de grens ligt Nederland. Het land blijft neutraal. België wordt bezet door Duitse troepen. Mensen wonen vlak bij elkaar, maar hun ervaringen zijn heel verschillend.",ask:"Welk verhaal wil jij onderzoeken?",options:[
+{label:"Volg iemand die uit België vlucht",reply:"Je kiest het spoor van een vluchteling. Wat betekent veiligheid als je je huis moet verlaten?",next:"vlucht",thread:"vluchteling",evidence:"Nederland bleef neutraal; bezet België niet."},
+{label:"Volg een gezin dat aan de grens woont",reply:"Je onderzoekt hoe een elektrische grensversperring het dagelijks leven van buren veranderde.",next:"familie",thread:"grensgezin",evidence:"De oorlog veranderde de grens, ook zonder Nederlandse deelname aan de gevechten."},
+{label:"Bekijk de grens vanuit de bewaking",reply:"Je onderzoekt waarom de bezetter de grens wilde afsluiten en welke informatie een bewaker wel en niet had.",next:"bewaking",thread:"bewaking",evidence:"De Duitse bezetter wilde bewegingen en contact over de grens controleren."}
+]},
+{id:"vlucht",year:"1914",place:"De weg naar Nederland",sub:"Het verhaal van een vluchteling",palette:["#87928c","#b7aba0","#52634d"],wire:false,figures:1,house:true,person:"Een Belgische vluchteling",role:"Burger uit bezet België",story:"Ik ben gevlucht uit België. Hier hoop ik veiligheid te vinden. Ik heb bijna alles achtergelaten. Niet iedereen uit mijn dorp is meegekomen.",ask:"Welk spoor volg jij nu?",options:[
+{label:"Onderzoek hoe vluchtelingen werden opgevangen",reply:"Je gaat luisteren bij een opvangplek. Niet alleen de reis, ook het aankomen in een vreemd land is deel van dit verhaal.",next:"opvang",evidence:"Vluchtelingen hadden onderdak en hulp nodig."},
+{label:"Onderzoek wat achterblijvers meemaakten",reply:"Je gaat op zoek naar het verhaal van iemand die in bezet België bleef. De grens scheidde verschillende levens.",next:"achterblijvers",evidence:"Dezelfde oorlog werd anders beleefd door wie vertrok en wie bleef."}
+]},
+{id:"opvang",year:"1915",place:"De opvangplaats",sub:"Een nieuw bestaan in Nederland",palette:["#8f9990","#cbb69d","#687550"],wire:false,house:true,figures:1,person:"Een vrijwilliger",role:"Samengesteld hulpverlenersperspectief",story:"Veel vluchtelingen vonden in 1914 tijdelijk onderdak in Nederland. Sommigen konden terug, anderen bleven langer. Een veilige plek betekende nog niet dat hun zorgen voorbij waren.",ask:"Wat neem je mee in je onderzoek?",options:[
+{label:"Vergelijk de hulp met het verlies van thuis",reply:"Je verzamelt twee kanten van hetzelfde verhaal: veiligheid hier en gemis van thuis.",next:"slot",evidence:"Veiligheid in Nederland betekende niet dat het verlies van huis en familie voorbij was."},
+{label:"Vraag hoe je dit uit echte bronnen kunt afleiden",reply:"Gebruik bijvoorbeeld opvangregisters, brieven of historische foto's. Deze samengestelde stem is zelf geen bron.",next:"slot",evidence:"Opvangregisters en brieven kunnen de ervaringen van vluchtelingen aanvullen."}
+]},
+{id:"achterblijvers",year:"1915",place:"Aan de overkant",sub:"De kant van het bezette België",palette:["#667e77","#a89b8c","#455b43"],wire:true,house:true,person:"Een achtergebleven buur",role:"Burger uit bezet België",story:"Ik ben in België gebleven. De Duitse bezetter controleert de grens steeds strenger. Met de elektrische draad wordt een bezoek aan familie aan de overkant gevaarlijk en vaak onmogelijk.",ask:"Welke verandering wil je uitleggen?",options:[
+{label:"Onderzoek waarom families gescheiden raken",reply:"De grens werd afgesloten. Een gewone weg tussen dorpen werd een hindernis met dodelijk gevaar.",next:"slot",evidence:"De versperring maakte contact tussen buren en familie moeilijk en gevaarlijk."},
+{label:"Onderzoek wat de draad niet kan vertellen",reply:"Een foto van de draad toont de versperring, maar niet hoe iedereen zich voelde. Daarvoor heb je meer bronnen nodig.",next:"slot",evidence:"Een foto van de draad bewijst niet hoe iedere grensbewoner zich voelde."}
+]},
+{id:"familie",year:"1915",place:"De boerderij aan de grens",sub:"Het dagelijks leven verandert",palette:["#718984","#d0bfa1","#506044"],wire:true,house:true,person:"Een grensbewoner",role:"Samengesteld gezinsperspectief",story:"Aan de overkant wonen kennissen en familie. Vroeger konden we elkaar bezoeken. Nu staat er een elektrische draadversperring, aangelegd door de Duitse bezetter.",ask:"Welk gezinsverhaal wil je volgen?",options:[
+{label:"Onderzoek het leven van een boer",reply:"Je vraagt wat er met werk, wegen en land gebeurt als een grens wordt afgesloten.",next:"boer",thread:"grensgezin",evidence:"De grens beïnvloedde ook werk en dagelijks verkeer."},
+{label:"Onderzoek het leven van een kind",reply:"Je onderzoekt hoe kinderen een nieuwe, gevaarlijke grens in hun vertrouwde landschap zagen.",next:"kind",thread:"grensgezin",evidence:"Kinderen moesten leren omgaan met een grens die eerder vertrouwd was."}
+]},
+{id:"boer",year:"1916",place:"Het afgesloten landpad",sub:"Werk aan beide kanten van de grens",palette:["#7b8b83","#b6a887","#3c5a45"],wire:true,house:true,person:"Een boer",role:"Samengesteld boerenperspectief",story:"De weg die vroeger over de grens liep, is afgesloten. Het landschap ziet er hetzelfde uit, maar je kunt niet meer zomaar naar de andere kant. Dat raakt het dagelijks werk en de contacten tussen mensen.",ask:"Welk bewijs zou je willen zoeken?",options:[
+{label:"Bekijk oude kaarten en wegen",reply:"Vergelijk historische kaarten van vóór en tijdens de oorlog. Zoek wat er veranderde in de bereikbaarheid.",next:"slot",evidence:"Een vergelijking van historische wegen en kaarten kan de afsluiting zichtbaar maken."},
+{label:"Zoek een verhaal van een grensbewoner",reply:"Een getuigenis kan tonen wat het betekende om niet meer bij je buren te kunnen komen.",next:"slot",evidence:"Een getuigenis kan de menselijke gevolgen van de afsluiting laten zien."}
+]},
+{id:"kind",year:"1916",place:"Bij de waarschuwing",sub:"Een kind ziet de draad",palette:["#788887","#c4b391","#496047"],wire:true,post:true,person:"Een meisje aan de grens",role:"Samengesteld kinderperspectief",story:"Vanuit mijn dorp kan ik de huizen in België nog zien. Maar er staat een waarschuwing bij de draden. De stroom kan dodelijk zijn. We moeten er ver vandaan blijven.",ask:"Hoe leg je aan een ander kind uit wat veranderde?",options:[
+{label:"De grens werd gevaarlijk, ook in vredige velden",reply:"Precies: het landschap bleef vertrouwd, maar de gevaarlijke draad veranderde wat kinderen veilig konden doen.",next:"slot",evidence:"Ook kinderen werden geraakt: de vertrouwde grens werd levensgevaarlijk."},
+{label:"De draad laat zien waarom verhalen belangrijk zijn",reply:"Een foto toont palen en draden. Om te weten hoe een kind die grens beleefde, moet je echte herinneringen zoeken.",next:"slot",evidence:"Schilderingen vertellen niet hoe een werkelijk kind de grens beleefde; daarvoor zijn bronnen nodig."}
+]},
+{id:"bewaking",year:"1915",place:"Bij het wachthuis",sub:"De grens onder controle",palette:["#6a7e7f","#a5aa98","#41544b"],wire:true,guard:true,person:"Een grensbewaker",role:"Samengesteld Duits militair perspectief",story:"De Duitse bezetter bouwde de elektrische grensversperring om het grensverkeer te controleren. Het systeem moest onder meer vlucht, smokkel en het doorgeven van berichten beperken.",ask:"Welk spoor onderzoek je?",options:[
+{label:"Vraag waarom de bezetter de grens afsloot",reply:"Je bekijkt het doel van de maatregel vanuit de bezetter, zonder het gevaar voor burgers uit het oog te verliezen.",next:"bevel",evidence:"De bezetter gebruikte de draad als middel om grensverkeer te controleren."},
+{label:"Onderzoek wat de waarschuwingen betekenden",reply:"Je richt je op de gevaren voor gewone mensen en de vraag wat je op een historische foto wel en niet ziet.",next:"gevaar",evidence:"De draad bracht dodelijk gevaar aan de grens."}
+]},
+{id:"bevel",year:"1917",place:"Het grenscommando",sub:"Waarom werd de draad bewaakt?",palette:["#647c78","#a8ae98","#405447"],wire:true,guard:true,person:"Een bewaker bij de grens",role:"Samengesteld militair perspectief",story:"De bezetter wilde verhinderen dat mensen, goederen en informatie ongecontroleerd de grens passeerden. Maar vanuit een wachthuis weet ik niet wat elk gezin aan de andere kant meemaakt.",ask:"Wat is je conclusie over dit perspectief?",options:[
+{label:"Een bevel vertelt iets over de doelen van de bezetter",reply:"Ja. Zoek daarnaast burgerbronnen om te weten wat de afsluiting voor bewoners betekende.",next:"slot",evidence:"Militaire maatregelen tonen de doelen van de bezetter, niet alle gevolgen voor burgers."},
+{label:"Eén grenswachter kent niet het hele verhaal",reply:"Inderdaad. Vergelijk een militair document met een brief of herinnering van een burger.",next:"slot",evidence:"Militaire en burgerlijke bronnen vullen elkaar aan."}
+]},
+{id:"gevaar",year:"1917",place:"De elektrische draad",sub:"De dreiging is zichtbaar",palette:["#758782","#b1a88b","#475c48"],wire:true,post:true,person:"Een onderzoeker van nu",role:"Historische bronnen vergelijken",story:"De draden stonden onder hoogspanning. Wie ze aanraakte, kon sterven. Een foto kan laten zien hoe de versperring eruitzag. Niet iedereen kon op dezelfde manier vertellen wat er aan de grens gebeurde.",ask:"Welke bron zou je erbij zoeken?",options:[
+{label:"Een historisch verslag van de gevolgen voor burgers",reply:"Zo voeg je menselijke ervaringen toe aan het beeld van de fysieke versperring.",next:"slot",evidence:"Getuigenissen kunnen de gevolgen van de draad voor burgers zichtbaar maken."},
+{label:"Een kaart waarop de versperring is aangegeven",reply:"Zo onderzoek je het verloop van de grensversperring. Een kaart alleen vertelt nog niet hoe mensen zich voelden.",next:"slot",evidence:"Een kaart toont waar iets lag, maar niet alle ervaringen van mensen."}
+]},
+{id:"slot",year:"1918",place:"Bij de grens na de oorlog",sub:"Breng je onderzoek samen",palette:["#9ca796","#d3c7a6","#607d53"],wire:false,stumps:true,house:true,person:"Een historicus",role:"Slot van jouw onderzoek",story:"De Eerste Wereldoorlog is afgelopen. De Dodendraad verdwijnt uit het grenslandschap, maar niet uit alle herinneringen. Jij hebt een van de verhalen gevolgd. Er zijn nog andere perspectieven.",ask:"Wat doe je met jouw onderzoek?",options:[
+{label:"Ik formuleer een conclusie en vergelijk bronnen",reply:"Gebruik wat jouw personages vertelden, maar controleer het met echte historische bronnen. De spelgesprekken zijn reconstructies.",next:"einde",evidence:"Een goede historische conclusie wordt gecontroleerd met bronnen."},
+{label:"Ik wil ontdekken wat een ander perspectief toevoegt",reply:"Je kunt nu afronden en daarna een andere verhaallijn kiezen. Vergelijk wat jij wel en niet te weten kwam.",next:"einde",evidence:"Verschillende perspectieven tonen verschillende kanten van dezelfde geschiedenis."}
+]}
 ];
 const $=s=>document.querySelector(s);
 const backdrop=$("#sceneart"),place=$("#place"),chapter=$("#chapter"),mission=$("#mission");
 const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
 const dialogue=$("#dialogue"),portrait=$("#portrait"),role=$("#role"),personname=$("#personname"),story=$("#story"),choices=$("#choices"),close=$("#close");
-let current=0;let complete=new Set();let dialogueStep=0;let noticeTimer;
+const byId=new Map(scenes.map(scene=>[scene.id,scene]));
+let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, noticeTimer;
+function scene(){return byId.get(current)}
+function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
+function choose(entry){if(entry.thread&&!branch)branch=entry.thread;remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
+function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking"})[branch]||"Jouw onderzoek"}
 function hills(scene){
 const [sky,light,ground]=scene.palette;
 return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geschilderd landschap aan de grens">'+
@@ -148,45 +194,92 @@ const c=colors[idx%colors.length];let hat=idx===4?'<path d="M115 154Q190 100 265
 return '<svg viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="v"><stop stop-color="#d5b68f" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs><rect width="400" height="650" fill="url(#v)"/><path d="M35 650Q45 420 150 415h100Q360 440 380 650" fill="'+c+'"/><path d="M155 377h92v75h-92Z" fill="#b89678"/><ellipse cx="198" cy="281" rx="89" ry="118" fill="#d2af8d"/><path d="M108 253Q105 126 197 130Q286 130 289 245Q265 195 232 197Q150 199 108 253" fill="#3e3a32"/><path d="M144 285h21m68 0h21" stroke="#453c33" stroke-width="5" stroke-linecap="round"/><path d="M186 344q18 11 34 0" fill="none" stroke="#795544" stroke-width="4"/>'+hat+'<path d="M0 599Q180 550 400 611" fill="none" stroke="#ead7ae" stroke-width="4" opacity=".1"/></svg>';
 }
 function render(){
-const s=scenes[current];backdrop.innerHTML=hills(s);backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
-place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+(current+1)+" van "+scenes.length;
-back.disabled=current===0;next.textContent=current===scenes.length-1?"Afronden →":"Verder →";
-const required=!complete.has(current);next.disabled=false;talk.toggleAttribute("data-required",required);talk.textContent=required?"◉ Spreek iemand":"◉ Verder praten";
-mission.hidden=!required;note.hidden=true;
+const s=scene();if(!s)throw Error("Onbekende locatie "+current);
+backdrop.innerHTML=hills(s);backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
+place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName();
+back.disabled=history.length===0;
+const done=completed.has(current);
+next.textContent=pendingNext==="einde"?"Bekijk jouw verhaal →":done?"Volg jouw keuze →":"Kies jouw vervolg →";
+talk.toggleAttribute("data-required",!done);talk.textContent=done?"◉ Bekijk gesprek":"◉ Maak een keuze";
+mission.hidden=done;note.hidden=true;
 }
-function showNote(msg){note.textContent=msg;note.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>note.hidden=true,2300)}
+function showNote(msg){note.textContent=msg;note.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{note.hidden=true},2500)}
 function showConversation(){
-const s=scenes[current];dialogueStep=0;
-portrait.innerHTML=portraitSVG(current);role.textContent=s.role;personname.textContent=s.person;story.textContent=s.story+"\n\n"+s.ask;
-story.style.whiteSpace="pre-line";choices.replaceChildren();close.hidden=true;dialogue.dataset.locked="";
-s.opts.forEach(([label,response],i)=>{
- const btn=document.createElement("button");btn.type="button";btn.className="action";btn.textContent=label;
- btn.onclick=()=>{story.textContent=response+"\n\nWat zou je nog verder willen onderzoeken?";choices.replaceChildren();
- const done=document.createElement("button");done.className="action primary";done.type="button";done.textContent="Ik neem dit mee naar mijn onderzoek →";
- done.onclick=()=>{complete.add(current);hideConversation();render()};choices.append(done);dialogueStep=1;};
- choices.append(btn);
-});
+const s=scene();portrait.innerHTML=portraitSVG(scenes.indexOf(s));role.textContent=s.role;personname.textContent=s.person;
+story.textContent=s.story+"\n\n"+s.ask;story.style.whiteSpace="pre-line";choices.replaceChildren();
+dialogue.dataset.locked="";close.hidden=true;
+const chosen=completed.has(current), entries=s.options;
+if(chosen){
+ story.textContent="Je hebt dit deel onderzocht. Ga verder met jouw gekozen route of bekijk het gesprek nog eens.";
+ const again=document.createElement("button");again.className="action";again.type="button";again.textContent="Lees het verhaal opnieuw";
+ again.onclick=()=>{story.textContent=s.story+"\n\n"+s.ask;choices.replaceChildren();choices.append(...entries.map(makeChoice))};
+ choices.append(again);close.hidden=false;delete dialogue.dataset.locked;
+}else choices.append(...entries.map(makeChoice));
 dialogue.hidden=false;$("#chat").setAttribute("tabindex","-1");$("#chat").focus({preventScroll:true});
+}
+function makeChoice(entry){
+const btn=document.createElement("button");btn.type="button";btn.className="action";btn.textContent=entry.label;
+btn.onclick=()=>{
+ choose(entry);
+ story.textContent=entry.reply;
+ choices.replaceChildren();
+ const done=document.createElement("button");done.className="action primary";done.type="button";
+ done.textContent=entry.next==="einde"?"Bekijk jouw onderzoek →":"Volg dit verhaal →";
+ done.onclick=()=>{hideConversation();forward()};
+ choices.append(done);
+ close.hidden=false;delete dialogue.dataset.locked;
+};
+return btn;
 }
 function hideConversation(){dialogue.hidden=true;close.hidden=true;delete dialogue.dataset.locked;talk.focus({preventScroll:true})}
 function forward(){
-if(!complete.has(current)){showNote("Praat eerst met de persoon op deze plek");showConversation();return}
-if(current===scenes.length-1){$("#outro").hidden=false;$("#restart").focus({preventScroll:true});return}
-current++;render();place.focus({preventScroll:true});
+if(!completed.has(current)){showNote("Maak eerst een keuze in het gesprek");showConversation();return}
+if(pendingNext==="einde"){showEnding();return}
+if(!byId.has(pendingNext)){showNote("Kies eerst welk spoor je volgt");return}
+history.push({id:current,next:pendingNext,branch,evidence:[...evidence]});
+current=pendingNext;pendingNext=null;render();place.focus({preventScroll:true});
 }
-function rewind(){if(current>0){current--;render();place.focus({preventScroll:true})}}
+function rewind(){
+if(!history.length)return;
+const previous=history.pop();
+current=previous.id;
+pendingNext=previous.next;
+branch=previous.branch;
+evidence=previous.evidence;
+render();place.focus({preventScroll:true});
+}
+function showEnding(){
+const lines={
+vluchteling:"Je volgde een vluchteling en ontdekte het verschil tussen veiligheid zoeken en afscheid moeten nemen van thuis.",
+grensgezin:"Je volgde een grensgezin en ontdekte hoe werk, burencontact en het leven van kinderen veranderden.",
+bewaking:"Je onderzocht de grensbewaking en ontdekte waarom de bezetter de grens controleerde én wat zo’n militair perspectief niet vertelt."
+};
+$("#endtitle").textContent=branchName()+": jouw verhaal";
+$("#reflection").innerHTML="";
+for(const paragraph of [
+"Jouw ontdekkingen: "+(lines[branch]||"Je onderzocht de grens tijdens de Eerste Wereldoorlog."),
+"Wat je hebt verzameld: "+evidence.slice(0,4).join(" · "),
+"Logboekvraag: Hoe werd de grens levensgevaarlijk? Gebruik twee concrete details en leg uit wat Nederland en België onderscheidde.",
+"Nieuwe onderzoeksvraag: Wat zou je in een echte historische bron willen controleren?"
+]){
+ const p=document.createElement("p");p.textContent=paragraph;$("#reflection").append(p);
+}
+$("#outro").hidden=false;$("#restart").focus({preventScroll:true});
+}
+function restart(){
+current="start";history=[];completed.clear();branch=null;evidence=[];pendingNext=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
+}
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
-$("#close").onclick=()=>{if(dialogueStep>0)hideConversation()};
-$("#restart").onclick=()=>{complete.clear();current=0;$("#outro").hidden=true;render()};
+$("#close").onclick=hideConversation;
+$("#restart").onclick=restart;
 $("#return").onclick=()=>{$("#outro").hidden=true;place.focus({preventScroll:true})};
 $("#help").onclick=()=>{$("#about").hidden=false;$("#aboutclose").focus({preventScroll:true})};
 $("#aboutclose").onclick=()=>{$("#about").hidden=true;$("#help").focus({preventScroll:true})};
-document.addEventListener("keydown",e=>{
-if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden)return;
-if(!dialogue.hidden)return;
-if(e.key==="ArrowRight"){e.preventDefault();forward()}
-if(e.key==="ArrowLeft"){e.preventDefault();rewind()}
+document.addEventListener("keydown",event=>{
+if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!dialogue.hidden)return;
+if(event.key==="ArrowRight"){event.preventDefault();forward()}
+if(event.key==="ArrowLeft"){event.preventDefault();rewind()}
 });
 render();
 </script></body></html>
