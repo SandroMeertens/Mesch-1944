@@ -15,6 +15,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 #weather:before{content:"";position:absolute;left:2%;right:2%;top:48%;height:28%;border-radius:50%;background:linear-gradient(180deg,transparent 0%,#e0e0c518 35%,#dce4d026 52%,transparent 100%);filter:blur(19px);opacity:.4;animation:drift 18s ease-in-out infinite alternate}
 #stage[data-night="true"] #weather:before{top:48%;height:35%;background:linear-gradient(180deg,transparent,#bdd5dc3d,transparent);filter:blur(13px);opacity:.8}
 #sceneart:after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 15%,#f0d9b40a 30%,transparent 47%);pointer-events:none;animation:shimmer 16s ease-in-out infinite alternate}
+#stage[data-night="true"] .river-ripples{animation:riverflow 8s ease-in-out infinite alternate;transform-origin:center}
+@keyframes riverflow{from{transform:translateX(-1%);opacity:.2}to{transform:translateX(1.6%);opacity:.38}}
 #stage[data-night="true"] #sceneart:after{background:linear-gradient(108deg,transparent 15%,#cbdaf20c 32%,transparent 47%)}
 @keyframes drift{from{transform:translateX(-1%) scale(1)}to{transform:translateX(3%) scale(1.05)}}
 @keyframes shimmer{from{opacity:.42;transform:translateX(-2%)}to{opacity:.8;transform:translateX(2%)}}
@@ -510,7 +512,10 @@ function skyAtmosphereSVG(s){
  let horizon='';
  for(let i=0;i<18;i++){
   const x=i*102-40,y=421+(i%3)*14;
-  horizon+='<g opacity=".43"><path d="M'+x+' '+(y+38)+'v-58" stroke="#43534a" stroke-width="8"/>'+
+  horizon+=s.night?'<g opacity=".48" fill="none" stroke="#37474d" stroke-linecap="round">'+
+  '<path d="M'+x+' '+(y+38)+'v-81" stroke-width="7"/>'+
+  '<path d="M'+x+' '+(y-20)+'l-19-24m19 16 24-31m-24 18-11-9" stroke-width="3"/></g>':
+  '<g opacity=".43"><path d="M'+x+' '+(y+38)+'v-58" stroke="#43534a" stroke-width="8"/>'+
   '<ellipse cx="'+x+'" cy="'+(y-35)+'" rx="'+(24+(i%4)*8)+'" ry="'+(30+(i%3)*9)+'" fill="#506556"/></g>';
  }
  return (s.night?'':clouds)+horizon;
@@ -523,7 +528,8 @@ function painterlyForegroundSVG(s){
   const x=(i*127+13*n*29)%1645-25;
   const y=610+((i*71+n*29)%295);
   const a=18+(i%6)*9;
-  const color=i%3===0?"#d1be85":i%3===1?"#273b2f":"#b9af7e";
+  const color=s.night?(i%3===0?"#748b8e":i%3===1?"#263d45":"#5f7371"):
+  i%3===0?"#d1be85":i%3===1?"#273b2f":"#b9af7e";
   if(!river||x<270||x>1380){
    strokes+='<path d="M'+x+' '+y+'q'+(i%2?7:-6)+' -'+(i%5*7+6)+' '+(a/2)+' -'+(i%6*4+10)+'" '+
    'stroke="'+color+'" stroke-width="'+(2+i%4)+'" stroke-linecap="round" fill="none" opacity="'+(.15+(i%5)*.045)+'"/>';
@@ -534,7 +540,12 @@ function painterlyForegroundSVG(s){
  const leaf=i%4===0?"#6a7150":i%4===1?"#3a4d39":i%4===2?"#7d7954":"#394c38";
  return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(17+i%8*3)+'" ry="'+(9+i%5*4)+'" transform="rotate('+(i*31%100-50)+' '+x+' '+y+')" fill="'+leaf+'" opacity=".87"/>';
  }).join("");
- const tree='<g><path d="M-25 630Q105 434 90 15" fill="none" stroke="#4b4130" stroke-width="80"/>'+
+ const tree=s.night?
+ '<g opacity=".9"><path d="M-25 630Q105 435 90 15" fill="none" stroke="#3b3631" stroke-width="72"/>'+
+ '<path d="M68 215Q200 155 318 67M65 305Q181 264 289 223M46 190Q104 99 222 40" fill="none" stroke="#433e36" stroke-width="27" stroke-linecap="round"/>'+
+ '<g stroke="#514d46" stroke-width="8" stroke-linecap="round" fill="none">'+
+ '<path d="M196 151q22-95 34-118m-36 107 64-35m-47 20-21-46M166 271q33-54 101-83m-110 48-5-70m-64 4 72-79m-79 74-15-58m187-35 48-41"/></g></g>':
+ '<g><path d="M-25 630Q105 434 90 15" fill="none" stroke="#4b4130" stroke-width="80"/>'+
  '<path d="M68 215Q200 155 318 67M65 305Q181 264 289 223M46 190Q104 99 222 40" fill="none" stroke="#504631" stroke-width="31" stroke-linecap="round"/>'+
  '<path d="M5 156Q122 0 323 77Q270 153 89 225Z" fill="#354a37" opacity=".8"/>'+
  canopies+'</g>';
@@ -648,6 +659,9 @@ function sceneDetailsSVG(s){
   return '<g><path d="M-50 600Q360 548 760 612T1660 585V900H-50Z" fill="#64878d"/>'+
   '<path d="M-20 663Q460 615 825 687T1650 648" stroke="#d1d2b5" stroke-width="16" opacity=".29" fill="none"/>'+
   '<path d="M10 768Q470 697 980 762T1670 740" stroke="#d9d5b6" stroke-width="9" opacity=".2" fill="none"/>'+
+  '<g class="river-ripples" fill="none" stroke="#bbcccb" stroke-linecap="round" opacity=".26">'+
+  '<path d="M260 725q82-14 172 0t194 0m260 90q110-18 205 0t173 0" stroke-width="5"/>'+
+  '<path d="M465 787q55-12 118 0m510-66q80-15 162-2" stroke-width="3"/></g>'+
   '<path d="M0 842Q300 790 620 868L100 980H0Z" fill="#394d36"/>'+
   '<path d="M1310 572L1498 550L1550 900L1360 900Z" fill="#496047" opacity=".8"/>'+
   (boat?'<g transform="translate(740 615)"><path d="M-290 63h570l-46 65h-463Z" fill="#343a33" stroke="#9e8a70" stroke-width="6"/>'+
