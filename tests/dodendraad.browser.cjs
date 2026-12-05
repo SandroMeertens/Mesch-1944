@@ -331,6 +331,47 @@ try{
     }finally{await page.close();}
    }
  });
+ await test("Na per ongeluk herladen hervat de gekozen verhaallijn met bewaarde aanwijzingen",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,3);
+   await page.locator("#lookpoint").click();
+   await page.locator("#looksave").click();
+   const name=await page.locator("#place").textContent();
+   assert.equal(name,"Bij de Maas");
+   const before=await page.locator("#clue-count").textContent();
+   assert.equal(before,"2");
+   await page.reload({waitUntil:"domcontentloaded"});
+   assert.equal(await page.locator("#intro").isVisible(),true);
+   assert.match(await page.locator("#start").textContent(),/Hervat jouw verhaal/);
+   await page.locator("#start").click();
+   assert.equal(await page.locator("#place").textContent(),name);
+   assert.equal(await page.locator("#clue-count").textContent(),before);
+   await page.locator("#dossier-toggle").click();
+   assert.match(await page.locator("#clues").textContent(),/Atlas V/);
+   await page.locator("#dossier-close").click();
+   await page.locator("#back").click();
+   await page.reload({waitUntil:"domcontentloaded"});
+   await page.locator("#start").click();
+   assert.equal(await page.locator("#place").textContent(),"Bij de grensweg");
+   await pick(page,1);
+   assert.equal(await page.locator("#place").textContent(),"De boerderij aan de grens");
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Nieuw spel na voltooien verwijdert bewaarde eerdere route",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,0);await pick(page,0);await pick(page,0);await pick(page,0);
+   assert.equal(await page.locator("#outro").isVisible(),true);
+   await page.locator("#restart").click();
+   assert.equal(await page.locator("#place").textContent(),"Bij de grensweg");
+   assert.equal(await page.locator("#clue-count").textContent(),"0");
+   await page.reload({waitUntil:"domcontentloaded"});
+   assert.doesNotMatch(await page.locator("#start").textContent(),/Hervat/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
