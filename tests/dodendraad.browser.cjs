@@ -543,6 +543,59 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Januari 1917 heeft kale bomen bij de Maas, maar geen verzonnen sneeuw",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const art=await page.evaluate(()=>{
+    const zomer=painterlyForegroundSVG(byId.get("vlucht"));
+    const winter=painterlyForegroundSVG(byId.get("atlas"));
+    const horizon=skyAtmosphereSVG(byId.get("atlas"));
+    const river=hills(byId.get("atlasboot"));
+    return{zomer,winter,horizon,river,night:byId.get("atlas").night};
+   });
+   assert.equal(art.night,true);
+   assert.match(art.zomer,/fill="#354a37"/);
+   assert.doesNotMatch(art.winter,/fill="#354a37"/);
+   assert.match(art.winter,/stroke="#3b3631"/);
+   assert.match(art.horizon,/stroke="#37474d"/);
+   assert.match(art.river,/river-ripples/);
+   assert.doesNotMatch(art.river,/snowflake|sneeuwvlok/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Echte bronnen en geschilderde kijkpunten verhogen teller en komen in logboek",async()=>{
+  const {page,errors}=await open(browser);
+  await page.route("https://upload.wikimedia.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL6KQAAAABJRU5ErkJggg==","base64")}));
+  try{
+   await pick(page,1);
+   assert.equal(await page.locator("#clue-count").textContent(),"1");
+   await page.locator("#archief-toggle").click();
+   await page.locator("#archive-options .action").first().click();
+   await page.locator("#archive-close").click();
+   assert.equal(await page.locator("#clue-count").textContent(),"2");
+   await page.locator("#lookpoint").click();
+   await page.locator("#looksave").click();
+   assert.equal(await page.locator("#clue-count").textContent(),"3");
+   const exported=await page.evaluate(()=>logboekText());
+   assert.match(exported,/Authentieke bronnen die ik heb vergeleken:/);
+   assert.match(exported,/commons.wikimedia.org\/wiki\/File:/);
+   assert.match(exported,/Sluis/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Veertien scènes bieden een inhoudelijke vervolgvraag met twee reacties",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const result=await page.evaluate(()=>scenes.map(s=>({
+     id:s.id,prompt:vervolgGesprekken[s.id]?.prompt,
+     counter:vervolgGesprekken[s.id]?.tegenvraag,
+     answerCount:vervolgGesprekken[s.id]?.antwoorden?.length
+   })));
+   assert.equal(result.length,14);
+   assert.ok(result.every(x=>x.prompt?.length>15&&x.counter?.length>15&&x.answerCount===2),JSON.stringify(result));
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
