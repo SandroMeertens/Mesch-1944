@@ -304,7 +304,7 @@ try{
    try{
     await pick(page,route);
     assert.equal(await page.locator("#stage").getAttribute("data-night"),night);
-    if(night){
+    if(night==="true"){
       assert.match(await page.locator("#chapter").textContent(),/Nacht van 3 op 4 januari/);
       await page.locator("#talk").click();
       assert.match(await page.locator("#story").textContent(),/Jules Hentjens/);
