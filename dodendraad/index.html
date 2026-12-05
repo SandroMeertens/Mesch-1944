@@ -473,11 +473,18 @@ slot:{prompt:"Is de hele geschiedenis nu onderzocht?",antwoord:"Nee. Je volgde �
 // Alleen bij een post-1915-scène tonen: vóór 1915 bestond de elektrische draad niet.
 // Voor de overige plekken en zonder AVIF-ondersteuning blijft de SVG-reconstructie.
 const GESCHILDERDE_PLATEN={
- familie:{bestand:"assets/dodendraad_1915_schildering_mobile.avif",jaar:"1915",versie:"eerste mobiele schildering"}
+ familie:{
+  bestand:"assets/dodendraad_1915_schildering_mobile.avif",
+  bestandGroot:"assets/dodendraad_1915_schildering_full.avif",
+  jaar:"1915",versie:"historische olieverf-reconstructie, twee beeldformaten"
+ }
 };
 function schilderijBij(scene){
  const result=GESCHILDERDE_PLATEN[scene.id];
  return result&&Number(scene.year)>=1915?result:null;
+}
+function schilderijBestand(result){
+ return result.bestandGroot&&window.matchMedia("(min-width:800px)").matches?result.bestandGroot:result.bestand;
 }
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
@@ -515,7 +522,7 @@ function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice={...entry,reflectie:null};branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 if(entry.thread&&!branch)branch=entry.thread;
-if(entry.next==="familie"){const preload=new Image();preload.src=GESCHILDERDE_PLATEN.familie.bestand}
+if(entry.next==="familie"){const preload=new Image();preload.src=schilderijBestand(GESCHILDERDE_PLATEN.familie)}
 remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 function werkAanwijzingenBij(){
@@ -828,7 +835,7 @@ if(schilderij){
  plaat.dataset.loading="true";
  plaat.onload=()=>{plaat.dataset.loading="false"};
  plaat.onerror=()=>{plaat.remove();$("#painting-caption").hidden=true};
- plaat.src=schilderij.bestand;
+ plaat.src=schilderijBestand(schilderij);
  backdrop.append(plaat);
 }
 backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
