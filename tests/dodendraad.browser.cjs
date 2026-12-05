@@ -460,6 +460,28 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Archiefknop, titel en dossier overlappen niet op telefoon en iPad",async()=>{
+  for(const viewport of [{width:390,height:844},{width:430,height:932},{width:844,height:390},{width:820,height:1180}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await pick(page,1);
+    const layout=await page.evaluate(()=>{
+     const h=document.querySelector("h1").getBoundingClientRect();
+     const nav=document.querySelector(".top-actions").getBoundingClientRect();
+     return{heading:{left:h.left,top:h.top,right:h.right,bottom:h.bottom},
+      navigation:{left:nav.left,top:nav.top,right:nav.right,bottom:nav.bottom}};
+    });
+    const overlap=layout.heading.left<layout.navigation.right&&layout.heading.right>layout.navigation.left&&
+      layout.heading.top<layout.navigation.bottom&&layout.heading.bottom>layout.navigation.top;
+    assert.equal(overlap,false,JSON.stringify({viewport,layout}));
+    await page.locator("#archief-toggle").click();
+    assert.equal(await page.locator("#archive").isVisible(),true);
+    await page.locator("#archive-close").click();
+    assert.equal(await page.locator("#archive").isHidden(),true);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
