@@ -370,6 +370,7 @@ Array.from({length:18},(_,i)=>'<path d="M'+(i*100-55)+' '+(515+(i%4)*19)+'q-15 -
 (scene.figures?'<g fill="#343d35"><circle cx="980" cy="580" r="16"/><path d="M963 601h34l22 106h-76Z"/><circle cx="1040" cy="585" r="12"/><path d="M1025 600h30l20 85h-70Z"/></g>':'')+
 (scene.wire?wireSVG(scene):'')+
 (scene.stumps?'<g stroke="#574c38" stroke-width="16"><path d="M420 650v-86m260 58v-79m300 100v-85"/></g>':'')+
+sceneVignetteSVG(scene)+
 sceneDetailsSVG(scene)+
 painterlyForegroundSVG(scene)+
 '<path d="M0 740Q550 625 1600 745" fill="none" stroke="#e0d1a9" stroke-width="9" opacity=".15"/>'+
@@ -378,6 +379,77 @@ painterlyForegroundSVG(scene)+
 }
 // Artistieke reconstructie: ieder spoor heeft een eigen visueel herkenbare omgeving.
 // Historische foto's worden nergens geïmiteerd of als bewijs gebruikt.
+// Geënsceneerde omgevingselementen: visueel verschillende kijklocaties in plaats van
+// één herhaald landschap. Geen van deze afgebeelde objecten is een herleidbaar archiefobject.
+function sceneVignetteSVG(s){
+ const id=s.id;
+ const hut=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+
+ '<path d="M-18 25L84 -56 192 25Z" fill="#51483e" stroke="#84705c" stroke-width="5"/>'+
+ '<path d="M4 23h171v149H4Z" fill="#ab9b84" stroke="#776751" stroke-width="4"/>'+
+ '<path d="M28 52h46v59H28Z" fill="#393e34" stroke="#d6c6ab" stroke-width="7"/>'+
+ '<path d="M105 75h46v97h-46Z" fill="#4a4638"/>'+
+ '<path d="M123 88h13v20h-13Z" fill="#aa9772"/>'+
+ '<path d="M96 -53l18 -6 22 17h-38Z" fill="#6b5b4b"/>'+
+ '<path d="M0 173h182" stroke="#dbca9f" stroke-width="7" opacity=".3"/></g>';
+ const bundle=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+
+ '<rect x="-25" y="-35" width="70" height="76" rx="4" fill="#594a37" stroke="#a78d64" stroke-width="5"/>'+
+ '<path d="M-19-20h58m-58 45h58m-18-62v-21h17v21" fill="none" stroke="#d0af78" stroke-width="5"/>'+
+ '<circle cx="-16" cy="39" r="7" fill="#262b24"/><circle cx="36" cy="39" r="7" fill="#262b24"/></g>';
+ const cart=(x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+
+ '<path d="M-140-45h238l-17 73h-204Z" fill="#6f5c45" stroke="#3b342b" stroke-width="7"/>'+
+ '<path d="M-160-76h230v35h-230Z" fill="#8a7656" stroke="#594b39" stroke-width="7"/>'+
+ '<circle cx="-85" cy="57" r="42" fill="#4e493c" stroke="#aa9772" stroke-width="11"/>'+
+ '<circle cx="-85" cy="57" r="12" fill="#d0b592"/>'+
+ '<circle cx="45" cy="57" r="42" fill="#4e493c" stroke="#aa9772" stroke-width="11"/>'+
+ '<circle cx="45" cy="57" r="12" fill="#d0b592"/>'+
+ '<path d="M-85 16v83M-126 57h83M45 16v83M5 57h83" stroke="#c1aa82" stroke-width="5"/></g>';
+ const pin=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
+ '<path d="M0-102v198" stroke="#4d4234" stroke-width="15"/>'+
+ '<path d="M-13-102h140l-14 54H-13Z" fill="#a38d6a" stroke="#514738" stroke-width="5"/>'+
+ '<path d="M-3-88h118M-3-63h118" stroke="#66563d" stroke-width="4" opacity=".38"/></g>';
+ const window=(x,y)=>'<g transform="translate('+x+' '+y+')">'+
+ '<path d="M0 0h215v258H0Z" fill="#8c7c62" stroke="#53483c" stroke-width="12"/>'+
+ '<path d="M17 17h181v220H17Z" fill="#485c52"/>'+
+ '<path d="M107 14v222M17 110h181" stroke="#d6c7a6" stroke-width="13"/>'+
+ '<path d="M30 30h65v68H30Z" fill="#ddd0ae" opacity=".09"/>'+
+ '<path d="M123 132h61v90h-61Z" fill="#f3ddb5" opacity=".11"/>'+
+ '<path d="M-20 240h260" stroke="#9e8b6f" stroke-width="22"/></g>';
+ if(id==="start")return pin(1170,582)+
+ '<path d="M320 770Q800 625 1440 695" fill="none" stroke="#d8c5a0" stroke-width="20" opacity=".22"/>'+
+ '<g opacity=".9"><path d="M400 536l7 200m-42-125h90m-62-31l-55-39" stroke="#5b503d" stroke-width="14"/>'+
+ '<path d="M395 559l120-10" stroke="#d9c7a4" stroke-width="6" opacity=".48"/></g>';
+ if(id==="vlucht")return cart(760,695,.67)+bundle(730,617,.9)+bundle(805,615,.7)+
+ '<g opacity=".7"><path d="M1085 544l45 60m-35-59 40 65" stroke="#4b493c" stroke-width="8"/></g>';
+ if(id==="opvang")return hut(840,465,1.12)+
+ '<g transform="translate(1030 670)"><rect x="-135" y="-14" width="285" height="40" fill="#725e48"/>'+
+ '<path d="M-100 25v70M110 25v70" stroke="#4f4538" stroke-width="17"/>'+
+ '<path d="M-60-20q28-68 57-23q37-40 70 27Z" fill="#a79678"/>'+
+ bundle(100,30,.54)+'</g>';
+ if(id==="achterblijvers")return hut(1100,445,.86)+
+ '<path d="M1090 675Q1220 658 1400 663" stroke="#c4b397" stroke-width="16" opacity=".2" fill="none"/>';
+ if(id==="familie")return window(1030,428)+
+ '<g transform="translate(1135 630)"><path d="M-29 1q-15-52 8-69q24-17 41 5q15 20 9 64" fill="#5b574c"/>'+
+ '<path d="M-48 18h100l40 112H-72Z" fill="#5b5345"/></g>';
+ if(id==="boer")return cart(970,695,1.12)+
+ '<path d="M780 690q150-90 360-60" stroke="#cdbd93" stroke-width="13" fill="none" opacity=".28"/>';
+ if(id==="kind")return bundle(640,765,.58)+
+ '<g transform="translate(910 676)"><path d="M0 30l-36 48 36 51 35-51Z" fill="#a18b6e" stroke="#5b4e3d" stroke-width="6"/>'+
+ '<path d="M-2 24v-101" stroke="#51473b" stroke-width="10"/><path d="M-45-72h100l-10 33h-80Z" fill="#ac987b"/></g>';
+ if(id==="bewaking")return hut(1070,365,.65)+pin(1240,625)+
+ '<path d="M1200 706h280" stroke="#d3c4a4" stroke-width="12" opacity=".25"/>';
+ if(id==="bevel")return hut(1080,366,.8)+
+ '<g transform="translate(785 685)"><path d="M-110 0h250v70h-250Z" fill="#71624e"/>'+
+ '<path d="M-70-33h160v65H-70Z" fill="#d1c5a8" stroke="#726650" stroke-width="4"/>'+
+ '<path d="M-54-16h120m-120 16h90m-90 16h108" stroke="#685e51" stroke-width="3" opacity=".5"/></g>';
+ if(id==="gevaar")return '<g transform="translate(900 630)"><path d="M-70 90v-260" stroke="#665640" stroke-width="24"/>'+
+ '<path d="M-160-140H45" stroke="#746048" stroke-width="18"/>'+
+ [-100,-20].map(x=>'<g transform="translate('+x+' -140)"><path d="M0 0v48" stroke="#ddd3b1" stroke-width="15"/>'+
+ '<path d="M-21 25h43M-18 35h37" stroke="#9f987b" stroke-width="10"/></g>').join('')+'</g>';
+ if(id==="slot")return pin(1060,620)+
+ '<g opacity=".56"><path d="M625 695v90m76-140v105m104-139v89" stroke="#5a4f3e" stroke-width="13"/>'+
+ '<path d="M623 699h62m16-52h70" stroke="#d8caab" stroke-width="5"/></g>';
+ return "";
+}
 function sceneDetailsSVG(s){
  const id=s.id;
  if(s.river){
