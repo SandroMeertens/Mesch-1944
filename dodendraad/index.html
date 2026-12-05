@@ -708,7 +708,7 @@ function andereWereldSVG(s){
  Array.from({length:20},(_,i)=>'<path d="M'+(i*113-30)+' 460v-'+(70+(i%4)*22)+'m0 12-29-34m29 20 25-43" stroke="#18252b" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/>').join('')+
  '<rect x="0" y="545" width="1600" height="355" fill="url(#riverNight)"/>'+
  '<path d="M0 555Q450 518 850 568T1600 542" fill="none" stroke="#bdc3b5" stroke-width="7" opacity=".22"/>'+
- Array.from({length:16},(_,i)=>'<path d="M'+(70+i*114)+' '+(580+(i%4)*66)+'q60-9 138 5" fill="none" stroke="#a9bac0" stroke-width="'+(2+i%3)+'" opacity="'+(.12+(i%4)*.06)+'"/>').join('')+
+ '<g class="river-ripples">'+Array.from({length:16},(_,i)=>'<path d="M'+(70+i*114)+' '+(580+(i%4)*66)+'q60-9 138 5" fill="none" stroke="#a9bac0" stroke-width="'+(2+i%3)+'" opacity="'+(.12+(i%4)*.06)+'"/>').join('')+'</g>'+
  (aboard?'<g><path d="M0 900L295 565l240 46 350 289Z" fill="#4b4134" stroke="#827661" stroke-width="16"/>'+
  '<path d="M1120 900l180-335 300 335Z" fill="#47433a" stroke="#827661" stroke-width="16"/>'+
  '<path d="M475 555v-270" stroke="#292a29" stroke-width="48"/>'+
