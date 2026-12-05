@@ -18,6 +18,18 @@
 3. [Stichting Eijsdens Verleden — Memorial 1918–2018, grenswandelroute](https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf) — grenslijnen, draadversperring, historisch kaartmateriaal en regionale plekken. Deze publiekswandelroute bevat elders een onjuiste verwijzing naar het bevrijdingsjaar van Mesch; die wordt niet overgenomen in de game.
 4. [Erfgoed Brabant — De Dodendraad](https://erfgoedbrabantverhalen.nl/verhalen/artikel/de-dodendraad/) en [Industriecultuur.be — Dodendraad](https://www.industriecultuur.be/militair/dodendraad-klinge) — algemene achtergrond over het elektrische systeem en het doel van de grensafsluiting. De voorbeelden op deze websites hebben niet allemaal betrekking op Eijsden.
 
+## Historische beeldbronnen in de game (december 2026)
+
+De bronvergelijking opent **echte historische beeldbronnen** vanuit de geschilderde spelwereld. Elk beeld heeft een bronlink, herkenbare datering en een expliciet onderscheid met de lokale wereld van Eijsden en Moelingen:
+
+1. **Belgische vluchtelingen, 1914** — Wikimedia Commons: [Belgian refugees 1914.jpg](https://commons.wikimedia.org/wiki/File:Belgian_refugees_1914.jpg). Foto uit 1914, auteur onbekend; **exacte opnamelocatie onbekend**. We mogen hiermee niet claimen dat juist deze mensen bij Eijsden aankwamen. Het bestand is door Commons als publiek domein aangeduid.
+2. **De Dodendraad bij Sluis, augustus 1915** — Spaarnestad Photo, SFA001009997: [De Draden des Doods, SFA001009997.jpg](https://commons.wikimedia.org/wiki/File:De_Draden_des_Doods,_SFA001009997.jpg). Foto van een grenswachter, de elektrische draad en een waarschuwingsbord. **Sluis in Zeeland, niet Eijsden**. Het gaat om een ander grensgedeelte, dat het principe maar niet de exacte technische uitvoering bij Eijsden bewijst. Het bestand is door Commons als publiek domein in de EU aangeduid.
+3. **Albert Hahn, politieke prent over de Dodendraad, 1915** — [Dodendraad.jpg](https://commons.wikimedia.org/wiki/File:Dodendraad.jpg). Deze prent is een **politieke tekening, geen foto**; ze verbeeldt dodelijk gevaar en kan gevoelig zijn voor jongere leerlingen. Auteur Albert Hahn (1877–1918), publiek domein volgens Commons.
+
+De afbeeldingen worden vanaf de bronservers van Wikimedia Commons geladen; de speler krijgt een link naar het oorspronkelijke bestand. Er zijn geen externe trackers of automatische advertentienetwerken nodig. Als een beeld door een schoolfilter niet laadt, blijft de tekstuele bronuitleg beschikbaar. De foto's zijn **niet** verwerkt in de geschilderde panorama's, zodat foto en reconstructie zichtbaar gescheiden blijven.
+
+Leerkrachten kunnen het vergelijken van een bron met een fictieve afbeelding als oefening in **historisch redeneren en bronnenkritiek** gebruiken. Een correct antwoord in het spel is geen bewijs dat een leerling zelfstandig historische bronnen kan beoordelen.
+
 ## Wat de game **niet** bewijst
 
 - De getekende landschappen, de houding van figuren, de getoonde boerderijen en het precieze uiterlijk van de Atlas V zijn **artistieke reconstructies**; niet gepresenteerd als archieffoto.
