@@ -389,6 +389,26 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Alle verhaalplekken hebben een eigen omgeving en geladen illustratie",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const check=await page.evaluate(()=>{
+    return scenes.map(s=>({
+     id:s.id,
+     imageLength:hills(s).length,
+     vignetteLength:sceneVignetteSVG(s).length,
+     river:!!s.river,
+     different:hills(s)!==hills(scenes[0])
+    }));
+   });
+   assert.equal(check.length,14);
+   assert.ok(check.every(x=>x.imageLength>1500),JSON.stringify(check));
+   assert.ok(check.slice(1).every(x=>x.different),JSON.stringify(check));
+   assert.ok(check.filter(x=>!x.river).every(x=>x.vignetteLength>100),JSON.stringify(check));
+   assert.ok(check.filter(x=>x.river).every(x=>x.imageLength>4500),JSON.stringify(check));
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
