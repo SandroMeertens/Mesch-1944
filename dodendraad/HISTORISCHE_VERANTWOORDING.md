@@ -30,6 +30,16 @@ De afbeeldingen worden vanaf de bronservers van Wikimedia Commons geladen; de sp
 
 Leerkrachten kunnen het vergelijken van een bron met een fictieve afbeelding als oefening in **historisch redeneren en bronnenkritiek** gebruiken. Een correct antwoord in het spel is geen bewijs dat een leerling zelfstandig historische bronnen kan beoordelen.
 
+## Doorvragen, tegenvragen en januari 1917
+
+Bij **alle veertien verhaalonderdelen** kan de leerling optioneel doorvragen. De tegenvragen en alle mogelijke antwoorden zijn vooraf geschreven en draaien **volledig lokaal in de browser**. Hiervoor wordt geen betaalde AI-aanroep gedaan. Ze geven wel een andere reactie afhankelijk van de leerlingkeuze, maar de historische feiten en hoofdroute blijven intact.
+
+De reactie van de leerling wordt in het logboek uitdrukkelijk opgeslagen als **eigen gedachte, géén historische bron**. Het oorspronkelijke bronnenmateriaal heeft afzonderlijke verwijzingen naar historische archieven. Een leerling die een andere antwoordoptie kiest, kan een andere reactie lezen, maar verandert geen gebeurtenissen in 1914–1918.
+
+De **Atlas V-route** speelt zich af in de nacht van **3 op 4 januari 1917**. Daarom zijn de bomen op deze route nu kaal en is het licht koud en nachtelijk. *Er is bewust geen sneeuw toegevoegd*: de gebruikte lokale bron bevestigt de gebeurtenis en datum, maar niet het precieze weer tijdens de tocht. Maanlicht, kleuren, wind, oevergezichten, de precieze plaatsing van schepen en personages zijn kunstzinnige reconstructies, geen gedocumenteerde foto van de aankomst.
+
+Het onderzoeksdossier telt verschillende soorten ontdekkingen mee. Het downloadbare logboek maakt een onderscheid tussen: **echte onderzochte beeldbronnen** (met de oorspronkelijke bronlinks), **vragen en reacties van het kind**, en **aanwijzingen uit de artistieke spelwereld** (die nog met historische bronnen gecontroleerd moeten worden).
+
 ## Wat de game **niet** bewijst
 
 - De getekende landschappen, de houding van figuren, de getoonde boerderijen en het precieze uiterlijk van de Atlas V zijn **artistieke reconstructies**; niet gepresenteerd als archieffoto.
