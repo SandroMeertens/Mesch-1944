@@ -163,7 +163,7 @@ try{
     await pick(page,1);await pick(page,1);await pick(page,0);await pick(page,0);
     const layout=await page.evaluate(()=>{
       const outer=document.querySelector("#outro").getBoundingClientRect();
-      const names=["#endtitle","#reflection","#compare","#restart","#return"];
+      const names=["#endtitle","#reflection","#compare","#savefile","#restart","#return"];
       const boxes=names.map(s=>({selector:s,rect:document.querySelector(s).getBoundingClientRect()}));
       return{outer:{top:outer.top,bottom:outer.bottom,left:outer.left,right:outer.right},
        boxes:boxes.map(({selector,rect})=>({selector,top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right})),
@@ -369,6 +369,23 @@ try{
    assert.equal(await page.locator("#clue-count").textContent(),"0");
    await page.reload({waitUntil:"domcontentloaded"});
    assert.doesNotMatch(await page.locator("#start").textContent(),/Hervat/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Leerling kan eigen onderzoeksnotities voor Kindante-logboek downloaden",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,3);await pick(page,0);await pick(page,0);await pick(page,0);
+   assert.equal(await page.locator("#outro").isVisible(),true);
+   const preview=await page.evaluate(()=>logboekText());
+   assert.match(preview,/Atlas V/);
+   assert.match(preview,/MIJN EIGEN ANTWOORDEN/);
+   assert.match(preview,/zelf invullen/);
+   assert.match(preview,/artistieke reconstructies/);
+   const promise=page.waitForEvent("download");
+   await page.locator("#savefile").click();
+   const download=await promise;
+   assert.equal(download.suggestedFilename(),"Dodendraad-mijn-onderzoek.txt");
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
