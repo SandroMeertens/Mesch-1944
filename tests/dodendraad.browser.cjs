@@ -175,6 +175,51 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Interactieve kijkpunten op de plaat geven controleerbare aanwijzingen",async()=>{
+  for(const [route,expected,fragment] of [
+   [0,"De bagage",/vluchtelingen|Eijsden/i],
+   [1,"Een huis zo dichtbij",/draad|grensbewoners/i],
+   [2,"Het wachthuis",/bezetter|grens/i],
+   [3,"De Maasroute",/Atlas V|Eijsden/i]
+  ]){
+   const {page,errors}=await open(browser);
+   try{
+    await page.locator("#lookpoint").click();
+    assert.equal(await page.locator("#looktitle").textContent(),"De grensweg");
+    assert.match(await page.locator("#lookbody").textContent(),/1914/);
+    await page.locator("#looksave").click();
+    assert.equal(await page.locator("#clue-count").textContent(),"1");
+    assert.equal(await page.locator("#lookpanel").isHidden(),true);
+    await pick(page,route);
+    await page.locator("#lookpoint").click();
+    assert.equal(await page.locator("#looktitle").textContent(),expected);
+    assert.match(await page.locator("#lookbody").textContent(),fragment);
+    const link=await page.locator("#looksource").getAttribute("href");
+    assert.ok(/^https:\/\//.test(link),link);
+    await page.locator("#looksave").click();
+    await page.locator("#dossier-toggle").click();
+    assert.match(await page.locator("#clues").textContent(),/1914/);
+    assert.match(await page.locator("#clues").textContent(),/onderzo|grens|Atlas|vlucht|Nederland|Duits/i);
+    await page.locator("#dossier-close").click();
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Portretten verschillen per rol en tonen het verhaal volledig in de scène",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await page.locator("#talk").click();
+   const base=await page.locator("#portrait svg").evaluate(x=>x.outerHTML);
+   await page.locator("#choices .action").nth(2).click();
+   await page.locator("#choices .action.primary").click();
+   await page.locator("#talk").click();
+   const guard=await page.locator("#portrait svg").evaluate(x=>x.outerHTML);
+   assert.notEqual(base,guard);
+   assert.match(guard,/samengesteld personage/);
+   assert.equal(await page.locator("#dialogue").isVisible(),true);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
