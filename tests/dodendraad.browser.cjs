@@ -463,6 +463,8 @@ try{
  await test("Archiefknop, titel en dossier overlappen niet op telefoon en iPad",async()=>{
   for(const viewport of [{width:390,height:844},{width:430,height:932},{width:844,height:390},{width:820,height:1180}]){
    const {page,errors}=await open(browser,viewport);
+   // Houd de layouttest onafhankelijk van de netwerktoegang tot Wikimedia Commons.
+   await page.route("https://upload.wikimedia.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL6KQAAAABJRU5ErkJggg==","base64")}));
    try{
     await pick(page,1);
     const layout=await page.evaluate(()=>{
