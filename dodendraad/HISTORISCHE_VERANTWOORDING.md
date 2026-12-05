@@ -1,0 +1,40 @@
+# Historische verantwoording — De Dodendraad (1914–1918)
+
+**Doel:** een historisch zorgvuldige, interactieve praatplaat voor de bestaande Kindante-leerlijn over de Eerste Wereldoorlog. Dit is **geen** één-op-één reconstructie van één gedocumenteerd grenspad of een letterlijke dramatisering van echte personen.
+
+## Vaststaande achtergrond
+
+- **Nederland bleef neutraal** in de Eerste Wereldoorlog (1914–1918). België werd op **4 augustus 1914** binnengevallen door Duitse legers. De oorlog raakte ook inwoners van Eijsden, Moelingen en de grensstreek.
+- **Vluchtelingen in 1914:** Belgische burgers kwamen onder andere naar Eijsden; Stichting Eijsdens Verleden noemt 2.637 geregistreerde vluchtelingen gedurende de oorlog. Dit getal zegt niets over het aantal op één dag.
+- **Dodendraad vanaf 1915:** het Duitse bezettingsleger legde in 1915 langs bezet België en neutraal Nederland een dodelijk geëlektrificeerde versperring aan. Er waren verschillende delen en constructies; een gebruikelijke opbouw had drie rijen hekken, met een elektrische middelste versperring. De grens en de draad lagen niet overal op precies dezelfde lijn.
+- **Gevaar voor burgers:** de versperring beperkte het verkeer, contact, vlucht en het doorgeven van informatie. De elektrische spanning was dodelijk. De game laat daarom **geen interactieve oversteektechnieken, aanraking of minigame met spanning** zien.
+- **Echte gebeurtenis: Atlas V in januari 1917:** volgens de regionale bron probeerde de sleepboot Atlas V in de nacht van **3 op 4 januari 1917** vanuit Luik Nederland via de Maas te bereiken. Het schip werd beschoten, moest meerdere hindernissen overwinnen en bereikte de Nederlandse grens bij Eijsden. De scènes volgen dit historische vertrekpunt, maar de gesprekken en exacte camerastandpunten zijn fictief.
+- **1918:** het einde van de oorlog vormde het einde van de grensversperring zoals die tijdens de bezetting werd gebruikt. Verwar dit moment niet met de bevrijding van Mesch in september **1944**, die bij het afzonderlijke WOII-project hoort.
+
+## Gecontroleerde bronnen (inhoud)
+
+1. [Stichting Eijsdens Verleden — Vlucht naar de vrijheid, 't Bat](https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/) — historische context bij Eijsden, Dodendraad en de Atlas V.
+2. [Stichting Eijsdens Verleden — Belgische vluchtelingen in Eijsden](https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/) — begin van WOI, Nederlandse neutraliteit en vluchtelingen.
+3. [Stichting Eijsdens Verleden — Memorial 1918–2018, grenswandelroute](https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf) — grenslijnen, draadversperring, historisch kaartmateriaal en regionale plekken. Deze publiekswandelroute bevat elders een onjuiste verwijzing naar het bevrijdingsjaar van Mesch; die wordt niet overgenomen in de game.
+4. [Erfgoed Brabant — De Dodendraad](https://erfgoedbrabantverhalen.nl/verhalen/artikel/de-dodendraad/) en [Industriecultuur.be — Dodendraad](https://www.industriecultuur.be/militair/dodendraad-klinge) — algemene achtergrond over het elektrische systeem en het doel van de grensafsluiting. De voorbeelden op deze websites hebben niet allemaal betrekking op Eijsden.
+
+## Wat de game **niet** bewijst
+
+- De getekende landschappen, de houding van figuren, de getoonde boerderijen en het precieze uiterlijk van de Atlas V zijn **artistieke reconstructies**; niet gepresenteerd als archieffoto.
+- De grensbewaker, de boer, het kind, de vluchteling en de persoon op de oever zijn **samengestelde personages**. Hun woorden zijn bedacht om gedocumenteerde historische verschillen inzichtelijk te maken.
+- De keuzes veranderen de **onderzoeksroute en verhaallijn**, niet het verloop van de geschiedenis. Niemand kan door het spel een andere uitkomst van WOI of de Atlas V creëren.
+- Een eerste-persoonsrol in het spel levert geen onafhankelijke getuigenverklaring op. Leerlingen moeten die verhalen controleren aan de hand van echte archiefstukken en bronnen.
+
+## Didactische aansluiting op Kindante
+
+Aansluiting bij **de Eerste Wereldoorlog, neutraal Nederland, grens en Dodendraad**, binnen de bestaande praatplaat- en logboekaanpak.
+
+**Centrale onderzoeksvraag:** Hoe werd een gewone grens levensgevaarlijk?
+
+Leerlingen kunnen nu vier routes kiezen: vluchteling, grensgezin, grensbewaking en Atlas V. Elk heeft twee vertakkingen. De game bewaart verzamelde aanwijzingen in het zichtbare dossier en nodigt uit om een **tweede perspectief te spelen en te vergelijken**. De bestaande logboekvraag vraagt een conclusie met concrete details en een nieuwe onderzoeksvraag. Een vergelijking van twee routes leert niet automatisch bronnenkritiek; daarvoor blijft de bespreking met de leerkracht nodig.
+
+## Verder te verbeteren
+
+1. **Eigen hoog-res historische schilderingen** per scène en gezicht, gebaseerd op geverifieerde locaties en archieffoto's. De huidige illustraties zijn schematisch; de recent gemaakte olieverfconceptillustratie is nog niet als gehoste gameafbeelding ingebouwd.
+2. **Lokale bronkaarten** met daadwerkelijk gedocumenteerde foto's/kaarten, nadat digitale kopieën, exacte dateringen, locatietoeschrijving en publicatierechten zijn gecontroleerd.
+3. **Praktijktest met leerlingen**: kunnen zij na één of twee routes in het bestaande logboek onderscheid maken tussen waarneming, militair belang en historische conclusie?
