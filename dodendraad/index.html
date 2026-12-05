@@ -29,7 +29,34 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #chapter{font-size:clamp(12px,1.5vw,16px);color:var(--muted);margin-top:4px}
 #help{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#17251edc}
 .top-actions{display:flex;align-items:center;gap:7px;pointer-events:auto}
-#dossier-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;background:#17251edc;font-weight:650;font-size:clamp(12px,1.35vw,15px)}
+#dossier-toggle,#archief-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;background:#17251edc;font-weight:650;font-size:clamp(12px,1.35vw,15px)}
+#archief-toggle{color:#f4dbac;border-color:#e4c48798}
+#archive{position:absolute;inset:0;z-index:7;background:#111b17;display:grid;grid-template-columns:46% 54%;gap:0;overflow:hidden}
+#archive-image{height:100%;width:100%;background:#222923;display:grid;place-items:center;min-height:0;position:relative}
+#archive-image img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:sepia(.13) contrast(1.05)}
+#archive-image:after{content:"HISTORISCH BRONMATERIAAL";position:absolute;left:15px;bottom:15px;color:#faeccd;background:#131c17e8;font-size:11px;letter-spacing:.13em;padding:8px 10px}
+#archive-caption{height:100%;padding:clamp(15px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.35vh,16px);min-height:0;overflow:hidden}
+#archive-caption h2{margin:0;font:700 clamp(23px,3.8vw,46px)/1.07 Georgia,serif}
+#archive-caption p{margin:0;font-size:clamp(13px,1.7vw,20px);line-height:1.3}
+#archive-question{border-left:3px solid var(--gold);padding:4px 11px;background:#ffffff0b}
+#archive-options{display:grid;gap:7px}
+#archive-options .action{width:100%;min-height:36px;font-size:clamp(12px,1.4vw,16px);padding:8px 10px}
+#archive-feedback{color:#f4dda9;font-weight:600}
+#archive-caption small{font-size:clamp(10px,1.2vw,13px);line-height:1.27;color:#cbc0a9}
+#archive-source{color:#f3d9a1;font-size:clamp(11px,1.2vw,14px)}
+#archive-close{position:absolute;right:13px;top:11px;z-index:8;min-height:39px;border:1px solid #e4c48798;border-radius:20px;padding:7px 13px;background:#16241ef5}
+@media(max-aspect-ratio:1/1){#archive{display:flex;flex-direction:column}
+#archive-image{height:34%;flex:none}#archive-caption{height:66%;flex:1;padding:13px 18px calc(13px + env(safe-area-inset-bottom));gap:7px}
+#archive-caption h2{font-size:clamp(20px,5.4vw,29px)}#archive-caption p{font-size:clamp(12px,3.5vw,16px);line-height:1.21}
+#archive-options{gap:5px}#archive-options .action{min-height:33px;padding:7px 9px;font-size:clamp(11px,3vw,15px)}
+#archive-caption small{font-size:10px}#archive-image:after{font-size:9px;padding:5px 7px;bottom:6px;left:8px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+#archive-caption{gap:5px;padding:10px 24px}#archive-caption h2{font-size:25px}
+#archive-caption p{font-size:12px;line-height:1.17}
+#archive-options{gap:5px}#archive-options .action{font-size:11px;min-height:30px;padding:5px 8px}
+#archive-caption small{font-size:10px;line-height:1.12}
+#archive-source{font-size:11px}
+}
 #dossier .panel{width:min(720px,100%)}#clues{display:grid;gap:8px;max-height:min(53vh,430px);overflow:auto;scrollbar-width:thin}
 .clue{padding:10px 12px;border-left:3px solid var(--gold);background:#f9e4b10b;font-size:clamp(13px,1.6vw,18px);line-height:1.35}
 #stage[data-branch="atlas"] #weather{background:radial-gradient(ellipse at 60% 20%,#cbddea21,transparent 58%)}
@@ -136,7 +163,7 @@ a{color:#f4d79a}
 <p id="lookbody"></p><small id="lookdisclaimer">Een getekend detail is geen archiefbewijs. Controleer het met historische bronnen.</small>
 <a id="looksource" target="_blank" rel="noopener noreferrer">Bekijk de historische achtergrond</a>
 <div class="actions"><button id="looksave" class="action primary" type="button">Bewaar aanwijzing</button><button id="lookclose" class="action" type="button">Sluiten</button></div></section>
-<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><div class="top-actions"><button id="dossier-toggle" type="button" aria-label="Bekijk jouw verzamelde aanwijzingen">Aanwijzingen <span id="clue-count">0</span></button><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></div></header>
+<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><div class="top-actions"><button id="archief-toggle" type="button" aria-label="Vergelijk de reconstructie met een echte historische beeldbron" hidden>Echte bron</button><button id="dossier-toggle" type="button" aria-label="Bekijk jouw verzamelde aanwijzingen">Aanwijzingen <span id="clue-count">0</span></button><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></div></header>
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
@@ -160,6 +187,15 @@ a{color:#f4d79a}
 <p><small>Historische verdieping: <a href="https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/" target="_blank" rel="noopener noreferrer">Stichting Eijsdens Verleden – Vlucht naar de vrijheid (inclusief Atlas V)</a>; <a href="https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/" target="_blank" rel="noopener noreferrer">Eijsden – vluchtelingen in 1914</a>; <a href="https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf" target="_blank" rel="noopener noreferrer">Historische grensroute en kaart van de draad</a>.</small></p>
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
 </div></section>
+<section id="archive" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+<div id="archive-image"><img id="archive-photo" alt="Historische beeldbron uit de Eerste Wereldoorlog" decoding="async" /></div>
+<div id="archive-caption"><p class="kicker">Bron of reconstructie?</p><h2 id="archive-title"></h2>
+<p id="archive-description"></p><p id="archive-question"></p>
+<div id="archive-options"></div><p id="archive-feedback" role="status" hidden></p>
+<a id="archive-source" target="_blank" rel="noopener noreferrer">Bekijk de originele bron en auteursrechten</a>
+<small id="archive-license"></small>
+</div><button id="archive-close" type="button">Terug naar de wereld ×</button>
+</section>
 <section id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden><div class="panel">
 <p class="kicker">Jouw onderzoeksdossier</p><h2 id="dossier-title">Wat heb je ontdekt?</h2>
 <p>Elke keuze geeft je een andere aanwijzing. Controleer je conclusies later met echte historische bronnen.</p>
@@ -250,6 +286,81 @@ atlaskade:{label:"De Nederlandse oever",body:"Rond één uur ’s nachts legde d
 slot:{label:"Een grens zonder draad",body:"Na de oorlog verdween de elektrische versperring uit gebruik. De herinnering bleef bewaard in bronnen, verhalen en monumenten.",fact:"Het landschap van na 1918 moet je vergelijken met archiefmateriaal om de versperring te reconstrueren.",x:65,y:58,source:"https://www.eijsdensverleden.nl/projecten/memorial-eijsden-1918-2018/"}
 };
 const bekeken=new Set();
+// Drie gecontroleerde authentieke werken. Buiten-Eijsdense locaties worden
+// uitdrukkelijk vermeld; niets wordt gepresenteerd als een foto van Mesch of Eijsden.
+const ARCHIEFBEELDEN={
+vlucht:{
+ title:"Belgische vluchtelingen, 1914",
+ description:"Dit is een echte historische opname van Belgische vluchtelingen in 1914. De precieze opnamelocatie is niet vastgesteld. Het is dus géén bewezen foto van vluchtelingen in Eijsden.",
+ question:"Bewijst deze foto dat juist deze mensen in Eijsden aankwamen?",
+ correct:"Nee, de plaats van de opname is niet vastgesteld.",
+ incorrect:"Ja, alle vluchtelingen kwamen via Eijsden.",
+ explanation:"Een echte foto is een bron. Maar zonder gedocumenteerde locatie mag je niet concluderen dat hij in Eijsden is gemaakt.",
+ image:"https://upload.wikimedia.org/wikipedia/commons/3/33/Belgian_refugees_1914.jpg",
+ link:"https://commons.wikimedia.org/wiki/File:Belgian_refugees_1914.jpg",
+ license:"1914 · fotograaf onbekend · Wikimedia Commons (publiek domein in de EU volgens het bronbestand). De plaats van opname is onbekend.",
+ fact:"De vluchtelingenfoto uit 1914 is echt, maar de exacte plek is niet vastgesteld."
+},
+draad:{
+ title:"Dodendraad bij Sluis, augustus 1915",
+ description:"Een historische foto van de elektrische versperring bij Sluis in Zeeland, met grenswachter en waarschuwing. Dit is niet de Dodendraad bij Eijsden of Moelingen.",
+ question:"Bewijst deze foto hoe de draad er precies bij Eijsden uitzag?",
+ correct:"Nee, hij toont de situatie bij Sluis.",
+ incorrect:"Ja, de draad zag er overal precies hetzelfde uit.",
+ explanation:"De foto is bruikbaar om onderdelen van de versperring te onderzoeken, maar hij bewijst niet de exacte inrichting bij Eijsden.",
+ image:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/De_Draden_des_Doods%2C_SFA001009997.jpg/800px-De_Draden_des_Doods%2C_SFA001009997.jpg",
+ link:"https://commons.wikimedia.org/wiki/File:De_Draden_des_Doods,_SFA001009997.jpg",
+ license:"Sluis (Zeeland), augustus 1915 · fotograaf onbekend · Spaarnestad Photo via Wikimedia Commons; publiek domein in de EU volgens de bestandspagina.",
+ fact:"Een foto uit augustus 1915 toont de Dodendraad bij Sluis, niet bij Eijsden."
+},
+prent:{
+ title:"Albert Hahn tekent de Dodendraad, 1915",
+ description:"Een echte politieke prent van Albert Hahn uit 1915. Dit is een mening en waarschuwing in beeld, geen fotografische opname van een gebeurtenis.",
+ question:"Kun je deze prent als letterlijk verslag van één gebeurtenis gebruiken?",
+ correct:"Nee, het is een politieke tekening met een boodschap.",
+ incorrect:"Ja, dit is een foto van precies één gebeurtenis.",
+ explanation:"Een spotprent laat zien hoe een maker een gebeurtenis beoordeelde. Dat verschilt van wat een foto of getuigenverklaring kan bewijzen.",
+ image:"https://upload.wikimedia.org/wikipedia/commons/a/ac/Dodendraad.jpg",
+ link:"https://commons.wikimedia.org/wiki/File:Dodendraad.jpg",
+ license:"Albert Hahn (1877–1918), politieke prent, 1915 · Wikimedia Commons; publiek domein.",
+ fact:"Albert Hahns prent uit 1915 geeft een politiek standpunt weer, geen letterlijke foto."
+}
+};
+const archiefIds={
+ vlucht:"vlucht",opvang:"vlucht",
+ achterblijvers:"draad",familie:"draad",boer:"draad",kind:"draad",
+ bewaking:"draad",bevel:"draad",gevaar:"draad",
+ slot:"prent"
+};
+const bronnenBekeken=new Set();
+let huidigeArchief=null;
+function toonArchief(){
+ const name=archiefIds[current],record=ARCHIEFBEELDEN[name];if(!record)return;
+ huidigeArchief=name;
+ $("#archive-title").textContent=record.title;
+ $("#archive-description").textContent=record.description;
+ $("#archive-question").textContent=record.question;
+ $("#archive-license").textContent=record.license;
+ $("#archive-source").href=record.link;
+ const image=$("#archive-photo");image.alt=record.title+" · "+record.license;image.src=record.image;
+ $("#archive-feedback").hidden=true;
+ const options=$("#archive-options");options.replaceChildren();
+ for(const [text,correct] of [[record.correct,true],[record.incorrect,false]]){
+  const button=document.createElement("button");button.className="action";button.type="button";button.textContent=text;
+  button.onclick=()=>{
+   $("#archive-feedback").textContent=(correct?"Goed onderzocht. ":"Niet helemaal. ")+record.explanation;
+   $("#archive-feedback").hidden=false;
+   if(correct){bronnenBekeken.add(name);saveProgress();$("#archief-toggle").textContent="✓ Bron onderzocht"; }
+  };options.append(button);
+ }
+ $("#archive").hidden=false;$("#archive-options button").focus({preventScroll:true});
+}
+function sluitArchief(){
+ $("#archive").hidden=true;
+ $("#archive-photo").removeAttribute("src");
+ $("#archief-toggle").focus({preventScroll:true});
+}
+
 const bronvragen={
 vluchteling:{vraag:"Wat bewijst een oud vluchtelingenregister?",juist:"Dat er mensen werden geregistreerd en opgevangen.",fout:"Dat alle vluchtelingen zich precies hetzelfde voelden.",uitleg:"Een register documenteert namen of aantallen, maar niet automatisch ieders gevoelens."},
 grensgezin:{vraag:"Wat kun je uit een historische kaart afleiden?",juist:"Waar een weg en een grensversperring lagen.",fout:"Wat elk kind bij de draad heeft gedacht.",uitleg:"Kaarten helpen met plaatsen en routes. Voor persoonlijke ervaringen heb je getuigenissen nodig."},
@@ -280,7 +391,7 @@ const STORAGE_KEY="dodendraad-spelroute-v2";
 function saveProgress(){
  try{
   sessionStorage.setItem(STORAGE_KEY,JSON.stringify({
-   current,history,completed:[...completed],bekeken:[...bekeken],
+   current,history,completed:[...completed],bekeken:[...bekeken],bronnenBekeken:[...bronnenBekeken],
    branch,evidence,pendingNext,currentChoice,earlierPerspective
   }));
  }catch(e){/* De geschiedeniswereld blijft zonder opslag speelbaar. */}
@@ -296,6 +407,7 @@ function restoreProgress(){
   current=saved.current;history=saved.history;
   completed=new Set(saved.completed.filter(id=>byId.has(id)));
   bekeken.clear();saved.bekeken.filter(id=>byId.has(id)).forEach(id=>bekeken.add(id));
+  bronnenBekeken.clear();(Array.isArray(saved.bronnenBekeken)?saved.bronnenBekeken:[]).filter(id=>ARCHIEFBEELDEN[id]).forEach(id=>bronnenBekeken.add(id));
   branch=["vluchteling","grensgezin","bewaking","atlas"].includes(saved.branch)?saved.branch:null;
   evidence=saved.evidence.filter(x=>typeof x==="string").slice(0,30);
   pendingNext=byId.has(saved.pendingNext)||saved.pendingNext==="einde"?saved.pendingNext:null;
@@ -586,7 +698,10 @@ function render(){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
 $("#stage").dataset.night=s.night?"true":"false";
 $("#stage").dataset.branch=branch||"begin";
-$("#clue-count").textContent=String(evidence.length+bekeken.size);
+$("#clue-count").textContent=String(evidence.length+bekeken.size+bronnenBekeken.size);
+const bronId=archiefIds[s.id];
+$("#archief-toggle").hidden=!bronId;
+$("#archief-toggle").textContent=bronId&&bronnenBekeken.has(bronId)?"✓ Bron onderzocht":"Echte bron";
 const kijk=kijkpunten[s.id];
 $("#lookpoint").hidden=!kijk;
 if(kijk){$("#lookpoint").style.setProperty("--look-x",kijk.x+"%");$("#lookpoint").style.setProperty("--look-y",kijk.y+"%");
@@ -659,6 +774,9 @@ if(!history.length)return;
 const leaving=current;
 const previous=history.pop();
 completed.delete(leaving);bekeken.delete(leaving);bekeken.delete(previous.id);
+// Alleen de bronnen uit de nog gevolgde route mogen in het dossier blijven.
+const remaining=new Set([...history.map(item=>item.id),previous.id]);
+for(const id of [...bronnenBekeken])if(![...remaining].some(sceneId=>archiefIds[sceneId]===id))bronnenBekeken.delete(id);
 current=previous.id;completed.delete(current);pendingNext=null;currentChoice=null;
 branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
@@ -726,7 +844,7 @@ function restart(keepEarlier=false){
 $("#tijdsprong").hidden=true;clearTimeout(overgangTimer);
 if(keepEarlier)earlierPerspective={name:branchName(),clue:evidence[0]||"Je hebt de grens vanuit een ander perspectief bekeken."};
 else earlierPerspective=null;
-current="start";history=[];completed.clear();bekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
+current="start";history=[];completed.clear();bekeken.clear();bronnenBekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
 const hasSavedJourney=restoreProgress();
 if(hasSavedJourney){
@@ -754,10 +872,12 @@ $("#looksave").onclick=()=>{
  $("#lookpoint").textContent="✓ Detail bekeken";$("#lookpoint").dataset.observed="";
  saveProgress();$("#lookpoint").focus({preventScroll:true});
 };
+$("#archief-toggle").onclick=toonArchief;
+$("#archive-close").onclick=sluitArchief;
 $("#dossier-toggle").onclick=()=>{
  delete $("#dossier").dataset.check;$("#bronstart").textContent="Controleer een bron";
  const panel=$("#clues");panel.replaceChildren();
- const found=evidence.concat([...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean));
+ const found=evidence.concat([...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean),[...bronnenBekeken].map(id=>ARCHIEFBEELDEN[id]?.fact).filter(Boolean));
  const facts=found.length?found:["Je hebt nog geen aanwijzingen verzameld. Kies een gesprek of bekijk een detail op de plaat."];
  for(const [i,fact] of facts.entries()){const p=document.createElement("p");p.className="clue";p.textContent=found.length?(i+1)+". "+fact:fact;panel.append(p)}
  $("#dossier").hidden=false;$("#dossier-close").focus({preventScroll:true});
@@ -770,7 +890,7 @@ $("#dossier-close").onclick=()=>{$("#dossier").hidden=true;delete $("#dossier").
 $("#help").onclick=()=>{$("#about").hidden=false;$("#aboutclose").focus({preventScroll:true})};
 $("#aboutclose").onclick=()=>{$("#about").hidden=true;$("#help").focus({preventScroll:true})};
 document.addEventListener("keydown",event=>{
-if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!$("#dossier").hidden||!$("#lookpanel").hidden||!dialogue.hidden)return;
+if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!$("#dossier").hidden||!$("#archive").hidden||!$("#lookpanel").hidden||!dialogue.hidden)return;
 if(event.key==="ArrowRight"){event.preventDefault();forward()}
 if(event.key==="ArrowLeft"){event.preventDefault();rewind()}
 });
