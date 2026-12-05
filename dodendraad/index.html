@@ -50,6 +50,22 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #note{position:absolute;left:50%;bottom:clamp(92px,15vh,145px);transform:translateX(-50%);background:#15281ff0;border:1px solid var(--line);padding:8px 13px;border-radius:8px;text-align:center;max-width:80vw}
 [hidden]{display:none!important}
 #intro,#dialogue,#outro,#about,#dossier{position:absolute;inset:0;z-index:5;background:linear-gradient(95deg,#0d1810f8,#19261ce9);display:grid;place-items:center;padding:clamp(14px,4vw,45px);overflow:hidden}
+#intro{background:#121c16}
+#intro-landscape{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.7;filter:saturate(.78)}
+#intro-landscape svg{width:100%;height:100%;object-fit:cover;animation:introfloat 9s ease-out both}
+#intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1713ee 0%,#102019dc 43%,#0d16107a 100%),linear-gradient(0deg,#101c16c2,transparent 55%,#111f17a5);pointer-events:none}
+#intro>.panel{z-index:1;position:relative;margin-left:clamp(0px,2vw,28px)}
+#intro>.panel h2{text-shadow:0 3px 25px #000b}
+#intro>.panel p{max-width:660px}
+@keyframes introfloat{0%{transform:scale(1.09) translateX(1.5%)}100%{transform:scale(1) translateX(0)}}
+#dossier .actions{gap:7px}
+#bronvraag{border-left:3px solid var(--gold);background:#d7caa90d;padding:9px 13px;font-size:clamp(14px,1.9vw,20px)}
+#bronkeuzes{display:grid;gap:7px}
+#bronkeuzes .action{font-size:clamp(12px,1.65vw,18px);line-height:1.24}
+#bronfeedback{font-size:clamp(12px,1.5vw,17px);color:#f2dfa8;line-height:1.3}
+#dossier[data-check] #clues{display:none}
+#dossier[data-check] #dossiercheck{display:grid}
+#dossiercheck{display:none;gap:9px}
 .panel{width:min(920px,100%);max-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,22px)}
 .kicker{margin:0;color:var(--gold);text-transform:uppercase;letter-spacing:.17em;font-weight:800;font-size:clamp(12px,1.4vw,17px)}
 .panel h2{margin:0;font:700 clamp(30px,5.6vw,65px)/1.05 Georgia,serif}
@@ -117,7 +133,7 @@ a{color:#f4d79a}
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
-<section id="intro"><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin, de grensbewaking of de tocht van de Atlas V. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
+<section id="intro"><div id="intro-landscape" aria-hidden="true"></div><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin, de grensbewaking of de tocht van de Atlas V. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
 <section id="dialogue" role="dialog" aria-modal="true" aria-labelledby="personname" hidden>
 <div id="portrait" aria-hidden="true"></div>
 <div id="chat"><p class="kicker" id="role"></p><h2 id="personname"></h2><p id="story"></p><div id="choices"></div></div>
@@ -133,7 +149,7 @@ a{color:#f4d79a}
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="abouttitle" hidden><div class="panel">
 <p class="kicker">Voor leerlingen en leerkrachten</p><h2 id="abouttitle">Over deze wereld</h2>
 <p>Deze interactieve praatplaat heeft vier verhaallijnen en meerdere keuzes die het vervolg veranderen. De Eerste Wereldoorlog blijft historisch dezelfde gebeurtenis; alleen je onderzoeksroute verandert.</p>
-<p>De grensversperring werd vanaf 1915 aangelegd door de Duitse bezetter langs België en Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
+<p>De elektrische versperring werd tussen april en augustus 1915 aangelegd door de Duitse bezetter langs bezet België en neutraal Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
 <p><small>Historische verdieping: <a href="https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/" target="_blank" rel="noopener noreferrer">Stichting Eijsdens Verleden – Vlucht naar de vrijheid (inclusief Atlas V)</a>; <a href="https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/" target="_blank" rel="noopener noreferrer">Eijsden – vluchtelingen in 1914</a>; <a href="https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf" target="_blank" rel="noopener noreferrer">Historische grensroute en kaart van de draad</a>.</small></p>
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
 </div></section>
@@ -141,7 +157,8 @@ a{color:#f4d79a}
 <p class="kicker">Jouw onderzoeksdossier</p><h2 id="dossier-title">Wat heb je ontdekt?</h2>
 <p>Elke keuze geeft je een andere aanwijzing. Controleer je conclusies later met echte historische bronnen.</p>
 <div id="clues" aria-live="polite"></div>
-<div class="actions"><button id="dossier-close" class="action primary" type="button">Terug naar de wereld</button></div>
+<div id="dossiercheck"><p id="bronvraag"></p><div id="bronkeuzes"></div><p id="bronfeedback" role="status" hidden></p></div>
+<div class="actions"><button id="bronstart" class="action" type="button">Controleer een bron</button><button id="dossier-close" class="action primary" type="button">Terug naar de wereld</button></div>
 </div></section>
 </main><script>
 "use strict";
@@ -226,6 +243,26 @@ atlaskade:{label:"De Nederlandse oever",body:"Een toeschouwer aan de oever zou n
 slot:{label:"Een grens zonder draad",body:"Na de oorlog verdween de elektrische versperring uit gebruik. De herinnering bleef bewaard in bronnen, verhalen en monumenten.",fact:"Het landschap van na 1918 moet je vergelijken met archiefmateriaal om de versperring te reconstrueren.",x:65,y:58,source:"https://www.eijsdensverleden.nl/projecten/memorial-eijsden-1918-2018/"}
 };
 const bekeken=new Set();
+const bronvragen={
+vluchteling:{vraag:"Wat bewijst een oud vluchtelingenregister?",juist:"Dat er mensen werden geregistreerd en opgevangen.",fout:"Dat alle vluchtelingen zich precies hetzelfde voelden.",uitleg:"Een register documenteert namen of aantallen, maar niet automatisch ieders gevoelens."},
+grensgezin:{vraag:"Wat kun je uit een historische kaart afleiden?",juist:"Waar een weg en een grensversperring lagen.",fout:"Wat elk kind bij de draad heeft gedacht.",uitleg:"Kaarten helpen met plaatsen en routes. Voor persoonlijke ervaringen heb je getuigenissen nodig."},
+bewaking:{vraag:"Wat leert een militair bevel ons?",juist:"Welke maatregelen de bezetter wilde uitvoeren.",fout:"Hoe alle bewoners deze maatregelen beleefden.",uitleg:"Een bevel toont doelen van de machthebber, niet de gevoelens van alle burgers."},
+atlas:{vraag:"Wat laat het geschilderde schip in de game zien?",juist:"Een artistieke voorstelling van een historische gebeurtenis.",fout:"Een bewezen exacte afbeelding van de sleepboot Atlas V.",uitleg:"De tocht van Atlas V is historisch gedocumenteerd. De afbeelding is geen archieffoto."},
+begin:{vraag:"Wat is het verschil tussen de grens in 1914 en in 1915?",juist:"De elektrische Dodendraad werd in 1915 aangelegd.",fout:"De elektrische Dodendraad stond er al in 1914.",uitleg:"De Eerste Wereldoorlog begon in 1914, maar de elektrische grensversperring kwam vanaf 1915."}
+};
+function broncheck(){
+const q=bronvragen[branch||"begin"],root=$("#dossier");
+root.dataset.check="";$("#bronvraag").textContent=q.vraag;
+$("#bronfeedback").hidden=true;$("#bronkeuzes").replaceChildren();
+for(const [answer,correct] of [[q.juist,true],[q.fout,false]]){
+ const button=document.createElement("button");button.type="button";button.className="action";
+ button.textContent=answer;button.onclick=()=>{
+ $("#bronfeedback").textContent=(correct?"Goed onderbouwd. ":"Kijk nog eens kritisch. ")+q.uitleg;
+ $("#bronfeedback").hidden=false;
+ };$("#bronkeuzes").append(button);
+}
+$("#bronstart").textContent="Bekijk aanwijzingen";$("#bronkeuzes button").focus({preventScroll:true});
+}
 const $=s=>document.querySelector(s);
 const backdrop=$("#sceneart"),place=$("#place"),chapter=$("#chapter"),mission=$("#mission");
 const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
@@ -539,6 +576,7 @@ else earlierPerspective=null;
 current="start";history=[];completed.clear();bekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
+$("#intro-landscape").innerHTML=hills(byId.get("start"));
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
 $("#restart").onclick=()=>restart(false);
@@ -558,13 +596,18 @@ $("#looksave").onclick=()=>{
  $("#lookpoint").focus({preventScroll:true});
 };
 $("#dossier-toggle").onclick=()=>{
+ delete $("#dossier").dataset.check;$("#bronstart").textContent="Controleer een bron";
  const panel=$("#clues");panel.replaceChildren();
  const found=evidence.concat([...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean));
  const facts=found.length?found:["Je hebt nog geen aanwijzingen verzameld. Kies een gesprek of bekijk een detail op de plaat."];
  for(const [i,fact] of facts.entries()){const p=document.createElement("p");p.className="clue";p.textContent=found.length?(i+1)+". "+fact:fact;panel.append(p)}
  $("#dossier").hidden=false;$("#dossier-close").focus({preventScroll:true});
 };
-$("#dossier-close").onclick=()=>{$("#dossier").hidden=true;$("#dossier-toggle").focus({preventScroll:true})};
+$("#bronstart").onclick=()=>{
+ if($("#dossier").hasAttribute("data-check")){delete $("#dossier").dataset.check;$("#bronstart").textContent="Controleer een bron";$("#bronstart").focus({preventScroll:true})}
+ else broncheck();
+};
+$("#dossier-close").onclick=()=>{$("#dossier").hidden=true;delete $("#dossier").dataset.check;$("#dossier-toggle").focus({preventScroll:true})};
 $("#help").onclick=()=>{$("#about").hidden=false;$("#aboutclose").focus({preventScroll:true})};
 $("#aboutclose").onclick=()=>{$("#about").hidden=true;$("#help").focus({preventScroll:true})};
 document.addEventListener("keydown",event=>{
