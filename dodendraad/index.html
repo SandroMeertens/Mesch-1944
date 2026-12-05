@@ -34,6 +34,7 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #archive{position:absolute;inset:0;z-index:7;background:#111b17;display:grid;grid-template-columns:46% 54%;gap:0;overflow:hidden}
 #archive-image{height:100%;width:100%;background:#222923;display:grid;place-items:center;min-height:0;position:relative}
 #archive-image img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:sepia(.13) contrast(1.05)}
+#archive-image-fallback{max-width:80%;text-align:center;font-size:clamp(12px,1.8vw,19px);color:#e6d8b8;line-height:1.4;padding:16px}
 #archive-image:after{content:"HISTORISCH BRONMATERIAAL";position:absolute;left:15px;bottom:15px;color:#faeccd;background:#131c17e8;font-size:11px;letter-spacing:.13em;padding:8px 10px}
 #archive-caption{height:100%;padding:clamp(15px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.35vh,16px);min-height:0;overflow:hidden}
 #archive-caption h2{margin:0;font:700 clamp(23px,3.8vw,46px)/1.07 Georgia,serif}
@@ -121,6 +122,15 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #outro .actions .action{font-size:clamp(11px,1.2vw,14px);padding:7px 10px;min-height:38px}#reflection{padding:10px 15px;border-left:3px solid var(--gold);background:#ffffff0b}
 #about .panel{width:min(750px,100%)}
 a{color:#f4d79a}
+@media(max-width:600px){
+#top{display:block;left:14px;right:14px;top:12px}
+#top h1{font-size:clamp(30px,8vw,40px);max-width:100%}
+#top #place{font-size:14px}
+#top #chapter{font-size:11px;line-height:1.18}
+.top-actions{margin-top:7px;justify-content:flex-start;gap:6px}
+#archief-toggle,#dossier-toggle{min-height:36px;font-size:12px;padding:7px 10px}
+#help{width:36px;height:36px}
+}
 @media (max-aspect-ratio:1/1){
 #sceneart svg{width:100%;height:100%;object-fit:cover;object-position:center}
 #top{inset:18px 18px auto}h1{font-size:clamp(36px,9vw,66px)}#place{font-size:16px}#dossier-toggle{padding:7px 9px;font-size:11px}
@@ -188,7 +198,7 @@ a{color:#f4d79a}
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
 </div></section>
 <section id="archive" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
-<div id="archive-image"><img id="archive-photo" alt="Historische beeldbron uit de Eerste Wereldoorlog" decoding="async" /></div>
+<div id="archive-image"><img id="archive-photo" alt="Historische beeldbron uit de Eerste Wereldoorlog" decoding="async" /><p id="archive-image-fallback" hidden>De afbeelding kon niet worden geladen. Gebruik de bronlink om het originele archiefstuk te bekijken.</p></div>
 <div id="archive-caption"><p class="kicker">Bron of reconstructie?</p><h2 id="archive-title"></h2>
 <p id="archive-description"></p><p id="archive-question"></p>
 <div id="archive-options"></div><p id="archive-feedback" role="status" hidden></p>
@@ -342,7 +352,10 @@ function toonArchief(){
  $("#archive-question").textContent=record.question;
  $("#archive-license").textContent=record.license;
  $("#archive-source").href=record.link;
- const image=$("#archive-photo");image.alt=record.title+" · "+record.license;image.src=record.image;
+ const image=$("#archive-photo");image.alt=record.title+" · "+record.license;
+image.hidden=false;$("#archive-image-fallback").hidden=true;
+image.onerror=()=>{image.hidden=true;$("#archive-image-fallback").hidden=false;};
+image.src=record.image;
  $("#archive-feedback").hidden=true;
  const options=$("#archive-options");options.replaceChildren();
  for(const [text,correct] of [[record.correct,true],[record.incorrect,false]]){
