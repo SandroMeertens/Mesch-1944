@@ -272,6 +272,27 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Kindante-lesbrug bewaart de startvraag en sluit aan op het bestaande logboek",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const page=await browser.newPage({viewport,reducedMotion:"reduce"});
+   const errors=[];page.on("pageerror",err=>errors.push(err.message));
+   try{
+    await page.goto(BASE,{waitUntil:"domcontentloaded"});
+    assert.match(await page.locator("#intro").textContent(),/Neem de startvraag uit jullie les mee/);
+    const dims=await page.locator("#intro .panel").evaluate(el=>{
+     const r=el.getBoundingClientRect();return{top:r.top,bottom:r.bottom,left:r.left,right:r.right};
+    });
+    assert.ok(dims.top>=-2&&dims.bottom<=viewport.height+2&&dims.left>=-2&&dims.right<=viewport.width+2,JSON.stringify({viewport,dims}));
+    await page.locator("#start").click();
+    const result=await page.evaluate(()=>logboekText());
+    assert.match(result,/Terug naar de start van onze les/);
+    assert.match(result,/Welke ontdekking uit dit onderzoek/);
+    assert.match(result,/echte bronnen/);
+    assert.doesNotMatch(result,/Tweede Wereldoorlog|Mesch 1944/);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("Broncontrole verandert per verhaallijn en verwart reconstructie niet met bewijs",async()=>{
   for(const [route,pattern,answer] of [
    [0,/vluchtelingenregister/,/geregistreerd en opgevangen/],
