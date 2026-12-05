@@ -85,7 +85,7 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #close{position:absolute;right:clamp(12px,2.5vw,36px);top:clamp(12px,2.5vw,30px);z-index:6;border:1px solid var(--line);background:#19261edf;border-radius:99px;padding:8px 14px;min-height:40px}
 #dialogue[data-locked] #close{display:none}
 #outro .panel{max-width:850px}#outro #reflection p{font-size:clamp(12px,1.65vw,18px);line-height:1.28;margin:0 0 5px}
-#outro .actions .action{font-size:clamp(11px,1.25vw,15px);padding:8px 12px}#reflection{padding:10px 15px;border-left:3px solid var(--gold);background:#ffffff0b}
+#outro .actions .action{font-size:clamp(11px,1.2vw,14px);padding:7px 10px;min-height:38px}#reflection{padding:10px 15px;border-left:3px solid var(--gold);background:#ffffff0b}
 #about .panel{width:min(750px,100%)}
 a{color:#f4d79a}
 @media (max-aspect-ratio:1/1){
@@ -145,7 +145,7 @@ a{color:#f4d79a}
 <p>In bezet België controleerde het Duitse leger de grens. Nederland bleef neutraal. Voor families, vluchtelingen en grensbewoners kreeg die grens een heel andere betekenis.</p>
 <div id="reflection"><p><b>Terug naar je bestaande Kindante-logboek</b></p><p>Hoe werd de grens levensgevaarlijk? Gebruik één detail van vóór de versperring en één detail van ná de aanleg. Leg uit wat Nederland en België van elkaar onderscheidde.</p><p>Welke vraag wil je met een historische bron verder onderzoeken?</p></div>
 <p><small>Voor het WOI-onderzoek: onderscheid de fictieve gesprekken van de historische feiten. Deze wereld is een artistieke reconstructie, geen archieffoto of letterlijke ooggetuigenverklaring.</small></p>
-<div class="actions"><button class="action primary" id="compare" type="button">Onderzoek een ander perspectief →</button><button class="action" id="restart" type="button">Opnieuw beginnen ↻</button><button class="action" id="return" type="button">Terug naar de grens</button></div>
+<div class="actions"><button class="action primary" id="compare" type="button">Onderzoek een ander perspectief →</button><button class="action" id="savefile" type="button">Bewaar voor logboek ↓</button><button class="action" id="restart" type="button">Opnieuw beginnen ↻</button><button class="action" id="return" type="button">Terug naar de grens</button></div>
 </div></section>
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="abouttitle" hidden><div class="panel">
 <p class="kicker">Voor leerlingen en leerkrachten</p><h2 id="abouttitle">Over deze wereld</h2>
@@ -586,6 +586,44 @@ branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 render();place.focus({preventScroll:true});
 }
+function logboekText(){
+ const facts=[...new Set([...evidence,...[...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean)])];
+ const lines=[
+ "DE DODENDRAAD | MIJN HISTORISCH ONDERZOEK",
+ "Eerste Wereldoorlog · grens bij Eijsden en Moelingen",
+ "",
+ "Mijn gevolgde verhaal: "+branchName(),
+ "Historische aanwijzingen uit het spel (controleer ze met echte bronnen):",
+ ...facts.map((fact,i)=>(i+1)+". "+fact),
+ "",
+ ...(earlierPerspective?[
+ "Vergeleken met de eerdere route: "+earlierPerspective.name,
+ "Eerdere aanwijzing: "+earlierPerspective.clue,
+ "Wat zag ik in het tweede perspectief dat ik eerst niet wist?",
+ ""
+ ]:[]),
+ "MIJN EIGEN ANTWOORDEN (zelf invullen)",
+ "Hoe veranderde de grens tussen 1914 en 1915?",
+ "",
+ "Welke twee historische aanwijzingen ondersteunen mijn conclusie?",
+ "",
+ "Wat kon mijn personage zelf waarnemen en wat niet?",
+ "",
+ "Welke bron wil ik nog controleren?",
+ "",
+ "LET OP: personages, gesprekken en schilderingen zijn artistieke reconstructies. Geen archieffoto of letterlijke ooggetuigenverklaring.",
+ "Bronnen voor verdieping: Stichting Eijsdens Verleden (vluchtelingen, Atlas V en grenswandeling); de links staan bij de kijkpunten in de game."
+ ];
+ return lines.join("\n");
+}
+function downloadLogboek(){
+ const contents=logboekText();
+ const blob=new Blob([contents],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="Dodendraad-mijn-onderzoek.txt";
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
 function showEnding(){
 const lines={
 vluchteling:"Je volgde een vluchteling en ontdekte het verschil tussen veiligheid zoeken en afscheid moeten nemen van thuis.",
@@ -621,6 +659,7 @@ $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventSc
 $("#intro-landscape").innerHTML=hills(byId.get("start"));
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
+$("#savefile").onclick=downloadLogboek;
 $("#restart").onclick=()=>restart(false);
 $("#compare").onclick=()=>restart(true);
 $("#return").onclick=()=>{$("#outro").hidden=true;place.focus({preventScroll:true})};
