@@ -596,6 +596,18 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Filmische camerabeweging volgt vooruit en terug en respecteert verminder beweging",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await pick(page,0);
+   assert.equal(await page.locator("#sceneart").evaluate(el=>el.style.getPropertyValue("--camera-drift")),"1.4%");
+   await page.locator("#back").click();
+   assert.equal(await page.locator("#sceneart").evaluate(el=>el.style.getPropertyValue("--camera-drift")),"-1.4%");
+   const reduced=await page.locator("#sceneart svg").evaluate(el=>getComputedStyle(el).animationName);
+   assert.equal(reduced,"none");
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
