@@ -154,6 +154,27 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Eindscherm met twee perspectieven past op mobiel, iPad en digibord",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await pick(page,3);await pick(page,0);await pick(page,0);await pick(page,0);
+    await page.locator("#compare").click();
+    await pick(page,1);await pick(page,1);await pick(page,0);await pick(page,0);
+    const layout=await page.evaluate(()=>{
+      const outer=document.querySelector("#outro").getBoundingClientRect();
+      const names=["#endtitle","#reflection","#compare","#restart","#return"];
+      const boxes=names.map(s=>({selector:s,rect:document.querySelector(s).getBoundingClientRect()}));
+      return{outer:{top:outer.top,bottom:outer.bottom,left:outer.left,right:outer.right},
+       boxes:boxes.map(({selector,rect})=>({selector,top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right})),
+       w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,vw:innerWidth,vh:innerHeight};
+    });
+    assert.ok(layout.boxes.every(r=>r.top>=layout.outer.top-2&&r.bottom<=layout.outer.bottom+2&&r.left>=layout.outer.left-2&&r.right<=layout.outer.right+2),JSON.stringify({viewport,layout}));
+    assert.ok(layout.w<=layout.vw+2&&layout.h<=layout.vh+2,JSON.stringify({viewport,layout}));
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
