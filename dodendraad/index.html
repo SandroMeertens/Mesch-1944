@@ -21,8 +21,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 @keyframes drift{from{transform:translateX(-1%) scale(1)}to{transform:translateX(3%) scale(1.05)}}
 @keyframes shimmer{from{opacity:.42;transform:translateX(-2%)}to{opacity:.8;transform:translateX(2%)}}
 @keyframes light{to{opacity:.42;transform:translateX(-1%)}}
-@keyframes arrival{from{opacity:.4;transform:scale(1.035) translateX(1%)}to{opacity:1;transform:scale(1) translateX(0)}}
-.arrival svg{animation:arrival .65s ease-out both}
+@keyframes arrival{from{opacity:.28;transform:scale(1.035) translateX(var(--camera-drift,1.4%))}to{opacity:1;transform:scale(1) translateX(0)}}
+.arrival svg{animation:arrival .85s cubic-bezier(.15,.55,.3,1) both}
 #top{position:absolute;inset:clamp(16px,3vw,34px) clamp(18px,4vw,60px) auto;display:flex;justify-content:space-between;gap:15px;align-items:start;pointer-events:none}
 #top button{pointer-events:auto}
 #eyebrow{font-size:clamp(11px,1.35vw,15px);font-weight:750;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
@@ -784,8 +784,9 @@ function portraitSVG(idx){
  '<rect width="400" height="650" filter="url(#grain)" opacity=".8" />'+
  '<path d="M12 590Q200 538 405 615" stroke="#e7d6a5" stroke-width="5" fill="none" opacity=".09"/></svg>';
 }
-function render(){
+function render(direction=1){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
+backdrop.style.setProperty("--camera-drift",direction<0?"-1.4%":"1.4%");
 $("#stage").dataset.night=s.night?"true":"false";
 $("#stage").dataset.branch=branch||"begin";
 werkAanwijzingenBij();
@@ -895,7 +896,7 @@ for(const id of [...bronnenBekeken])if(![...remaining].some(sceneId=>archiefIds[
 current=previous.id;completed.delete(current);pendingNext=null;currentChoice=null;
 branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
-render();place.focus({preventScroll:true});
+render(-1);place.focus({preventScroll:true});
 }
 function logboekText(){
  const facts=[...new Set([...evidence,...[...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean)])];
