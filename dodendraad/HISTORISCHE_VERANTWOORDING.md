@@ -40,6 +40,14 @@ De **Atlas V-route** speelt zich af in de nacht van **3 op 4 januari 1917**. Daa
 
 Het onderzoeksdossier telt verschillende soorten ontdekkingen mee. Het downloadbare logboek maakt een onderscheid tussen: **echte onderzochte beeldbronnen** (met de oorspronkelijke bronlinks), **vragen en reacties van het kind**, en **aanwijzingen uit de artistieke spelwereld** (die nog met historische bronnen gecontroleerd moeten worden).
 
+## Eerste geïntegreerde olieverfschildering: grensgezin (1915)
+
+Een nieuw gegenereerd, schilderachtig beeld wordt gebruikt in de scène **‘De boerderij aan de grens’ (1915)**. De voorstelling toont een samengesteld gezelschap bij een afgesloten grens, met een houten versperring, boerderijen en een bewaker op afstand. **Dit is een illustratie, geen originele foto van Eijsden, Moelingen of een gedocumenteerde familie.** Het type versperring is ontleend aan algemene historische voorbeelden, niet aan een volledig vastgesteld lokaal bouwplan. Een zichtbaar jaartal 1915 betekent **niet** dat we de dag van het afgebeelde moment kennen.
+
+De schildering is uitsluitend aan scènes vanaf 1915 toe te wijzen. Zo kan er in het **1914-hoofdstuk geen elektrische Dodendraad staan**. Een lichte gecomprimeerde AVIF-versie van 640 × 360 px is bedoeld voor telefoons; op schermen vanaf 800 px breed gebruikt de game een grotere AVIF van 1024 × 576 px. Als AVIF of de verbinding faalt, verschijnt de bestaande vectorillustratie automatisch. Dit vermindert laadkosten, maar de grotere variant is nog niet een definitieve, hoogwaardige 4K-archiefwaardige schildering.
+
+De twee beeldbestanden blijven onderdeel van de GitHub-repository zelf, en niet van een externe AI-dienst. Het bijschrift **‘Artistieke reconstructie · geen archieffoto of exacte locatie’** verschijnt op de geschilderde scène. Voor echt bewijs gebruikt het spel de afzonderlijke archiefweergave en gedocumenteerde bronnen.
+
 ## Wat de game **niet** bewijst
 
 - De getekende landschappen, de houding van figuren, de getoonde boerderijen en het precieze uiterlijk van de Atlas V zijn **artistieke reconstructies**; niet gepresenteerd als archieffoto.
