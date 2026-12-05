@@ -488,10 +488,10 @@ $("#lookpoint").textContent=bekeken.has(s.id)?"✓ Detail bekeken":"◉ Kijk hie
 $("#lookpoint").toggleAttribute("data-observed",bekeken.has(s.id));}
 $("#lookpanel").hidden=true;
 backdrop.innerHTML=hills(s);backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
-place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName();
+place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName()+" · "+Math.min(history.length+1,4)+"/4";
 back.disabled=history.length===0;
 const done=completed.has(current);
-next.textContent=pendingNext==="einde"?"Bekijk jouw verhaal →":done?"Volg jouw keuze →":"Kies jouw vervolg →";
+next.textContent=pendingNext==="einde"?"Bekijk jouw verhaal →":done?"→ "+(byId.get(pendingNext)?.place||"Verder"):"Kies jouw vervolg →";
 talk.toggleAttribute("data-required",!done);talk.textContent=done?"◉ Bekijk gesprek":"◉ Maak een keuze";
 mission.hidden=done;note.hidden=true;
 }
@@ -516,7 +516,7 @@ btn.onclick=()=>{
  story.textContent=entry.reply;
  choices.replaceChildren();
  const done=document.createElement("button");done.className="action primary";done.type="button";
- done.textContent=entry.next==="einde"?"Bekijk jouw onderzoek →":"Volg dit verhaal →";
+ done.textContent=entry.next==="einde"?"Bekijk jouw onderzoek →":"Verder naar "+(byId.get(entry.next)?.place||"de volgende plek")+" →";
  done.onclick=()=>{hideConversation();forward()};
  choices.append(done);
  close.hidden=false;delete dialogue.dataset.locked;
