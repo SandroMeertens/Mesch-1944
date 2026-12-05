@@ -22,6 +22,11 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #place{font-size:clamp(15px,2.1vw,23px);color:var(--paper);font-weight:550}
 #chapter{font-size:clamp(12px,1.5vw,16px);color:var(--muted);margin-top:4px}
 #help{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#17251edc}
+.top-actions{display:flex;align-items:center;gap:7px;pointer-events:auto}
+#dossier-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;background:#17251edc;font-weight:650;font-size:clamp(12px,1.35vw,15px)}
+#dossier .panel{width:min(720px,100%)}#clues{display:grid;gap:8px;max-height:min(53vh,430px);overflow:auto;scrollbar-width:thin}
+.clue{padding:10px 12px;border-left:3px solid var(--gold);background:#f9e4b10b;font-size:clamp(13px,1.6vw,18px);line-height:1.35}
+#stage[data-branch="atlas"] #weather{background:radial-gradient(ellipse at 60% 20%,#cbddea42,transparent 58%)}
 #mission{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(108px,17vh,180px);max-width:min(550px,65vw);padding:12px 17px;border-left:3px solid var(--gold);background:#101d17c9;border-radius:5px}
 #mission b{display:block;color:var(--gold);font-size:clamp(11px,1.3vw,15px);letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
 #mission p{margin:0;font:clamp(16px,2vw,24px)/1.3 Georgia,serif}
@@ -56,7 +61,7 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 a{color:#f4d79a}
 @media (max-aspect-ratio:1/1){
 #sceneart svg{width:100%;height:100%;object-fit:cover;object-position:center}
-#top{inset:18px 18px auto}h1{font-size:clamp(36px,9vw,66px)}#place{font-size:16px}
+#top{inset:18px 18px auto}h1{font-size:clamp(36px,9vw,66px)}#place{font-size:16px}#dossier-toggle{padding:7px 9px;font-size:11px}
 #mission{left:18px;bottom:140px;max-width:calc(100vw - 36px);padding:9px 12px}#mission p{font-size:16px}
 #controls{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}#controls .nav{font-size:13px;padding:9px 11px}#talk{font-size:13px;padding:9px 13px}
 #dialogue{display:flex;flex-direction:column}
@@ -76,7 +81,7 @@ a{color:#f4d79a}
 </style></head>
 <body><main id="stage">
 <div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div>
-<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></header>
+<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><div class="top-actions"><button id="dossier-toggle" type="button" aria-label="Bekijk jouw verzamelde aanwijzingen">Aanwijzingen <span id="clue-count">0</span></button><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></div></header>
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
@@ -99,6 +104,12 @@ a{color:#f4d79a}
 <p>De grensversperring werd vanaf 1915 aangelegd door de Duitse bezetter langs België en Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
 <p><small>Historische verdieping: <a href="https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/" target="_blank" rel="noopener noreferrer">Stichting Eijsdens Verleden – Vlucht naar de vrijheid (inclusief Atlas V)</a>; <a href="https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/" target="_blank" rel="noopener noreferrer">Eijsden – vluchtelingen in 1914</a>; <a href="https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf" target="_blank" rel="noopener noreferrer">Historische grensroute en kaart van de draad</a>.</small></p>
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
+</div></section>
+<section id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden><div class="panel">
+<p class="kicker">Jouw onderzoeksdossier</p><h2 id="dossier-title">Wat heb je ontdekt?</h2>
+<p>Elke keuze geeft je een andere aanwijzing. Controleer je conclusies later met echte historische bronnen.</p>
+<div id="clues" aria-live="polite"></div>
+<div class="actions"><button id="dossier-close" class="action primary" type="button">Terug naar de wereld</button></div>
 </div></section>
 </main><script>
 "use strict";
@@ -172,7 +183,10 @@ const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer;
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
-function choose(entry){currentChoice=entry;if(entry.thread&&!branch)branch=entry.thread;remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
+function choose(entry){currentChoice=entry;branch=null;evidence=[];
+for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
+if(entry.thread&&!branch)branch=entry.thread;
+remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 function hills(scene){
 const [sky,light,ground]=scene.palette;
@@ -188,8 +202,54 @@ Array.from({length:18},(_,i)=>'<path d="M'+(i*100-55)+' '+(515+(i%4)*19)+'q-15 -
 (scene.figures?'<g fill="#343d35"><circle cx="980" cy="580" r="16"/><path d="M963 601h34l22 106h-76Z"/><circle cx="1040" cy="585" r="12"/><path d="M1025 600h30l20 85h-70Z"/></g>':'')+
 (scene.wire?wireSVG(scene):'')+
 (scene.stumps?'<g stroke="#574c38" stroke-width="16"><path d="M420 650v-86m260 58v-79m300 100v-85"/></g>':'')+
+sceneDetailsSVG(scene)+
 '<path d="M0 740Q550 625 1600 745" fill="none" stroke="#e0d1a9" stroke-width="9" opacity=".15"/>'+
 '</svg>';
+}
+// Artistieke reconstructie: ieder spoor heeft een eigen visueel herkenbare omgeving.
+// Historische foto's worden nergens geïmiteerd of als bewijs gebruikt.
+function sceneDetailsSVG(s){
+ const id=s.id;
+ if(s.river){
+  const boat=(id==="atlasboot"||id==="atlas");
+  return '<g><path d="M-50 600Q360 548 760 612T1660 585V900H-50Z" fill="#64878d"/>'+
+  '<path d="M-20 663Q460 615 825 687T1650 648" stroke="#d1d2b5" stroke-width="16" opacity=".29" fill="none"/>'+
+  '<path d="M10 768Q470 697 980 762T1670 740" stroke="#d9d5b6" stroke-width="9" opacity=".2" fill="none"/>'+
+  '<path d="M0 842Q300 790 620 868L100 980H0Z" fill="#394d36"/>'+
+  '<path d="M1310 572L1498 550L1550 900L1360 900Z" fill="#496047" opacity=".8"/>'+
+  (boat?'<g transform="translate(740 615)"><path d="M-290 63h570l-46 65h-463Z" fill="#343a33" stroke="#9e8a70" stroke-width="6"/>'+
+  '<rect x="-110" y="-10" width="160" height="74" rx="3" fill="#696256"/><path d="M-148 6h85m142 0h95" stroke="#c7b491" stroke-width="6"/>'+
+  '<rect x="-95" y="-36" width="31" height="29" fill="#302e2b"/><path d="M-86 -37v-82" stroke="#393631" stroke-width="14"/>'+
+  '<path d="M-35 -122Q3 -180 36 -120" stroke="#dbd0b1" stroke-width="28" opacity=".13" fill="none"/>'+
+  '<path d="M-250 128q140 35 260 0t250 5" stroke="#c9d8c6" stroke-width="12" opacity=".39" fill="none"/></g>':'')+'</g>';
+ }
+ let details='';
+ if(id==="start"){
+  details='<g opacity=".95"><path d="M1440 410l8 236m-22-200h49" stroke="#5b5949" stroke-width="10"/>'+
+  '<path d="M1454 410q-12-24-34-4" stroke="#4f604c" stroke-width="28" opacity=".6"/></g>';
+ }
+ if(id==="vlucht"||id==="opvang"){
+  details+='<g transform="translate(485 575)"><ellipse cx="0" cy="-48" rx="23" ry="28" fill="#ba9879"/>'+
+  '<path d="M-27 -12L24 -11l33 175h-116Z" fill="#494c40"/>'+
+  '<path d="M-80 32h42v88h-42Z" fill="#5b4b37"/><rect x="-85" y="118" width="48" height="13" fill="#3c372c"/>'+
+  '<path d="M-85 30h54" stroke="#b09a76" stroke-width="5"/></g>';
+ }
+ if(id==="kind"){
+  details+='<g transform="translate(500 640)"><ellipse cx="0" cy="-75" rx="21" ry="25" fill="#ccad8a"/>'+
+  '<path d="M-22 -48h46l25 110h-100Z" fill="#6a5a49"/><path d="M-23 61l-7 58m54-58 6 58" stroke="#474439" stroke-width="17"/></g>';
+ }
+ if(id==="boer"||id==="familie"){
+  details+='<g transform="translate(325 530)"><path d="M0 32h148v132H0Z" fill="#b5a38b"/>'+
+  '<path d="M-14 40 77 -38 164 40Z" fill="#5f5545"/>'+
+  '<rect x="52" y="81" width="39" height="83" fill="#4a493c"/></g>';
+ }
+ if(id==="bewaking"||id==="bevel"){
+  details+='<g transform="translate(1130 605)"><ellipse cy="-80" cx="0" rx="21" ry="23" fill="#baa181"/>'+
+  '<path d="M-28-58h57l25 125h-108Z" fill="#40453b"/>'+
+  '<path d="M-30-102h61l17 15h-94Z" fill="#333d35"/>'+
+  '<path d="M-17 58l-9 68m42-68 9 68" stroke="#383f38" stroke-width="20"/></g>';
+ }
+ return details;
 }
 function wireSVG(scene){
 let posts='';
@@ -208,6 +268,8 @@ return '<svg viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" xmlns="h
 }
 function render(){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
+$("#stage").dataset.branch=branch||"begin";
+$("#clue-count").textContent=String(evidence.length);
 backdrop.innerHTML=hills(s);backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
 place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName();
 back.disabled=history.length===0;
@@ -254,7 +316,9 @@ current=pendingNext;pendingNext=null;currentChoice=null;render();place.focus({pr
 }
 function rewind(){
 if(!history.length)return;
+const leaving=current;
 const previous=history.pop();
+completed.delete(leaving);
 current=previous.id;completed.delete(current);pendingNext=null;currentChoice=null;
 branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
@@ -287,10 +351,17 @@ talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
 $("#restart").onclick=restart;
 $("#return").onclick=()=>{$("#outro").hidden=true;place.focus({preventScroll:true})};
+$("#dossier-toggle").onclick=()=>{
+ const panel=$("#clues");panel.replaceChildren();
+ const facts=evidence.length?evidence:["Je hebt nog geen aanwijzingen verzameld. Kies een gesprek om het onderzoek te beginnen."];
+ for(const [i,fact] of facts.entries()){const p=document.createElement("p");p.className="clue";p.textContent=evidence.length?(i+1)+". "+fact:fact;panel.append(p)}
+ $("#dossier").hidden=false;$("#dossier-close").focus({preventScroll:true});
+};
+$("#dossier-close").onclick=()=>{$("#dossier").hidden=true;$("#dossier-toggle").focus({preventScroll:true})};
 $("#help").onclick=()=>{$("#about").hidden=false;$("#aboutclose").focus({preventScroll:true})};
 $("#aboutclose").onclick=()=>{$("#about").hidden=true;$("#help").focus({preventScroll:true})};
 document.addEventListener("keydown",event=>{
-if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!dialogue.hidden)return;
+if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!$("#dossier").hidden||!dialogue.hidden)return;
 if(event.key==="ArrowRight"){event.preventDefault();forward()}
 if(event.key==="ArrowLeft"){event.preventDefault();rewind()}
 });
