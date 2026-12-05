@@ -10,6 +10,13 @@
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff3bf;outline-offset:3px}
 #stage{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#17251e;isolation:isolate}
 #sceneart,#sceneart svg{position:absolute;inset:0;width:100%;height:100%}#sceneart svg{object-fit:cover}
+#sceneart .scene-painting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:1;pointer-events:none;filter:contrast(1.04) saturate(.91)}
+#sceneart .scene-painting[data-loading="true"]{opacity:0}
+#sceneart .scene-painting[data-loading="false"]{animation:paintReveal .95s cubic-bezier(.17,.53,.27,1) both}
+@keyframes paintReveal{from{opacity:0;filter:blur(8px) brightness(.66) contrast(1.04)}to{opacity:1;filter:blur(0) brightness(1) contrast(1.04) saturate(.91)}}
+#painting-caption{position:absolute;right:clamp(15px,3vw,48px);bottom:clamp(90px,13vh,124px);z-index:2;max-width:min(310px,42vw);padding:7px 10px;background:#1a231ddb;border:1px solid #e8d2a35c;border-radius:6px;pointer-events:none;color:#f0e2c7;font-size:clamp(10px,1vw,12px);line-height:1.2;text-align:right}
+@media(max-aspect-ratio:3/4){#sceneart .scene-painting{object-position:30% 50%}#painting-caption{right:12px;bottom:110px;max-width:180px;font-size:10px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#sceneart .scene-painting[data-loading="false"]{animation:none}}
 #veil{position:absolute;inset:0;background:linear-gradient(90deg,#0b1712bd,#10201940 52%,#0b1711a1),linear-gradient(0deg,#07110cdd,transparent 28%,transparent 78%,#08130ed0);pointer-events:none}
 #weather{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse at 70% 22%,#eed7a025,transparent 42%);mix-blend-mode:screen;animation:light 10s ease-in-out infinite alternate}
 #weather:before{content:"";position:absolute;left:2%;right:2%;top:48%;height:28%;border-radius:50%;background:linear-gradient(180deg,transparent 0%,#e0e0c518 35%,#dce4d026 52%,transparent 100%);filter:blur(19px);opacity:.4;animation:drift 18s ease-in-out infinite alternate}
@@ -169,7 +176,9 @@ a{color:#f4d79a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><main id="stage">
-<div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div><p id="tijdsprong" aria-live="polite" hidden></p>
+<div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div>
+<p id="painting-caption" hidden>Artistieke reconstructie van de grens na 1915 · geen archieffoto of exacte locatie</p>
+<p id="tijdsprong" aria-live="polite" hidden></p>
 <button id="lookpoint" type="button" aria-label="Onderzoek een detail op deze plek">◉ Kijk hier</button>
 <section id="lookpanel" aria-labelledby="looktitle" hidden><p class="kicker">Historisch onderzoek</p><h2 id="looktitle"></h2>
 <p id="lookbody"></p><small id="lookdisclaimer">Een getekend detail is geen archiefbewijs. Controleer het met historische bronnen.</small>
@@ -460,6 +469,16 @@ slot:{prompt:"Is de hele geschiedenis nu onderzocht?",antwoord:"Nee. Je volgde �
 ["Alleen het spannendste deel van mijn route.","Spanning maakt een verhaal boeiend, maar bronnen helpen je het te begrijpen."]
 ]}
 };
+// Geoptimaliseerde schildering uit de eigen beeldontwikkeling.
+// Alleen bij een post-1915-scène tonen: vóór 1915 bestond de elektrische draad niet.
+// Voor de overige plekken en zonder AVIF-ondersteuning blijft de SVG-reconstructie.
+const GESCHILDERDE_PLATEN={
+ familie:{bestand:"assets/dodendraad_1915_schildering_mobile.avif",jaar:"1915",versie:"eerste mobiele schildering"}
+};
+function schilderijBij(scene){
+ const result=GESCHILDERDE_PLATEN[scene.id];
+ return result&&Number(scene.year)>=1915?result:null;
+}
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
 const STORAGE_KEY="dodendraad-spelroute-v2";
@@ -496,6 +515,7 @@ function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice={...entry,reflectie:null};branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 if(entry.thread&&!branch)branch=entry.thread;
+if(entry.next==="familie"){const preload=new Image();preload.src=GESCHILDERDE_PLATEN.familie.bestand}
 remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 function werkAanwijzingenBij(){
@@ -799,7 +819,19 @@ if(kijk){$("#lookpoint").style.setProperty("--look-x",kijk.x+"%");$("#lookpoint"
 $("#lookpoint").textContent=bekeken.has(s.id)?"✓ Detail bekeken":"◉ Kijk hier";
 $("#lookpoint").toggleAttribute("data-observed",bekeken.has(s.id));}
 $("#lookpanel").hidden=true;
-backdrop.innerHTML=hills(s);backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
+backdrop.innerHTML=hills(s);
+const schilderij=schilderijBij(s);
+$("#painting-caption").hidden=!schilderij;
+if(schilderij){
+ const plaat=document.createElement("img");
+ plaat.className="scene-painting";plaat.alt="";plaat.decoding="async";
+ plaat.dataset.loading="true";
+ plaat.onload=()=>{plaat.dataset.loading="false"};
+ plaat.onerror=()=>{plaat.remove();$("#painting-caption").hidden=true};
+ plaat.src=schilderij.bestand;
+ backdrop.append(plaat);
+}
+backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
 place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName()+" · "+Math.min(history.length+1,4)+"/4";
 back.disabled=history.length===0;
 const done=completed.has(current);
