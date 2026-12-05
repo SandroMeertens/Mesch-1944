@@ -56,7 +56,8 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #choices{display:grid;gap:8px}#choices .action{width:100%}
 #close{position:absolute;right:clamp(12px,2.5vw,36px);top:clamp(12px,2.5vw,30px);z-index:6;border:1px solid var(--line);background:#19261edf;border-radius:99px;padding:8px 14px;min-height:40px}
 #dialogue[data-locked] #close{display:none}
-#outro .panel{max-width:850px}#reflection{padding:10px 15px;border-left:3px solid var(--gold);background:#ffffff0b}
+#outro .panel{max-width:850px}#outro #reflection p{font-size:clamp(12px,1.65vw,18px);line-height:1.28;margin:0 0 5px}
+#outro .actions .action{font-size:clamp(11px,1.25vw,15px);padding:8px 12px}#reflection{padding:10px 15px;border-left:3px solid var(--gold);background:#ffffff0b}
 #about .panel{width:min(750px,100%)}
 a{color:#f4d79a}
 @media (max-aspect-ratio:1/1){
@@ -96,7 +97,7 @@ a{color:#f4d79a}
 <p>In bezet België controleerde het Duitse leger de grens. Nederland bleef neutraal. Voor families, vluchtelingen en grensbewoners kreeg die grens een heel andere betekenis.</p>
 <div id="reflection"><p><b>Terug naar je bestaande Kindante-logboek</b></p><p>Hoe werd de grens levensgevaarlijk? Gebruik één detail van vóór de versperring en één detail van ná de aanleg. Leg uit wat Nederland en België van elkaar onderscheidde.</p><p>Welke vraag wil je met een historische bron verder onderzoeken?</p></div>
 <p><small>Voor het WOI-onderzoek: onderscheid de fictieve gesprekken van de historische feiten. Deze wereld is een artistieke reconstructie, geen archieffoto of letterlijke ooggetuigenverklaring.</small></p>
-<div class="actions"><button class="action primary" id="restart" type="button">Opnieuw ontdekken ↻</button><button class="action" id="return" type="button">Terug naar de grens</button></div>
+<div class="actions"><button class="action primary" id="compare" type="button">Onderzoek een ander perspectief →</button><button class="action" id="restart" type="button">Opnieuw beginnen ↻</button><button class="action" id="return" type="button">Terug naar de grens</button></div>
 </div></section>
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="abouttitle" hidden><div class="panel">
 <p class="kicker">Voor leerlingen en leerkrachten</p><h2 id="abouttitle">Over deze wereld</h2>
@@ -180,7 +181,7 @@ const backdrop=$("#sceneart"),place=$("#place"),chapter=$("#chapter"),mission=$(
 const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
 const dialogue=$("#dialogue"),portrait=$("#portrait"),role=$("#role"),personname=$("#personname"),story=$("#story"),choices=$("#choices"),close=$("#close");
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
-let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer;
+let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice=entry;branch=null;evidence=[];
@@ -336,6 +337,7 @@ $("#reflection").innerHTML="";
 for(const paragraph of [
 "Jouw ontdekkingen: "+(lines[branch]||"Je onderzocht de grens tijdens de Eerste Wereldoorlog."),
 "Wat je hebt verzameld: "+evidence.slice(0,4).join(" · "),
+...(earlierPerspective?[("Vergelijk: eerder onderzocht je "+earlierPerspective.name+". Daarbij vond je: "+earlierPerspective.clue+" Wat verklaart het verschil met jouw huidige route?")]:[]),
 "Logboekvraag: Hoe werd de grens levensgevaarlijk? Gebruik twee concrete details en leg uit wat Nederland en België onderscheidde.",
 "Nieuwe onderzoeksvraag: Wat zou je in een echte historische bron willen controleren?"
 ]){
@@ -343,13 +345,16 @@ for(const paragraph of [
 }
 $("#outro").hidden=false;$("#restart").focus({preventScroll:true});
 }
-function restart(){
+function restart(keepEarlier=false){
+if(keepEarlier)earlierPerspective={name:branchName(),clue:evidence[0]||"Je hebt de grens vanuit een ander perspectief bekeken."};
+else earlierPerspective=null;
 current="start";history=[];completed.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
-$("#restart").onclick=restart;
+$("#restart").onclick=()=>restart(false);
+$("#compare").onclick=()=>restart(true);
 $("#return").onclick=()=>{$("#outro").hidden=true;place.focus({preventScroll:true})};
 $("#dossier-toggle").onclick=()=>{
  const panel=$("#clues");panel.replaceChildren();
