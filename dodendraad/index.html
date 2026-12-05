@@ -365,7 +365,7 @@ image.src=record.image;
   button.onclick=()=>{
    $("#archive-feedback").textContent=(correct?"Goed onderzocht. ":"Niet helemaal. ")+record.explanation;
    $("#archive-feedback").hidden=false;
-   if(correct){bronnenBekeken.add(name);saveProgress();$("#archief-toggle").textContent="✓ Bron onderzocht"; }
+   if(correct){bronnenBekeken.add(name);saveProgress();werkAanwijzingenBij();$("#archief-toggle").textContent="✓ Bron onderzocht"; }
   };options.append(button);
  }
  $("#archive").hidden=false;$("#archive-options button").focus({preventScroll:true});
@@ -498,6 +498,9 @@ for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thr
 if(entry.thread&&!branch)branch=entry.thread;
 remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
+function werkAanwijzingenBij(){
+ $("#clue-count").textContent=String(evidence.length+bekeken.size+bronnenBekeken.size);
+}
 // Landschapslagen voor een rijkere, geschilderd-ogende wereld op elk schermformaat.
 // Alle bouwmassa's, bomen en sporen zijn illustratief; geen exacte historische geografie.
 function skyAtmosphereSVG(s){
@@ -785,7 +788,7 @@ function render(){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
 $("#stage").dataset.night=s.night?"true":"false";
 $("#stage").dataset.branch=branch||"begin";
-$("#clue-count").textContent=String(evidence.length+bekeken.size+bronnenBekeken.size);
+werkAanwijzingenBij();
 const bronId=archiefIds[s.id];
 $("#archief-toggle").hidden=!bronId;
 $("#archief-toggle").textContent=bronId&&bronnenBekeken.has(bronId)?"✓ Bron onderzocht":"Echte bron";
@@ -901,6 +904,9 @@ function logboekText(){
  "Eerste Wereldoorlog · grens bij Eijsden en Moelingen",
  "",
  "Mijn gevolgde verhaal: "+branchName(),
+ "Authentieke bronnen die ik heb vergeleken:",
+ ...[...bronnenBekeken].map(id=>ARCHIEFBEELDEN[id].title+" | "+ARCHIEFBEELDEN[id].link),
+ "",
  "Mijn reacties op tegenvragen (geen historische bron):",
  ...[...history.map(step=>step.choice?.reflectie),currentChoice?.reflectie].filter(Boolean).map((answer,i)=>(i+1)+". "+answer),
  "",
@@ -983,7 +989,7 @@ $("#lookpoint").onclick=()=>{
 $("#lookclose").onclick=()=>{$("#lookpanel").hidden=true;$("#lookpoint").focus({preventScroll:true})};
 $("#looksave").onclick=()=>{
  bekeken.add(current);$("#lookpanel").hidden=true;
- $("#clue-count").textContent=String(evidence.length+bekeken.size);
+ werkAanwijzingenBij();
  $("#lookpoint").textContent="✓ Detail bekeken";$("#lookpoint").dataset.observed="";
  saveProgress();$("#lookpoint").focus({preventScroll:true});
 };
