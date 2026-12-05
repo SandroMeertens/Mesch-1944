@@ -27,6 +27,8 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #dossier .panel{width:min(720px,100%)}#clues{display:grid;gap:8px;max-height:min(53vh,430px);overflow:auto;scrollbar-width:thin}
 .clue{padding:10px 12px;border-left:3px solid var(--gold);background:#f9e4b10b;font-size:clamp(13px,1.6vw,18px);line-height:1.35}
 #stage[data-branch="atlas"] #weather{background:radial-gradient(ellipse at 60% 20%,#cbddea42,transparent 58%)}
+#tijdsprong{position:absolute;z-index:3;top:31%;left:50%;transform:translate(-50%,-50%);pointer-events:none;max-width:min(560px,84vw);padding:11px 20px;background:#1a271cda;border:1px solid #e6d3a275;border-radius:8px;box-shadow:0 6px 25px #000b;font:italic clamp(18px,2.4vw,27px)/1.2 Georgia,serif;text-align:center;color:#fff4d7;text-shadow:0 2px 6px #000;animation:cinematictime 1.5s ease both}
+@keyframes cinematictime{0%{opacity:0;transform:translate(-50%,-42%)}18%,78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%)}}
 #lookpoint{position:absolute;z-index:2;left:var(--look-x,70%);top:var(--look-y,54%);transform:translate(-50%,-50%);border:2px solid #fff1c6;border-radius:99px;background:#1a2e22ee;color:#fff4d8;padding:10px 14px;min-height:44px;box-shadow:0 0 0 7px #f7deb724,0 4px 18px #0009;font-size:clamp(12px,1.3vw,16px);font-weight:750;white-space:nowrap;animation:lookpulse 3s ease-in-out infinite}
 #lookpoint[data-observed]{background:#344f3c;border-color:#bbd1ae;box-shadow:0 2px 13px #0009;animation:none}
 @keyframes lookpulse{50%{box-shadow:0 0 0 14px #f7deb710,0 6px 25px #000a}}
@@ -105,7 +107,7 @@ a{color:#f4d79a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><main id="stage">
-<div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div>
+<div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div><p id="tijdsprong" aria-live="polite" hidden></p>
 <button id="lookpoint" type="button" aria-label="Onderzoek een detail op deze plek">◉ Kijk hier</button>
 <section id="lookpanel" aria-labelledby="looktitle" hidden><p class="kicker">Historisch onderzoek</p><h2 id="looktitle"></h2>
 <p id="lookbody"></p><small id="lookdisclaimer">Een getekend detail is geen archiefbewijs. Controleer het met historische bronnen.</small>
@@ -477,14 +479,30 @@ btn.onclick=()=>{
 return btn;
 }
 function hideConversation(){dialogue.hidden=true;close.hidden=true;delete dialogue.dataset.locked;talk.focus({preventScroll:true})}
+let overgangTimer;
+function toonTijdsprong(from,to){
+ const banner=$("#tijdsprong");clearTimeout(overgangTimer);
+ if(from.year===to.year){banner.hidden=true;return}
+ const verschil=Number(to.year)-Number(from.year);
+ banner.textContent=to.year==="1915"?"Een jaar later: de elektrische versperring verandert het grenslandschap.":
+ to.year==="1917"?"De draad staat er al. Een bijzondere gebeurtenis bij de Maas.":
+ to.year==="1918"?"De oorlog loopt ten einde. De gevolgen blijven voelbaar.":
+ "Het verhaal gaat verder.";
+ banner.hidden=false;banner.style.animation="none";void banner.offsetWidth;banner.style.animation="";
+ overgangTimer=setTimeout(()=>{banner.hidden=true},1500);
+}
 function forward(){
 if(!completed.has(current)){showNote("Maak eerst een keuze in het gesprek");showConversation();return}
 if(pendingNext==="einde"){showEnding();return}
 if(!byId.has(pendingNext)){showNote("Kies eerst welk spoor je volgt");return}
+const previous=scene();
 history.push({id:current,choice:currentChoice});
-current=pendingNext;pendingNext=null;currentChoice=null;render();place.focus({preventScroll:true});
+current=pendingNext;pendingNext=null;currentChoice=null;render();
+toonTijdsprong(previous,scene());
+place.focus({preventScroll:true});
 }
 function rewind(){
+$("#tijdsprong").hidden=true;clearTimeout(overgangTimer);
 if(!history.length)return;
 const leaving=current;
 const previous=history.pop();
@@ -515,6 +533,7 @@ for(const paragraph of [
 $("#outro").hidden=false;$("#restart").focus({preventScroll:true});
 }
 function restart(keepEarlier=false){
+$("#tijdsprong").hidden=true;clearTimeout(overgangTimer);
 if(keepEarlier)earlierPerspective={name:branchName(),clue:evidence[0]||"Je hebt de grens vanuit een ander perspectief bekeken."};
 else earlierPerspective=null;
 current="start";history=[];completed.clear();bekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
