@@ -80,7 +80,7 @@ a{color:#f4d79a}
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
-<section id="intro"><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin of de grensbewaking. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
+<section id="intro"><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin, de grensbewaking of de tocht van de Atlas V. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
 <section id="dialogue" role="dialog" aria-modal="true" aria-labelledby="personname" hidden>
 <div id="portrait" aria-hidden="true"></div>
 <div id="chat"><p class="kicker" id="role"></p><h2 id="personname"></h2><p id="story"></p><div id="choices"></div></div>
@@ -95,9 +95,9 @@ a{color:#f4d79a}
 </div></section>
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="abouttitle" hidden><div class="panel">
 <p class="kicker">Voor leerlingen en leerkrachten</p><h2 id="abouttitle">Over deze wereld</h2>
-<p>Deze interactieve praatplaat heeft drie verhaallijnen en meerdere keuzes die het vervolg veranderen. De Eerste Wereldoorlog blijft historisch dezelfde gebeurtenis; alleen je onderzoeksroute verandert.</p>
+<p>Deze interactieve praatplaat heeft vier verhaallijnen en meerdere keuzes die het vervolg veranderen. De Eerste Wereldoorlog blijft historisch dezelfde gebeurtenis; alleen je onderzoeksroute verandert.</p>
 <p>De grensversperring werd vanaf 1915 aangelegd door de Duitse bezetter langs België en Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
-<p><small>Bronnen voor verdieping: Stichting Eijsdens Verleden, ‘Schampschot’; Stichting Eijsdens Verleden, ‘Vlucht naar de vrijheid’; Industriecultuur.be, ‘Dodendraad’; NPO Kennis, ‘Hoe beleefde Nederland de Eerste Wereldoorlog?’</small></p>
+<p><small>Historische verdieping: <a href="https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/" target="_blank" rel="noopener noreferrer">Stichting Eijsdens Verleden – Vlucht naar de vrijheid (inclusief Atlas V)</a>; <a href="https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/" target="_blank" rel="noopener noreferrer">Eijsden – vluchtelingen in 1914</a>; <a href="https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf" target="_blank" rel="noopener noreferrer">Historische grensroute en kaart van de draad</a>.</small></p>
 <div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
 </div></section>
 </main><script>
@@ -108,7 +108,8 @@ const scenes=[
 {id:"start",year:"1914",place:"Bij de grensweg",sub:"Kies wie je gaat volgen",palette:["#728b88","#c7b394","#667952"],wire:false,house:true,person:"Een inwoner van Eijsden",role:"Nederlandse grensbewoner",story:"Aan deze kant van de grens ligt Nederland. Het land blijft neutraal. België wordt bezet door Duitse troepen. Mensen wonen vlak bij elkaar, maar hun ervaringen zijn heel verschillend.",ask:"Welk verhaal wil jij onderzoeken?",options:[
 {label:"Volg iemand die uit België vlucht",reply:"Je kiest het spoor van een vluchteling. Wat betekent veiligheid als je je huis moet verlaten?",next:"vlucht",thread:"vluchteling",evidence:"Nederland bleef neutraal; bezet België niet."},
 {label:"Volg een gezin dat aan de grens woont",reply:"Je onderzoekt hoe een elektrische grensversperring het dagelijks leven van buren veranderde.",next:"familie",thread:"grensgezin",evidence:"De oorlog veranderde de grens, ook zonder Nederlandse deelname aan de gevechten."},
-{label:"Bekijk de grens vanuit de bewaking",reply:"Je onderzoekt waarom de bezetter de grens wilde afsluiten en welke informatie een bewaker wel en niet had.",next:"bewaking",thread:"bewaking",evidence:"De Duitse bezetter wilde bewegingen en contact over de grens controleren."}
+{label:"Bekijk de grens vanuit de bewaking",reply:"Je onderzoekt waarom de bezetter de grens wilde afsluiten en welke informatie een bewaker wel en niet had.",next:"bewaking",thread:"bewaking",evidence:"De Duitse bezetter wilde bewegingen en contact over de grens controleren."},
+{label:"Volg de bijzondere tocht van de Atlas V",reply:"Je volgt de historische sleepboot Atlas V. In januari 1917 bereikte die vanuit Luik de Nederlandse grens bij Eijsden.",next:"atlas",thread:"atlas",evidence:"In januari 1917 bereikte de sleepboot Atlas V vanuit Luik de Nederlandse grens bij Eijsden."}
 ]},
 {id:"vlucht",year:"1914",place:"De weg naar Nederland",sub:"Het verhaal van een vluchteling",palette:["#87928c","#b7aba0","#52634d"],wire:false,figures:1,house:true,person:"Een Belgische vluchteling",role:"Burger uit bezet België",story:"Ik ben gevlucht uit België. Hier hoop ik veiligheid te vinden. Ik heb bijna alles achtergelaten. Niet iedereen uit mijn dorp is meegekomen.",ask:"Welk spoor volg jij nu?",options:[
 {label:"Onderzoek hoe vluchtelingen werden opgevangen",reply:"Je gaat luisteren bij een opvangplek. Niet alleen de reis, ook het aankomen in een vreemd land is deel van dit verhaal.",next:"opvang",evidence:"Vluchtelingen hadden onderdak en hulp nodig."},
@@ -146,6 +147,18 @@ const scenes=[
 {label:"Een historisch verslag van de gevolgen voor burgers",reply:"Zo voeg je menselijke ervaringen toe aan het beeld van de fysieke versperring.",next:"slot",evidence:"Getuigenissen kunnen de gevolgen van de draad voor burgers zichtbaar maken."},
 {label:"Een kaart waarop de versperring is aangegeven",reply:"Zo onderzoek je het verloop van de grensversperring. Een kaart alleen vertelt nog niet hoe mensen zich voelden.",next:"slot",evidence:"Een kaart toont waar iets lag, maar niet alle ervaringen van mensen."}
 ]},
+{id:"atlas",year:"1917",place:"Bij de Maas",sub:"De historische tocht van Atlas V",palette:["#5e7d89","#d4b69a","#58756b"],river:true,wire:true,person:"Een onderzoeker bij de Maas",role:"Historische gebeurtenis: januari 1917",story:"In de nacht van 3 op 4 januari 1917 probeerde de sleepboot Atlas V vanuit Luik via de Maas Nederland te bereiken. Volgens het regionale historische verslag werd het schip beschoten en moest het meerdere hindernissen overwinnen.",ask:"Welk perspectief wil je onderzoeken?",options:[
+{label:"Volg de opvarenden die veiligheid zochten",reply:"Je kiest het verhaal van de mensen aan boord. Zij konden niet weten hoe hun tocht zou aflopen.",next:"atlasboot",evidence:"De opvarenden waagden een gevaarlijke reis om Nederlands gebied te bereiken."},
+{label:"Volg wat mensen bij Eijsden konden waarnemen",reply:"Je bekijkt dezelfde gebeurtenis vanaf de Nederlandse oever. Dat levert een ander soort bewijs op.",next:"atlaskade",evidence:"Wie aan de Nederlandse oever stond, zag iets anders dan wie aan boord was."}
+]},
+{id:"atlasboot",year:"1917",place:"Aan boord van de Atlas V",sub:"Een gevaarlijke tocht naar Nederland",palette:["#536878","#b0a399","#506870"],river:true,wire:true,figures:1,person:"Verteller van de Atlas V",role:"Historische reconstructie van een vlucht",story:"De Atlas V werd vanaf de oevers beschoten en moest allerlei hindernissen in de Maas passeren. Het schip wist de versperringen bij de grens te doorbreken en Nederland te bereiken. De afloop kennen wij uit later opgeschreven bronnen.",ask:"Hoe vertel je hierover zonder details te verzinnen?",options:[
+{label:"Ik beschrijf wat de bron over de tocht zegt",reply:"Goed. De schoten, de hindernissen en het bereiken van de grens zijn uit historische verslagen bekend. Wat één opvarende dacht, weten we niet zonder diens eigen getuigenis.",next:"slot",evidence:"Een historisch verslag beschrijft de tocht, maar niet automatisch ieders gedachten."},
+{label:"Ik vergelijk de tocht met de vluchtelingen over land",reply:"Zo zie je dat mensen verschillende routes probeerden. Een elektrische grensversperring beïnvloedde het reizen over land én over het water.",next:"slot",evidence:"De Atlas V laat zien dat het grensgebied ook via de Maas gevaarlijk was."}
+]},
+{id:"atlaskade",year:"1917",place:"Aan de Nederlandse oever",sub:"Wat kon een getuige zien?",palette:["#647d85","#d2ba9b","#4d685c"],river:true,wire:false,house:true,person:"Een inwoner bij de Maas",role:"Samengesteld burgerperspectief",story:"Stel dat je vanuit Eijsden de rivier ziet. Dan kun je misschien een schip horen of zien. Wat mensen aan boord dachten of onderweg precies meemaakten, weet je vanaf de oever niet. Daar heb je andere bronnen voor nodig.",ask:"Welke bronnen zou jij vergelijken?",options:[
+{label:"Een scheepsverslag en een getuigenis van de oever",reply:"Daarmee kun je gebeurtenissen vanaf verschillende plekken vergelijken. Let steeds op wat iemand zelf kon waarnemen.",next:"slot",evidence:"Het perspectief vanaf de oever verschilt van het perspectief aan boord."},
+{label:"Een kaart van de Maas en een historisch verslag",reply:"Een kaart helpt bij de ligging van de grens. Een verslag helpt bij het verloop van de tocht. Geen van beide maakt deze schildering tot een archieffoto.",next:"slot",evidence:"Een historische kaart en een verslag beantwoorden verschillende vragen."}
+]},
 {id:"slot",year:"1918",place:"Bij de grens na de oorlog",sub:"Breng je onderzoek samen",palette:["#9ca796","#d3c7a6","#607d53"],wire:false,stumps:true,house:true,person:"Een historicus",role:"Slot van jouw onderzoek",story:"De Eerste Wereldoorlog is afgelopen. De Dodendraad verdwijnt uit het grenslandschap, maar niet uit alle herinneringen. Jij hebt een van de verhalen gevolgd. Er zijn nog andere perspectieven.",ask:"Wat doe je met jouw onderzoek?",options:[
 {label:"Ik formuleer een conclusie en vergelijk bronnen",reply:"Gebruik wat jouw personages vertelden, maar controleer het met echte historische bronnen. De spelgesprekken zijn reconstructies.",next:"einde",evidence:"Een goede historische conclusie wordt gecontroleerd met bronnen."},
 {label:"Ik wil ontdekken wat een ander perspectief toevoegt",reply:"Je kunt nu afronden en daarna een andere verhaallijn kiezen. Vergelijk wat jij wel en niet te weten kwam.",next:"einde",evidence:"Verschillende perspectieven tonen verschillende kanten van dezelfde geschiedenis."}
@@ -160,7 +173,7 @@ let current="start", history=[], completed=new Set(), branch=null, evidence=[], 
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice=entry;if(entry.thread&&!branch)branch=entry.thread;remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
-function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking"})[branch]||"Jouw onderzoek"}
+function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 function hills(scene){
 const [sky,light,ground]=scene.palette;
 return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geschilderd landschap aan de grens">'+
@@ -189,7 +202,7 @@ return '<g opacity=".94">'+posts+strands+'</g>'+
 (scene.guard?'<g transform="translate(1280 370)"><path d="M-4 158v-155h100v155" fill="#49443a"/><path d="M-20 0L45 -35 109 0Z" fill="#353c35"/><rect x="28" y="40" width="38" height="48" fill="#262b24"/></g>':'');
 }
 function portraitSVG(idx){
-const colors=["#59725f","#766556","#6e7559","#6a7b65","#55665c","#7c7458"];
+const colors=["#59725f","#766556","#6e7559","#6a7b65","#55665c","#7c7458","#5b7a82"];
 const c=colors[idx%colors.length];let hat=idx===4?'<path d="M115 154Q190 100 265 155l-18 25H130Z" fill="#4a5140"/><rect x="91" y="170" width="197" height="22" rx="7" fill="#3b493c"/>':'';
 return '<svg viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="v"><stop stop-color="#d5b68f" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs><rect width="400" height="650" fill="url(#v)"/><path d="M35 650Q45 420 150 415h100Q360 440 380 650" fill="'+c+'"/><path d="M155 377h92v75h-92Z" fill="#b89678"/><ellipse cx="198" cy="281" rx="89" ry="118" fill="#d2af8d"/><path d="M108 253Q105 126 197 130Q286 130 289 245Q265 195 232 197Q150 199 108 253" fill="#3e3a32"/><path d="M144 285h21m68 0h21" stroke="#453c33" stroke-width="5" stroke-linecap="round"/><path d="M186 344q18 11 34 0" fill="none" stroke="#795544" stroke-width="4"/>'+hat+'<path d="M0 599Q180 550 400 611" fill="none" stroke="#ead7ae" stroke-width="4" opacity=".1"/></svg>';
 }
@@ -251,7 +264,8 @@ function showEnding(){
 const lines={
 vluchteling:"Je volgde een vluchteling en ontdekte het verschil tussen veiligheid zoeken en afscheid moeten nemen van thuis.",
 grensgezin:"Je volgde een grensgezin en ontdekte hoe werk, burencontact en het leven van kinderen veranderden.",
-bewaking:"Je onderzocht de grensbewaking en ontdekte waarom de bezetter de grens controleerde én wat zo’n militair perspectief niet vertelt."
+bewaking:"Je onderzocht de grensbewaking en ontdekte waarom de bezetter de grens controleerde én wat zo’n militair perspectief niet vertelt.",
+atlas:"Je onderzocht de historische tocht van de Atlas V in januari 1917 en vergeleek wat mensen op verschillende plekken konden weten."
 };
 $("#endtitle").textContent=branchName()+": jouw verhaal";
 $("#reflection").innerHTML="";
