@@ -593,7 +593,168 @@ function painterlyForegroundSVG(s){
  '<path d="M760 606Q720 742 710 910M793 607Q845 743 865 910"/></g>';
  return '<g opacity=".84">'+strokes+fenceTracks+tree+'</g>';
 }
+// Drie omgevingen met een echt ander camerastandpunt: binnen in de opvang,
+// binnen bij het grenscommando, en een technisch detail van de versperring.
+// Alle objecten zijn illustratieve reconstructies en NIET plaatselijk bewezen interieurs.
+function andereWereldSVG(s){
+ const id=s.id;
+ if(!["opvang","bevel","gevaar","atlaskade","atlasboot","slot"].includes(id))return "";
+ const head='<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Artistieke historische reconstructie" role="img">';
+ const grain='<filter id="fgrain"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter>';
+ const finish='<rect width="1600" height="900" filter="url(#fgrain)" opacity=".74" pointer-events="none"/></svg>';
+ const board=(x,y,w,h,fill='#554538')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="#b19b7d" stroke-width="4"/>';
+ if(id==="opvang"){
+ const rafters=Array.from({length:7},(_,i)=>'<path d="M'+(120+i*225)+' 0L'+(250+i*172)+' 324" stroke="#483a31" stroke-width="26" opacity=".8"/>').join('');
+ const bunks=Array.from({length:4},(_,i)=>{const x=85+i*286,y=625-i*16;return '<g opacity="'+(.82+(i%2)*.08)+'">'+
+ '<path d="M'+x+' '+y+'h205l43 84H'+(x+10)+'Z" fill="#867963" stroke="#483e31" stroke-width="8"/>'+
+ '<path d="M'+(x+10)+' '+(y+10)+'h155l33 43h-172Z" fill="#c1b09a"/>'+
+ '<path d="M'+(x+13)+' '+(y+15)+'l60 36m65-34 40 34" stroke="#e0cba9" stroke-width="5" opacity=".55"/></g>'}).join('');
+ return head+'<defs><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#655a4d"/><stop offset=".5" stop-color="#ac9578"/><stop offset="1" stop-color="#534e41"/></linearGradient>'+
+ '<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#75624b"/><stop offset="1" stop-color="#302f28"/></linearGradient>'+grain+'</defs>'+
+ '<rect width="1600" height="900" fill="url(#wall)"/>'+
+ '<path d="M0 0h1600v320H0Z" fill="#443d36" opacity=".6"/>'+rafters+
+ '<path d="M0 510L1600 492V900H0Z" fill="url(#floor)"/>'+
+ Array.from({length:16},(_,i)=>'<path d="M'+(i*126-280)+' 900L'+(820+(i-8)*58)+' 500" stroke="#ae9170" stroke-width="6" opacity=".17"/>').join('')+
+ '<path d="M0 535H1600" stroke="#4e4235" stroke-width="22"/>'+
+ [340,1150].map(x=>'<g>'+board(x,122,246,360,'#382f2a')+
+ '<rect x="'+(x+17)+'" y="139" width="211" height="321" fill="#b9c9c4"/>'+
+ '<path d="M'+(x+121)+' 140v318M'+(x+17)+' 300h211" stroke="#a79577" stroke-width="12"/>'+
+ '<path d="M'+(x+34)+' 160l68 0-68 140Z" fill="#f3e5c4" opacity=".35"/>'+
+ '<path d="M'+(x-28)+' 500l260-35 105 170-455 0Z" fill="#b8bca9" opacity=".07"/></g>').join('')+
+ '<g opacity=".85"><path d="M765 185l-75 310h170Z" fill="#9b7a56" opacity=".35"/>'+
+ '<ellipse cx="772" cy="197" rx="28" ry="15" fill="#e1ae62"/><circle cx="772" cy="212" r="13" fill="#fff1bc"/></g>'+
+ '<g><rect x="580" y="515" width="415" height="42" fill="#49382a"/><path d="M619 555l-24 190m350-190 24 190" stroke="#5b4235" stroke-width="20"/>'+
+ '<path d="M626 518h325" stroke="#bb9c78" stroke-width="6" opacity=".4"/>'+
+ '<rect x="667" y="476" width="124" height="35" rx="7" fill="#8d7b61"/>'+
+ '<path d="M806 509h84" stroke="#e2c6a0" stroke-width="12"/>'+
+ '<circle cx="833" cy="487" r="24" fill="#ccb191" stroke="#5d4c38" stroke-width="7"/></g>'+
+ bunks+
+ '<g transform="translate(1040 550)"><ellipse cx="0" cy="-56" rx="21" ry="28" fill="#ae866d"/><path d="M-34-18h65l39 173h-145Z" fill="#595e56"/>'+
+ '<path d="M-20 153l-22 98m78-98 17 96" stroke="#3b3d34" stroke-width="17"/>'+
+ '<path d="M-12 1q-56 51-69 76" stroke="#ae866d" stroke-width="12"/></g>'+
+ '<g transform="translate(483 582)"><ellipse cx="0" cy="-67" rx="24" ry="29" fill="#b68e70"/><path d="M-44-31h84l46 155h-172Z" fill="#50453f"/>'+
+ '<path d="M-52 10l-75 56" stroke="#a18168" stroke-width="14"/>'+
+ '<rect x="-139" y="58" width="67" height="91" fill="#6c5947" stroke="#a58d6c" stroke-width="7"/></g>'+
+ '<g transform="translate(903 634)"><ellipse cx="0" cy="-46" rx="20" ry="24" fill="#cb9c7d"/><path d="M-36-14h74l24 120H-60Z" fill="#746049"/></g>'+
+ '<g transform="translate(1264 512)"><ellipse cx="0" cy="-68" rx="23" ry="27" fill="#caa384"/>'+
+ '<path d="M-40-35h80l64 240h-200Z" fill="#d0c0a3" stroke="#8c7968" stroke-width="5"/>'+
+ '<path d="M-39-29h77v71H-39Z" fill="#52605e"/>'+
+ '<path d="M-30 13l-108 88" stroke="#a68771" stroke-width="13"/>'+
+ '<ellipse cx="-142" cy="95" rx="25" ry="10" fill="#d9c199"/></g>'+
+ finish;
+ }
+ if(id==="bevel"){
+ const maps=Array.from({length:5},(_,i)=>'<path d="M'+(890+i*19)+' 128q'+(i*16-27)+' 56 '+(i*24-20)+' 127t'+(20-i*6)+' 160" fill="none" stroke="#8c7c57" stroke-width="4" opacity=".6"/>').join('');
+ return head+'<defs><linearGradient id="dark" x2="1" y2="1"><stop stop-color="#242c2c"/><stop offset=".65" stop-color="#62513d"/><stop offset="1" stop-color="#261f1b"/></linearGradient>'+
+ '<radialGradient id="glow"><stop stop-color="#ead09b" stop-opacity=".85"/><stop offset="1" stop-color="#e1a653" stop-opacity="0"/></radialGradient>'+grain+'</defs>'+
+ '<rect width="1600" height="900" fill="url(#dark)"/>'+
+ '<path d="M0 0h1600v558H0" fill="#4d4438" opacity=".35"/>'+
+ '<path d="M0 566h1600v334H0" fill="#342e28"/>'+
+ Array.from({length:11},(_,i)=>'<path d="M0 '+(580+i*35)+'h1600" stroke="#a08a67" stroke-width="5" opacity=".11"/>').join('')+
+ board(86,75,440,488,'#382e2a')+'<rect x="111" y="99" width="390" height="446" fill="#929d9e"/>'+
+ '<path d="M309 99v446M111 320h390" stroke="#756957" stroke-width="21"/>'+
+ '<path d="M118 110h179v194l-179 20Z" fill="#d8d1b4" opacity=".25"/>'+
+ '<path d="M119 489h390" stroke="#eee0bf" stroke-width="6" opacity=".31"/>'+
+ '<path d="M83 554l470 0" stroke="#4a392f" stroke-width="23"/>'+
+ '<path d="M600 140h366v305H600Z" fill="#c1ae84" stroke="#332d26" stroke-width="23"/>'+maps+
+ '<path d="M626 204q123 34 203-31m-164 120q60-22 192 44m-190 75q66-105 239-69" fill="none" stroke="#775c4a" stroke-width="5" opacity=".67"/>'+
+ '<path d="M1080 0v475" stroke="#2b2521" stroke-width="17"/>'+
+ '<rect x="1020" y="92" width="350" height="485" fill="#4a3329" stroke="#9c7c5e" stroke-width="17"/>'+
+ Array.from({length:5},(_,i)=>'<path d="M1025 '+(169+i*69)+'h340" stroke="#261f1d" stroke-width="14"/>').join('')+
+ '<path d="M-30 744L300 594l1100 5 230 301H0Z" fill="#4e3627" stroke="#b18c60" stroke-width="19"/>'+
+ '<path d="M211 725q530-88 1120 37" stroke="#bb9470" stroke-width="8" opacity=".27" fill="none"/>'+
+ '<path d="M370 615l520-55 240 103-530 60Z" fill="#d1bc97" stroke="#685540" stroke-width="7"/>'+
+ '<path d="M445 618q170 50 346 16m-204-15 80 67m-20-94 128 114" stroke="#907b5e" stroke-width="6" opacity=".6" fill="none"/>'+
+ '<rect x="263" y="611" width="115" height="28" fill="#63564a"/>'+
+ '<path d="M463 716l-17-48 21-40" fill="none" stroke="#3d3228" stroke-width="8"/>'+
+ '<ellipse cx="877" cy="505" rx="153" ry="122" fill="url(#glow)"/>'+
+ '<path d="M876 542v-48m-23-8q-8-44 24-52 38 18 18 52" stroke="#bd9b5b" stroke-width="16" fill="none"/>'+
+ '<ellipse cx="878" cy="465" rx="20" ry="36" fill="#ffdb8f" opacity=".9"/>'+
+ '<g transform="translate(1235 470)"><ellipse cx="0" cy="-121" rx="53" ry="61" fill="#b09279"/>'+
+ '<path d="M-51-101Q0-157 57-108L43-21H-45Z" fill="#5b6255"/>'+
+ '<path d="M-64-155Q0-218 66-155l17 30h-160Z" fill="#363d38"/>'+
+ '<path d="M-109-32q92-69 213 6l107 312h-426Z" fill="#555d50"/>'+
+ '<path d="M-50 13l90 202" stroke="#c3a97a" stroke-width="9"/>'+
+ '<path d="M57 30q-16 82-110 133" fill="none" stroke="#a48c71" stroke-width="28"/></g>'+
+ finish;
+ }
+ if(id==="gevaar"){
+ return head+'<defs><linearGradient id="storm" x2="0" y2="1"><stop stop-color="#636b66"/><stop offset=".65" stop-color="#adab94"/><stop offset="1" stop-color="#525c4d"/></linearGradient>'+
+ '<radialGradient id="stone"><stop stop-color="#ebdfc3"/><stop offset=".8" stop-color="#a69e87"/><stop offset="1" stop-color="#7a7665"/></radialGradient>'+grain+'</defs>'+
+ '<rect width="1600" height="900" fill="url(#storm)"/>'+
+ '<path d="M0 610Q440 490 930 565T1600 492V900H0Z" fill="#495b4a"/>'+
+ '<path d="M0 784Q500 623 950 790T1600 674V900H0Z" fill="#4c5440"/>'+
+ Array.from({length:15},(_,i)=>'<path d="M'+(i*125-30)+' 0l-190 900" stroke="#e4e6d5" stroke-width="2" opacity=".18"/>').join('')+
+ '<g transform="translate(1125 100) rotate(-8)"><path d="M0-120v950" stroke="#3f362d" stroke-width="128"/>'+
+ '<path d="M-72-120v950" stroke="#b6a085" stroke-width="8" opacity=".35"/>'+
+ '<path d="M-240 250h510" stroke="#4f4539" stroke-width="36"/>'+
+ [60,220,380,550].map(y=>'<g transform="translate(0 '+y+')">'+
+ '<path d="M-275 0h140" stroke="#514d48" stroke-width="23"/>'+
+ '<ellipse cx="-145" cy="0" rx="46" ry="36" fill="url(#stone)" stroke="#766e5a" stroke-width="8"/>'+
+ Array.from({length:4},(_,i)=>'<path d="M-187 '+(i*13-20)+'h88" stroke="#898375" stroke-width="5" opacity=".6"/>').join('')+
+ '</g>').join('')+'</g>'+
+ Array.from({length:8},(_,i)=>'<path d="M-60 '+(220+i*66)+'L1655 '+(110+i*45)+'" stroke="#292f2b" stroke-width="'+(2+i%3)+'" opacity=".75"/>').join('')+
+ '<path d="M0 695l310-192L965 500" fill="none" stroke="#d7c3a5" stroke-width="15" opacity=".17"/>'+
+ '<path d="M0 0H1600V900H0Z" fill="none" stroke="#efe2c7" stroke-width="2" opacity=".2"/>'+
+ finish;
+ }
+ if(id==="atlaskade"||id==="atlasboot"){
+ const aboard=id==="atlasboot";
+ return head+'<defs><linearGradient id="skyNight" x2="0" y2="1"><stop stop-color="#101c2a"/><stop offset=".7" stop-color="#2a3d4d"/><stop offset="1" stop-color="#48525a"/></linearGradient>'+
+ '<linearGradient id="riverNight" x2="0" y2="1"><stop stop-color="#516a70"/><stop offset=".45" stop-color="#233b48"/><stop offset="1" stop-color="#162c3b"/></linearGradient>'+
+ '<radialGradient id="lantern"><stop stop-color="#ffdb94" stop-opacity=".86"/><stop offset="1" stop-color="#ffdb94" stop-opacity="0"/></radialGradient>'+grain+'</defs>'+
+ '<rect width="1600" height="900" fill="url(#skyNight)"/>'+
+ '<path d="M0 450Q300 385 610 420T1250 385L1600 425v260H0Z" fill="#222e32"/>'+
+ Array.from({length:20},(_,i)=>'<path d="M'+(i*113-30)+' 460v-'+(70+(i%4)*22)+'m0 12-29-34m29 20 25-43" stroke="#18252b" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/>').join('')+
+ '<rect x="0" y="545" width="1600" height="355" fill="url(#riverNight)"/>'+
+ '<path d="M0 555Q450 518 850 568T1600 542" fill="none" stroke="#bdc3b5" stroke-width="7" opacity=".22"/>'+
+ Array.from({length:16},(_,i)=>'<path d="M'+(70+i*114)+' '+(580+(i%4)*66)+'q60-9 138 5" fill="none" stroke="#a9bac0" stroke-width="'+(2+i%3)+'" opacity="'+(.12+(i%4)*.06)+'"/>').join('')+
+ (aboard?'<g><path d="M0 900L295 565l240 46 350 289Z" fill="#4b4134" stroke="#827661" stroke-width="16"/>'+
+ '<path d="M1120 900l180-335 300 335Z" fill="#47433a" stroke="#827661" stroke-width="16"/>'+
+ '<path d="M475 555v-270" stroke="#292a29" stroke-width="48"/>'+
+ '<path d="M455 311v-200" stroke="#2e3031" stroke-width="23"/>'+
+ '<path d="M490 180q50-55 102-40m-93 8q84-105 174-66" stroke="#b7c3c6" stroke-width="45" opacity=".08" fill="none"/>'+
+ '<path d="M50 696h1220" stroke="#8d8376" stroke-width="18"/>'+
+ '<g transform="translate(1050 515)"><ellipse cx="0" cy="-42" rx="23" ry="28" fill="#96887b"/>'+
+ '<path d="M-41-12h81l40 120H-85Z" fill="#3c4445"/></g>'+
+ '<g transform="translate(1190 500)"><ellipse cx="0" cy="-44" rx="20" ry="25" fill="#8b7967"/>'+
+ '<path d="M-37-15h74l39 118H-75Z" fill="#424a47"/></g></g>':
+ '<path d="M0 900L700 720 900 825 1600 890v40H0Z" fill="#3e3b35"/>'+
+ '<g><path d="M880 613h360l-42 70H915Z" fill="#2c3435" stroke="#8c8579" stroke-width="7"/>'+
+ '<rect x="1020" y="549" width="110" height="65" fill="#555957"/>'+
+ '<path d="M1050 549v-78" stroke="#252c32" stroke-width="19"/>'+
+ '<path d="M1060 487q43-38 78-18" stroke="#a3aeb1" stroke-width="22" opacity=".13" fill="none"/>'+
+ '<circle cx="1105" cy="585" r="12" fill="#f4cf90"/></g>'+
+ '<path d="M1200 785v-175m0 36h400" stroke="#332f2c" stroke-width="24"/>'+
+ '<path d="M1300 900v-168" stroke="#453930" stroke-width="61"/>'+
+ '<g transform="translate(1460 600)"><ellipse cx="0" cy="-56" rx="18" ry="23" fill="#978b7d"/>'+
+ '<path d="M-32-31h68l42 133H-77Z" fill="#3b4141"/></g>'+
+ '<ellipse cx="1160" cy="700" rx="208" ry="88" fill="url(#lantern)" opacity=".32"/>')+
+ finish;
+ }
+ if(id==="slot"){
+ return head+'<defs><linearGradient id="after" x2="0" y2="1"><stop stop-color="#a49b85"/><stop offset=".45" stop-color="#d5c7a6"/><stop offset="1" stop-color="#596b57"/></linearGradient>'+grain+'</defs>'+
+ '<rect width="1600" height="900" fill="url(#after)"/>'+
+ '<path d="M0 470Q330 398 700 458T1600 414V900H0Z" fill="#7b8772"/>'+
+ '<path d="M0 560Q450 481 900 530T1600 490V900H0Z" fill="#5d775d"/>'+
+ '<path d="M600 900L719 477Q810 431 874 490L1205 900Z" fill="#b7a68e"/>'+
+ '<path d="M695 900L759 538Q820 516 841 559L1022 900Z" fill="#8d7e65" opacity=".5"/>'+
+ Array.from({length:8},(_,i)=>'<path d="M'+(140+i*174)+' 520v-'+(65+(i%3)*20)+'" stroke="#52644e" stroke-width="10" opacity=".6"/>').join('')+
+ '<g><path d="M370 768v-205m-18 205h75" stroke="#665847" stroke-width="29"/>'+
+ '<path d="M1160 731v-198m-18 198h81" stroke="#655647" stroke-width="29"/>'+
+ '<path d="M377 570h120m688-26h130" stroke="#817361" stroke-width="9" opacity=".5"/></g>'+
+ '<g transform="translate(755 640)"><ellipse cx="0" cy="-68" rx="22" ry="26" fill="#b98f73"/>'+
+ '<path d="M-37-40h74l34 135H-70Z" fill="#676456"/><path d="M-19 92l-15 89m50-89 16 89" stroke="#514d42" stroke-width="17"/></g>'+
+ '<g transform="translate(908 625)"><ellipse cx="0" cy="-68" rx="21" ry="26" fill="#b98b6f"/>'+
+ '<path d="M-38-37h77l38 139H-72Z" fill="#514c46"/>'+
+ '<path d="M-20 102l-15 88m51-88 14 88" stroke="#51483e" stroke-width="18"/></g>'+
+ '<path d="M788 643q65-30 104 3" fill="none" stroke="#ad9377" stroke-width="16"/>'+
+ finish;
+ }
+ return "";
+}
 function hills(scene){
+const afwijkendePlaat=andereWereldSVG(scene);if(afwijkendePlaat)return afwijkendePlaat;
 const [sky,light,ground]=scene.palette;
 return '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geschilderd landschap aan de grens">'+
 '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient><linearGradient id="soil" x2="0" y2="1"><stop stop-color="'+ground+'"/><stop offset="1" stop-color="#293b2c"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e6c6" stop-opacity=".21"/><stop offset="1" stop-color="#f8e6c6" stop-opacity="0"/></linearGradient></defs>'+
