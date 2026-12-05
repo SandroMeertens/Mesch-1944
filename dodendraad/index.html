@@ -253,14 +253,34 @@ function sceneDetailsSVG(s){
  return details;
 }
 function wireSVG(scene){
-let posts='';
-for(let i=0;i<8;i++){const x=120+i*175,y=585-i*12;posts+='<path d="M'+x+' '+(y+170)+'L'+x+' '+(y-72)+'" stroke="#584938" stroke-width="18"/>'+
-'<circle cx="'+x+'" cy="'+(y-40)+'" r="11" fill="#e9e3ce"/><circle cx="'+x+'" cy="'+(y+15)+'" r="10" fill="#e9e3ce"/><circle cx="'+x+'" cy="'+(y+67)+'" r="10" fill="#e9e3ce"/>';}
-let strands='';
-for(const off of [-40,15,67]){strands+='<path d="M40 '+(585+off)+'L1590 '+(485+off)+'" stroke="#222725" stroke-width="3" fill="none"/>';}
-return '<g opacity=".94">'+posts+strands+'</g>'+
-'<g transform="translate(815 491) rotate(-4)"><rect width="170" height="81" rx="3" fill="#eee7d2" stroke="#383328" stroke-width="5"/><text x="85" y="24" font-size="18" font-weight="bold" text-anchor="middle" fill="#302b24">ACHTUNG</text><text x="85" y="44" font-size="11" text-anchor="middle" fill="#302b24">HOCHSPANNUNG</text><text x="85" y="63" font-size="12" font-weight="bold" text-anchor="middle" fill="#302b24">DOODSGEVAAR</text></g>'+
-(scene.guard?'<g transform="translate(1280 370)"><path d="M-4 158v-155h100v155" fill="#49443a"/><path d="M-20 0L45 -35 109 0Z" fill="#353c35"/><rect x="28" y="40" width="38" height="48" fill="#262b24"/></g>':'');
+ // Schematische dwarsdoorsnede: historisch werd veelal met drie rijen hekken gewerkt,
+ // waarvan de middelste onder dodelijke hoogspanning stond. Geen exacte situatietekening.
+ if(scene.river){
+  return '<g opacity=".82"><path d="M1160 550l0 240m305-240v245" stroke="#483f33" stroke-width="16"/>'+
+   '<path d="M1160 570L1465 575M1160 610L1465 620M1160 650L1465 662" stroke="#292c29" stroke-width="4"/>'+
+   '<circle cx="1160" cy="610" r="13" fill="#ddd8bd"/><circle cx="1465" cy="620" r="13" fill="#ddd8bd"/></g>';
+ }
+ let fences='';
+ for(const row of [-1,0,1]){
+  const off=row*42,alpha=row===0?.97:.5;
+  let posts='',wires='';
+  for(let i=0;i<9;i++){
+   const x=72+i*181,y=565-i*11+off;
+   posts+='<path d="M'+x+' '+(y+142)+'v-217" stroke="'+(row===0?"#463f34":"#6c6857")+'" stroke-width="'+(row===0?13:9)+'"/>';
+   if(row===0){
+    for(const dy of [-52,4,59])posts+='<ellipse cx="'+x+'" cy="'+(y+dy)+'" rx="8" ry="12" fill="#ded8bd" stroke="#756957" stroke-width="2"/>';
+   }
+  }
+  for(const d of [-52,4,59])wires+='<path d="M0 '+(565+d+off)+'L1600 '+(467+d+off)+'" stroke="#313631" stroke-width="'+(row===0?3:2)+'" fill="none"/>';
+  fences+='<g opacity="'+alpha+'">'+posts+wires+'</g>';
+ }
+ return fences+
+ '<g transform="translate(890 447) rotate(-4)"><rect width="175" height="89" rx="3" fill="#e6dfc5" stroke="#463e31" stroke-width="4"/>'+
+ '<text x="88" y="24" font-size="17" font-weight="700" text-anchor="middle" fill="#382c23">ACHTUNG</text>'+
+ '<text x="88" y="48" font-size="14" font-weight="700" text-anchor="middle" fill="#382c23">HOCHSPANNUNG</text>'+
+ '<text x="88" y="71" font-size="14" font-weight="700" text-anchor="middle" fill="#382c23">LEBENSGEFAHR</text></g>'+
+ (scene.guard?'<g transform="translate(1280 370)"><path d="M-4 158v-155h100v155" fill="#49443a"/>'+
+ '<path d="M-20 0L45 -35 109 0Z" fill="#353c35"/><rect x="28" y="40" width="38" height="48" fill="#262b24"/></g>':'');
 }
 function portraitSVG(idx){
 const colors=["#59725f","#766556","#6e7559","#6a7b65","#55665c","#7c7458","#5b7a82"];
