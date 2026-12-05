@@ -156,10 +156,10 @@ const backdrop=$("#sceneart"),place=$("#place"),chapter=$("#chapter"),mission=$(
 const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
 const dialogue=$("#dialogue"),portrait=$("#portrait"),role=$("#role"),personname=$("#personname"),story=$("#story"),choices=$("#choices"),close=$("#close");
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
-let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, noticeTimer;
+let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer;
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
-function choose(entry){if(entry.thread&&!branch)branch=entry.thread;remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
+function choose(entry){currentChoice=entry;if(entry.thread&&!branch)branch=entry.thread;remember(entry.evidence);pendingNext=entry.next;completed.add(current)}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking"})[branch]||"Jouw onderzoek"}
 function hills(scene){
 const [sky,light,ground]=scene.palette;
@@ -236,16 +236,15 @@ function forward(){
 if(!completed.has(current)){showNote("Maak eerst een keuze in het gesprek");showConversation();return}
 if(pendingNext==="einde"){showEnding();return}
 if(!byId.has(pendingNext)){showNote("Kies eerst welk spoor je volgt");return}
-history.push({id:current,next:pendingNext,branch,evidence:[...evidence]});
-current=pendingNext;pendingNext=null;render();place.focus({preventScroll:true});
+history.push({id:current,choice:currentChoice});
+current=pendingNext;pendingNext=null;currentChoice=null;render();place.focus({preventScroll:true});
 }
 function rewind(){
 if(!history.length)return;
 const previous=history.pop();
-current=previous.id;
-pendingNext=previous.next;
-branch=previous.branch;
-evidence=previous.evidence;
+current=previous.id;completed.delete(current);pendingNext=null;currentChoice=null;
+branch=null;evidence=[];
+for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 render();place.focus({preventScroll:true});
 }
 function showEnding(){
@@ -267,7 +266,7 @@ for(const paragraph of [
 $("#outro").hidden=false;$("#restart").focus({preventScroll:true});
 }
 function restart(){
-current="start";history=[];completed.clear();branch=null;evidence=[];pendingNext=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
+current="start";history=[];completed.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
