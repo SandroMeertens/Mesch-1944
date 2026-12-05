@@ -1,0 +1,41 @@
+name: Test de Dodendraad-verhaallijnen
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dodendraad/**"
+      - "tests/dodendraad.browser.cjs"
+      - ".github/workflows/test-dodendraad.yml"
+  pull_request:
+    paths:
+      - "dodendraad/**"
+      - "tests/dodendraad.browser.cjs"
+      - ".github/workflows/test-dodendraad.yml"
+permissions:
+  contents: read
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Haal het project op
+        uses: actions/checkout@v4
+      - name: Installeer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Installeer de testbrowsers
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Start de lokale game
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/dodendraad-http.log 2>&1 &
+          for i in $(seq 1 15); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8765/dodendraad/; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/dodendraad-http.log
+          exit 1
+      - name: Test keuzeroutes, teruglopen en mobiele weergave
+        run: node tests/dodendraad.browser.cjs
