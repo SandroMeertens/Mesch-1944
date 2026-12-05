@@ -220,6 +220,31 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Gesprekken en kijkpunten blijven volledig bruikbaar zonder scrollen op mobiel en liggende iPad",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await page.locator("#lookpoint").click();
+    let bounds=await page.evaluate(()=>{
+      const keys=["#lookpanel","#looksave","#lookclose","#looksource"];
+      return keys.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return{s,top:r.top,bottom:r.bottom,left:r.left,right:r.right}});
+    });
+    assert.ok(bounds.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),
+      JSON.stringify({viewport,bounds}));
+    await page.locator("#lookclose").click();
+    await page.locator("#talk").click();
+    bounds=await page.evaluate(()=>{
+      const keys=["#personname","#story","#choices .action:first-child","#choices .action:last-child"];
+      return keys.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return{s,top:r.top,bottom:r.bottom,left:r.left,right:r.right}});
+    });
+    assert.ok(bounds.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),
+      JSON.stringify({viewport,bounds}));
+    const scroll=await page.evaluate(()=>({w:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,vw:innerWidth,vh:innerHeight}));
+    assert.ok(scroll.w<=scroll.vw+2&&scroll.h<=scroll.vh+2,JSON.stringify({viewport,scroll}));
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
