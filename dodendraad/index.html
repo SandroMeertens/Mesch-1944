@@ -188,7 +188,7 @@ a{color:#f4d79a}
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
-<section id="intro"><div id="intro-landscape" aria-hidden="true"></div><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Kies wie je volgt: een vluchteling, een grensgezin, de grensbewaking of de tocht van de Atlas V. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
+<section id="intro"><div id="intro-landscape" aria-hidden="true"></div><div class="panel"><p class="kicker">1914 · De grens bij Eijsden en Moelingen</p><h2>Het is oorlog.<br>Maar niet aan beide kanten van de grens.</h2><p>België wordt bezet. Nederland blijft neutraal. Je volgt wat dat betekent voor mensen die vlak bij elkaar wonen.</p><p>Neem de startvraag uit jullie les mee. Kies wie je volgt: een vluchteling, een grensgezin, de grensbewaking of de tocht van de Atlas V. Jouw keuzes bepalen welke ontmoetingen en aanwijzingen je ontdekt. De historische feiten veranderen niet.</p><div class="actions"><button id="start" class="action primary" type="button">Stap de geschiedenis binnen →</button></div><small>Reconstructie voor het onderwijs · Geen echte draad, geen exacte historische plattegrond.</small></div></section>
 <section id="dialogue" role="dialog" aria-modal="true" aria-labelledby="personname" hidden>
 <div id="portrait" aria-hidden="true"></div>
 <div id="chat"><p class="kicker" id="role"></p><h2 id="personname"></h2><p id="story"></p><div id="choices"></div></div>
@@ -953,6 +953,10 @@ function logboekText(){
  ""
  ]:[]),
  "MIJN EIGEN ANTWOORDEN (zelf invullen)",
+ "Terug naar de start van onze les: welke vraag had ik toen?",
+ "",
+ "Welke ontdekking uit dit onderzoek helpt om die vraag te beantwoorden?",
+ "",
  "Hoe veranderde de grens tussen 1914 en 1915?",
  "",
  "Welke twee historische aanwijzingen ondersteunen mijn conclusie?",
@@ -988,7 +992,7 @@ for(const paragraph of [
 "Wat je hebt verzameld: "+evidence.slice(0,4).join(" · "),
 ...(earlierPerspective?[("Vergelijk: eerder onderzocht je "+earlierPerspective.name+". Daarbij vond je: "+earlierPerspective.clue+" Wat verklaart het verschil met jouw huidige route?")]:[]),
 "Logboekvraag: Hoe werd de grens levensgevaarlijk? Gebruik twee concrete details en leg uit wat Nederland en België onderscheidde.",
-"Nieuwe onderzoeksvraag: Wat zou je in een echte historische bron willen controleren?"
+"Nieuwe onderzoeksvraag: Wat uit de start van jullie les wil je nog met een echte historische bron controleren?"
 ]){
  const p=document.createElement("p");p.textContent=paragraph;$("#reflection").append(p);
 }
