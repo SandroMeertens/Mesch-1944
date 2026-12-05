@@ -288,10 +288,58 @@ function wireSVG(scene){
  (scene.guard?'<g transform="translate(1280 370)"><path d="M-4 158v-155h100v155" fill="#49443a"/>'+
  '<path d="M-20 0L45 -35 109 0Z" fill="#353c35"/><rect x="28" y="40" width="38" height="48" fill="#262b24"/></g>':'');
 }
+// Ieder personage krijgt een herkenbare, geschilderd-ogende close-up.
+// Dit zijn uitdrukkelijk samengestelde personages, geen portretten van echte getuigen.
 function portraitSVG(idx){
-const colors=["#59725f","#766556","#6e7559","#6a7b65","#55665c","#7c7458","#5b7a82"];
-const c=colors[idx%colors.length];let hat=idx===4?'<path d="M115 154Q190 100 265 155l-18 25H130Z" fill="#4a5140"/><rect x="91" y="170" width="197" height="22" rx="7" fill="#3b493c"/>':'';
-return '<svg viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="v"><stop stop-color="#d5b68f" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs><rect width="400" height="650" fill="url(#v)"/><path d="M35 650Q45 420 150 415h100Q360 440 380 650" fill="'+c+'"/><path d="M155 377h92v75h-92Z" fill="#b89678"/><ellipse cx="198" cy="281" rx="89" ry="118" fill="#d2af8d"/><path d="M108 253Q105 126 197 130Q286 130 289 245Q265 195 232 197Q150 199 108 253" fill="#3e3a32"/><path d="M144 285h21m68 0h21" stroke="#453c33" stroke-width="5" stroke-linecap="round"/><path d="M186 344q18 11 34 0" fill="none" stroke="#795544" stroke-width="4"/>'+hat+'<path d="M0 599Q180 550 400 611" fill="none" stroke="#ead7ae" stroke-width="4" opacity=".1"/></svg>';
+ const person=scenes[idx];
+ const id=person.id;
+ const female=["vlucht","kind","opvang","achterblijvers"].includes(id);
+ const young=["kind"].includes(id);
+ const soldier=["bewaking","bevel"].includes(id);
+ const scholar=["gevaar","atlaskade","slot"].includes(id);
+ const elderly=["start","familie","boer","atlas"].includes(id);
+ const c=person.palette[2],f=person.palette[1];
+ const coat=soldier?"#5c6551":young?"#75634d":female?"#5f5549":scholar?"#616862":"#515246";
+ const face=young?"#caa386":elderly?"#bb9475":"#c9a181";
+ const shift=young?17:0;
+ const bonnet=female?'<path d="M92 242Q84 118 201 107Q311 128 305 244L268 219Q243 172 208 171Q150 177 118 232Z" fill="#534d44"/>'+
+ '<path d="M94 248Q46 336 64 484L117 463 145 259Z" fill="#484c48"/>'+
+ '<path d="M307 235Q353 358 325 468l-52-5-7-213Z" fill="#4a4b43"/>':'';
+ const cap=soldier?'<path d="M106 173Q183 94 280 169L271 210Q177 189 115 207Z" fill="#3e483d" stroke="#262e28" stroke-width="5"/>'+
+ '<path d="M98 202Q195 172 290 207Q269 226 198 224Q137 226 98 202Z" fill="#313b33"/>'+
+ '<circle cx="194" cy="170" r="13" fill="#8e7d51"/>':
+ elderly?'<path d="M91 195Q146 97 247 133Q286 141 300 190Q233 205 91 195" fill="#4d483e"/>'+
+ '<path d="M85 199Q183 183 307 190Q308 211 214 223Q116 220 85 199Z" fill="#353c35"/>':'';
+ const hair=!soldier?'<path d="M110 245Q92 171 141 145Q209 102 268 160Q286 190 288 242Q275 203 262 187Q192 214 121 201Z" fill="'+(elderly?"#625e4f":"#3f3c35")+'"/>':'';
+ const scarf=female?'<path d="M133 399Q188 431 259 394L276 485L210 460L139 504Z" fill="#9d8270" opacity=".8"/>':'';
+ const childScale=young?' transform="translate(0 42) scale(.93)"':'';
+ const beard=elderly&&!soldier?'<path d="M145 352Q195 401 247 349Q235 416 200 431Q154 405 145 352" fill="#786f5f" opacity=".58"/>':'';
+ const uniform=soldier?'<path d="M170 452L200 567L228 452M200 560l-43 100M204 560l45 100" fill="none" stroke="#a19c7e" stroke-width="9"/>'+
+ '<circle cx="200" cy="504" r="6" fill="#b9aa77"/><circle cx="200" cy="559" r="6" fill="#b9aa77"/>':'';
+ const head='<g'+childScale+'>'+
+ '<path d="M158 379h86v91h-86Z" fill="'+face+'"/>'+
+ '<path d="M103 265Q97 171 168 160Q231 138 280 202Q301 229 283 337Q270 389 200 401Q136 390 112 340Z" fill="'+face+'" stroke="#8e7962" stroke-width="3"/>'+
+ '<path d="M111 273Q94 248 100 284Q101 315 119 321" fill="'+face+'"/>'+
+ '<path d="M281 272Q304 250 302 288Q300 310 281 323" fill="'+face+'"/>'+
+ '<path d="M143 283Q162 270 183 280M219 280Q237 270 255 283" fill="none" stroke="#453c35" stroke-width="7" stroke-linecap="round"/>'+
+ '<path d="M145 290q17 8 34 0M223 290q17 8 33 0" fill="none" stroke="#e1ceb0" stroke-width="2"/>'+
+ '<circle cx="165" cy="289" r="4" fill="#3a3833"/><circle cx="239" cy="289" r="4" fill="#3a3833"/>'+
+ '<path d="M200 280Q186 330 205 332" fill="none" stroke="#916f59" stroke-width="5" stroke-linecap="round"/>'+
+ '<path d="M177 361Q199 368 227 359" stroke="#815f51" stroke-width="4" fill="none"/>'+
+ '<path d="M142 319q9 22 17 26m90-26q-11 22-18 25" stroke="#987966" stroke-width="3" opacity=".48" fill="none"/>'+
+ beard+hair+bonnet+cap+'</g>';
+ return '<svg viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Artistiek portret van een samengesteld personage">'+
+ '<defs><radialGradient id="portraitBg"><stop stop-color="'+f+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>'+
+ '<linearGradient id="shadow" x1="0" x2="1"><stop stop-color="#0b1711" stop-opacity=".85"/><stop offset=".55" stop-color="#0b1711" stop-opacity="0"/></linearGradient>'+
+ '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter></defs>'+
+ '<rect width="400" height="650" fill="url(#portraitBg)"/>'+
+ '<path d="M0 275Q150 248 400 220V650H0Z" fill="#435145" opacity=".4"/>'+
+ '<path d="M-20 650Q-10 480 105 437Q145 416 168 420L204 462L247 420Q356 430 422 650Z" fill="'+coat+'"/>'+
+ '<path d="M96 487L158 647M305 484l-54 161" stroke="#c1aa89" stroke-width="8" opacity=".25"/>'+
+ scarf+head+uniform+
+ '<path d="M0 0h130v650H0Z" fill="url(#shadow)" opacity=".32"/>'+
+ '<rect width="400" height="650" filter="url(#grain)" opacity=".8" />'+
+ '<path d="M12 590Q200 538 405 615" stroke="#e7d6a5" stroke-width="5" fill="none" opacity=".09"/></svg>';
 }
 function render(){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
