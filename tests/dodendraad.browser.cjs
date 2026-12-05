@@ -642,9 +642,9 @@ try{
    await painted.waitFor({state:"visible"});
    await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.complete,true);
    const img=await painted.evaluate(el=>({src:el.getAttribute("src"),width:el.naturalWidth,height:el.naturalHeight,complete:el.complete}));
-   assert.equal(img.src,"assets/dodendraad_1915_schildering_mobile.avif");
-   assert.equal(img.width,640);
-   assert.equal(img.height,360);
+   assert.equal(img.src,"assets/dodendraad_1915_schildering_full.avif");
+   assert.equal(img.width,1024);
+   assert.equal(img.height,576);
    assert.equal(img.complete,true);
    assert.equal(await page.locator("#painting-caption").isVisible(),true);
    assert.match(await page.locator("#painting-caption").textContent(),/geen archieffoto/);
@@ -654,7 +654,7 @@ try{
  await test("Geen AVIF? Dan blijft de oorspronkelijke schilderachtige SVG speelbaar",async()=>{
   const {page,errors}=await open(browser);
   try{
-   await page.route("**/dodendraad/assets/dodendraad_1915_schildering_mobile.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"}));
+   await page.route("**/dodendraad/assets/*.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"}));
    await pick(page,1);
    await page.waitForFunction(()=>!document.querySelector("#sceneart img.scene-painting"));
    assert.equal(await page.locator("#sceneart svg").count(),1);
@@ -669,6 +669,9 @@ try{
    try{
     await pick(page,1);
     assert.equal(await page.locator("#sceneart img.scene-painting").count(),1);
+    const chosen=await page.locator("#sceneart img.scene-painting").getAttribute("src");
+    const expected=viewport.width<800?"assets/dodendraad_1915_schildering_mobile.avif":"assets/dodendraad_1915_schildering_full.avif";
+    assert.equal(chosen,expected,JSON.stringify({viewport,chosen,expected}));
     await page.locator("#talk").click();
     assert.equal(await page.locator("#dialogue").isVisible(),true);
     const layout=await page.evaluate(()=>{
