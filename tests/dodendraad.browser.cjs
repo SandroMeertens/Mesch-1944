@@ -245,6 +245,20 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Filmische overgang verduidelijkt 1914 naar 1915 of 1917 zonder klok",async()=>{
+  for(const [route,expected,year] of [[1,/Een jaar later/,/1915/],[3,/bij de Maas/,/1917/]]){
+   const {page,errors}=await open(browser);
+   try{
+    await pick(page,route);
+    assert.equal(await page.locator("#tijdsprong").isVisible(),true);
+    assert.match(await page.locator("#tijdsprong").textContent(),expected);
+    assert.match(await page.locator("#chapter").textContent(),year);
+    assert.equal(await page.locator("#clock").count(),0);
+    await page.locator("#tijdsprong").waitFor({state:"hidden",timeout:3500});
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
