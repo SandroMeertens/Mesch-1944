@@ -398,6 +398,66 @@ const $=s=>document.querySelector(s);
 const backdrop=$("#sceneart"),place=$("#place"),chapter=$("#chapter"),mission=$("#mission");
 const back=$("#back"),next=$("#next"),talk=$("#talk"),note=$("#note");
 const dialogue=$("#dialogue"),portrait=$("#portrait"),role=$("#role"),personname=$("#personname"),story=$("#story"),choices=$("#choices"),close=$("#close");
+// Optionele, volledig offline interviews: leerlingen kunnen doorvragen en krijgen
+// een echte tegenvraag. Het zijn fictieve gespreksvormen, geen getuigenverklaringen.
+const vervolgGesprekken={
+start:{prompt:"Merken jullie de oorlog hier eigenlijk?",antwoord:"Wij vechten niet als oorlogspartij mee, maar we merken veel. Er komen mensen aan die hulp nodig hebben.",tegenvraag:"Is neutraal hetzelfde als niets van de oorlog merken?",antwoorden:[
+["Nee, de oorlog heeft ook hier gevolgen.","Je ziet het verschil tussen neutraliteit en wat mensen meemaken."],
+["Ik dacht dat hier alles gewoon doorging.","Onderzoek de opvang van Belgische vluchtelingen: dan ontdek je dat het dagelijks leven veranderde."]
+]},
+vlucht:{prompt:"Wat betekent het om je huis achter te laten?",antwoord:"Ik vertel een samengesteld verhaal. Echte vluchtelingen hadden ieder hun eigen ervaringen en redenen.",tegenvraag:"Kun je uit één foto zien wat iedere vluchteling voelde?",antwoorden:[
+["Nee, daarvoor zoek ik brieven of getuigenissen.","Precies. Je kunt verschillende soorten bronnen naast elkaar leggen."],
+["Misschien lijken alle vluchtelingen op elkaar.","Een foto toont personen op één moment, maar niet ieders volledige verhaal."]
+]},
+opvang:{prompt:"Hoe weten we wie er in Nederland werd opgevangen?",antwoord:"Historische registers en plaatselijke verslagen kunnen vertellen welke hulp werd georganiseerd.",tegenvraag:"Wat bewijst een register niet vanzelf?",antwoorden:[
+["Hoe iemand zich vanbinnen voelde.","Goed opgemerkt: namen en aantallen beschrijven niet vanzelf gevoelens."],
+["Ik weet niet wat ik hiermee kan controleren.","Vergelijk een register met een dagboek of brief. Dat levert andere informatie op."]
+]},
+achterblijvers:{prompt:"Kon je nog zomaar bij de buren op bezoek?",antwoord:"Toen de versperring er stond, werd het contact over de grens sterk beperkt en gevaarlijk.",tegenvraag:"Wat is het verschil tussen iets kunnen zien en het kunnen bereiken?",antwoorden:[
+["Het huis blijft zichtbaar, maar de route is afgesloten.","Dat is precies wat de nieuwe grens voor veel mensen betekende."],
+["Ik dacht dat je op iedere weg kon blijven lopen.","Onderzoek een historische kaart: de versperring veranderde welke wegen bruikbaar waren."]
+]},
+familie:{prompt:"Hoe leg je aan een kind uit waarom er een draad staat?",antwoord:"De draad hoorde bij de controle door de Duitse bezetter. De stroom was dodelijk gevaarlijk.",tegenvraag:"Wat zou jij in een bron zoeken om dit uit te leggen?",antwoorden:[
+["Een kaart en een getuigenis van een grensbewoner.","Zo combineer je de ligging met iemands ervaringen."],
+["Alleen de geschilderde plaat.","Een schildering helpt je voorstellen, maar voor bewijs heb je echte bronnen nodig."]
+]},
+boer:{prompt:"Waarom was een afgesloten landpad zo ingrijpend?",antwoord:"De grens lag opeens tussen werkzaamheden en contacten die voorheen vanzelfsprekend waren.",tegenvraag:"Welke twee bronnen kunnen samen een verandering laten zien?",antwoorden:[
+["Een kaart en het verhaal van een bewoner.","Goed: samen tonen ze plaats én gevolgen."],
+["Een plaat die we zelf tekenen.","Een tekening kan iets duidelijk maken, maar bewijst niet precies wat er gebeurd is."]
+]},
+kind:{prompt:"Waarom waarschuwden volwassenen kinderen voor de draad?",antwoord:"De elektrische hoogspanning kon dodelijk zijn. De grens was geen gewone omheining.",tegenvraag:"Zou je de versperring als een spannende uitdaging mogen zien?",antwoorden:[
+["Nee, het was een levensgevaarlijke versperring.","Juist. We onderzoeken wat mensen meemaakten, niet hoe je de draad passeert."],
+["Het lijkt misschien een gewoon hek.","Dat gevaarlijke misverstand laat zien waarom bronnen en waarschuwingen belangrijk zijn."]
+]},
+bewaking:{prompt:"Waarom controleerde de bezetter de grens zo streng?",antwoord:"De versperring moest onder meer vlucht, smokkel en het doorgeven van informatie beperken.",tegenvraag:"Laat een militair bevel ook zien hoe burgers zich voelden?",antwoorden:[
+["Nee, het toont vooral het doel van de maatregel.","Vergelijk ook de stem van bewoners of vluchtelingen."],
+["Misschien weet een grenswacht alles.","Een bewaker ziet de grens vanuit een andere positie dan een gezin aan de overkant."]
+]},
+bevel:{prompt:"Wat staat er in een militair bevel?",antwoord:"Een bevel vertelt welke maatregelen moeten worden uitgevoerd. Het vertelt niet automatisch hoe ze mensen raakten.",tegenvraag:"Wiens verhaal zou je daarom óók willen horen?",antwoorden:[
+["Dat van een bewoner aan de grens.","Daarmee kun je de bedoelingen en gevolgen van de afsluiting vergelijken."],
+["Alleen dat van de bevelhebber.","Dan mis je wat de versperring voor gewone mensen betekende."]
+]},
+gevaar:{prompt:"Kun je op een oude foto de exacte spanning zien?",antwoord:"Nee. Je kunt soms draden, palen en isolatoren herkennen, maar dat bewijst niet hoeveel volt erop stond.",tegenvraag:"Welke bron zou je nodig hebben voor technische details?",antwoorden:[
+["Een technische beschrijving of betrouwbare studie.","Goed. Zo gebruik je een bron die past bij jouw vraag."],
+["Een willekeurige schildering.","Een schilderij is daarvoor geen technische bron."]
+]},
+atlas:{prompt:"Weten we waarom de Atlas V naar Nederland voer?",antwoord:"De regionale bronnen beschrijven de gevaarlijke vlucht over de Maas in de nacht van 3 op 4 januari 1917.",tegenvraag:"Mag je zomaar verzinnen wat alle opvarenden dachten?",antwoorden:[
+["Nee, daarvoor heb ik getuigenissen nodig.","Precies. Een spannend verhaal mag geen verzonnen gevoelens als feiten geven."],
+["Dat lijkt me wel handig voor het verhaal.","Het is belangrijk om fictie herkenbaar van broninformatie te scheiden."]
+]},
+atlasboot:{prompt:"Hoe weten we hoe de nachtelijke tocht verliep?",antwoord:"Historische verslagen beschrijven de beschietingen, obstakels en de aankomst bij Eijsden.",tegenvraag:"Wat zie je op deze schildering dat niet automatisch bewezen is?",antwoorden:[
+["De precieze vorm van de boot en de camerastand.","Dat is een zorgvuldige scheiding tussen historische gebeurtenis en artistieke uitwerking."],
+["Volgens mij is elk detail historisch vastgelegd.","Niet alles. Bij een reconstructie moet je aanwijzen wat uit bronnen komt."]
+]},
+atlaskade:{prompt:"Wat kon iemand op de oever eigenlijk weten?",antwoord:"Wie aan de oever stond, kon iets anders waarnemen dan iemand aan boord. Het personage hier is samengesteld.",tegenvraag:"Waarom kunnen twee beschrijvingen van dezelfde nacht verschillen?",antwoorden:[
+["De getuigen stonden op verschillende plekken.","Een perspectief is altijd begrensd door wat iemand kon waarnemen."],
+["Eén van de twee moet dan liegen.","Verschillende waarnemingen hoeven elkaar niet tegen te spreken."]
+]},
+slot:{prompt:"Is de hele geschiedenis nu onderzocht?",antwoord:"Nee. Je volgde één route. Een andere verteller kan andere gebeurtenissen of gevolgen benadrukken.",tegenvraag:"Wat zou je in je logboek willen vergelijken?",antwoorden:[
+["Twee perspectieven én twee echte bronnen.","Daarmee kun je een sterker historisch antwoord formuleren."],
+["Alleen het spannendste deel van mijn route.","Spanning maakt een verhaal boeiend, maar bronnen helpen je het te begrijpen."]
+]}
+};
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
 const STORAGE_KEY="dodendraad-spelroute-v2";
@@ -431,7 +491,7 @@ function restoreProgress(){
 }
 function scene(){return byId.get(current)}
 function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
-function choose(entry){currentChoice=entry;branch=null;evidence=[];
+function choose(entry){currentChoice={...entry,reflectie:null};branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 if(entry.thread&&!branch)branch=entry.thread;
 remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
@@ -744,19 +804,44 @@ if(chosen){
 }else choices.append(...entries.map(makeChoice));
 dialogue.hidden=false;$("#chat").setAttribute("tabindex","-1");$("#chat").focus({preventScroll:true});
 }
-function makeChoice(entry){
-const btn=document.createElement("button");btn.type="button";btn.className="action";btn.textContent=entry.label;
-btn.onclick=()=>{
- choose(entry);
- story.textContent=entry.reply;
- choices.replaceChildren();
+function maakVerderKnop(entry){
  const done=document.createElement("button");done.className="action primary";done.type="button";
  done.textContent=entry.next==="einde"?"Bekijk jouw onderzoek →":"Verder naar "+(byId.get(entry.next)?.place||"de volgende plek")+" →";
  done.onclick=()=>{hideConversation();forward()};
- choices.append(done);
- close.hidden=false;delete dialogue.dataset.locked;
-};
-return btn;
+ return done;
+}
+function maakDoorvraagKnop(entry){
+ const vraag=vervolgGesprekken[current];if(!vraag)return null;
+ const ask=document.createElement("button");ask.className="action";ask.type="button";
+ ask.textContent="Ik wil doorvragen: "+vraag.prompt;
+ ask.onclick=()=>{
+  story.textContent="Jij: "+vraag.prompt+"\n\n"+personname.textContent+": "+vraag.antwoord+
+  "\n\n"+personname.textContent+" vraagt jou: "+vraag.tegenvraag;
+  choices.replaceChildren();
+  for(const [reactie,antwoord] of vraag.antwoorden){
+   const b=document.createElement("button");b.className="action";b.type="button";b.textContent=reactie;
+   b.onclick=()=>{
+    if(currentChoice){currentChoice.reflectie=reactie;saveProgress()}
+    story.textContent=personname.textContent+": "+antwoord;
+    choices.replaceChildren(maakVerderKnop(entry));
+   };
+   choices.append(b);
+  }
+  choices.append(maakVerderKnop(entry));
+ };
+ return ask;
+}
+function makeChoice(entry){
+ const btn=document.createElement("button");btn.type="button";btn.className="action";btn.textContent=entry.label;
+ btn.onclick=()=>{
+  choose(entry);
+  story.textContent=entry.reply;
+  choices.replaceChildren();
+  choices.append(maakVerderKnop(entry));
+  const ask=maakDoorvraagKnop(entry);if(ask)choices.append(ask);
+  close.hidden=false;delete dialogue.dataset.locked;
+ };
+ return btn;
 }
 function hideConversation(){dialogue.hidden=true;close.hidden=true;delete dialogue.dataset.locked;talk.focus({preventScroll:true})}
 let overgangTimer;
@@ -802,6 +887,9 @@ function logboekText(){
  "Eerste Wereldoorlog · grens bij Eijsden en Moelingen",
  "",
  "Mijn gevolgde verhaal: "+branchName(),
+ "Mijn reacties op tegenvragen (geen historische bron):",
+ ...[...history.map(step=>step.choice?.reflectie),currentChoice?.reflectie].filter(Boolean).map((answer,i)=>(i+1)+". "+answer),
+ "",
  "Historische aanwijzingen uit het spel (controleer ze met echte bronnen):",
  ...facts.map((fact,i)=>(i+1)+". "+fact),
  "",
