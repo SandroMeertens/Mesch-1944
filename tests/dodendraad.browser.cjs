@@ -259,6 +259,45 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Filminleiding toont de oorspronkelijke grenswereld uit 1914",async()=>{
+  const page=await browser.newPage({viewport:{width:1366,height:768}});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto(BASE);
+   assert.equal(await page.locator("#intro-landscape svg").count(),1);
+   assert.equal(await page.locator("#intro").isVisible(),true);
+   assert.match(await page.locator("#intro").textContent(),/België wordt bezet.*Nederland blijft neutraal/s);
+   await page.locator("#start").click();
+   assert.equal(await page.locator("#intro").isHidden(),true);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Broncontrole verandert per verhaallijn en verwart reconstructie niet met bewijs",async()=>{
+  for(const [route,pattern,answer] of [
+   [0,/vluchtelingenregister/,/geregistreerd en opgevangen/],
+   [1,/historische kaart/,/weg en een grensversperring/],
+   [2,/militair bevel/,/de bezetter wilde uitvoeren/],
+   [3,/geschilderde schip/,/artistieke voorstelling/]
+  ]){
+   const {page,errors}=await open(browser);
+   try{
+    await pick(page,route);
+    await page.locator("#dossier-toggle").click();
+    await page.locator("#bronstart").click();
+    assert.match(await page.locator("#bronvraag").textContent(),pattern);
+    assert.match(await page.locator("#bronkeuzes .action").first().textContent(),answer);
+    await page.locator("#bronkeuzes .action").last().click();
+    assert.match(await page.locator("#bronfeedback").textContent(),/Kijk nog eens kritisch/);
+    await page.locator("#bronkeuzes .action").first().click();
+    assert.match(await page.locator("#bronfeedback").textContent(),/Goed onderbouwd/);
+    await page.locator("#bronstart").click();
+    assert.equal(await page.locator("#clues").isVisible(),true);
+    await page.locator("#dossier-close").click();
+    assert.equal(await page.locator("#dossier").isHidden(),true);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
