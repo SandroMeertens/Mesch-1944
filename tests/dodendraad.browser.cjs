@@ -484,6 +484,65 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Alle vier verhaallijnen hebben een kosteloos gesprek met een echte tegenvraag",async()=>{
+  for(const [route,title] of [[0,"De vluchteling"],[1,"Het grensgezin"],[2,"De grensbewaking"],[3,"De Atlas V"]]){
+   const {page,errors}=await open(browser);
+   try{
+    await page.locator("#talk").click();
+    await page.locator("#choices .action").nth(route).click();
+    const followup=page.locator("#choices .action").nth(1);
+    assert.match(await followup.textContent(),/doorvragen/i);
+    await followup.click();
+    assert.match(await page.locator("#story").textContent(),/vraagt jou:/i);
+    assert.equal(await page.locator("#choices .action").count(),3);
+    const myReply=await page.locator("#choices .action").first().textContent();
+    await page.locator("#choices .action").first().click();
+    assert.equal(await page.locator("#choices .action.primary").count(),1);
+    await page.locator("#choices .action.primary").click();
+    assert.match(await page.locator("#chapter").textContent(),new RegExp(title));
+    const exported=await page.evaluate(()=>logboekText());
+    assert.match(exported,/Mijn reacties op tegenvragen/);
+    assert.ok(exported.includes(myReply),JSON.stringify({route,myReply,exported}));
+    assert.match(exported,/geen historische bron/);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Doorvraag-antwoord overleeft herladen en wordt niet een historische aanwijzing",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   await page.locator("#talk").click();
+   await page.locator("#choices .action").nth(3).click();
+   await page.locator("#choices .action").nth(1).click();
+   const reflection=await page.locator("#choices .action").first().textContent();
+   await page.locator("#choices .action").first().click();
+   assert.equal(await page.locator("#clue-count").textContent(),"0");
+   await page.reload({waitUntil:"domcontentloaded"});
+   await page.locator("#start").click();
+   const logbook=await page.evaluate(()=>logboekText());
+   assert.ok(logbook.includes(reflection));
+   assert.match(logbook,/geen historische bron/);
+   assert.equal(await page.locator("#clue-count").textContent(),"1");
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
+ await test("Doorvraag met twee antwoorden en verderknop past op iPad liggend en telefoon",async()=>{
+  for(const viewport of [{width:844,height:390},{width:390,height:844},{width:820,height:1180}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await page.locator("#talk").click();
+    await page.locator("#choices .action").nth(3).click();
+    await page.locator("#choices .action").nth(1).click();
+    const bounds=await page.evaluate(()=>{
+     return ["#personname","#story","#choices .action:first-child","#choices .action:nth-child(2)","#choices .action.primary"].map(s=>{
+      const r=document.querySelector(s).getBoundingClientRect();return{s,top:r.top,bottom:r.bottom,left:r.left,right:r.right};
+     });
+    });
+    assert.ok(bounds.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),JSON.stringify({viewport,bounds}));
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
