@@ -298,6 +298,39 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Atlas V speelt zich af in de nacht, met historisch gedocumenteerde aankomst",async()=>{
+  for(const [route,night] of [[0,"false"],[1,"false"],[2,"false"],[3,"true"]]){
+   const {page,errors}=await open(browser);
+   try{
+    await pick(page,route);
+    assert.equal(await page.locator("#stage").getAttribute("data-night"),night);
+    if(night){
+      assert.match(await page.locator("#chapter").textContent(),/Nacht van 3 op 4 januari/);
+      await page.locator("#talk").click();
+      assert.match(await page.locator("#story").textContent(),/Jules Hentjens/);
+      assert.match(await page.locator("#story").textContent(),/één uur/);
+      await page.locator("#close").count();
+    }
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Bronnencheck blijft volledig binnen een klein telefoonscherm",async()=>{
+   for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+    const {page,errors}=await open(browser,viewport);
+    try{
+     await pick(page,0);
+     await page.locator("#dossier-toggle").click();
+     await page.locator("#bronstart").click();
+     const bounds=await page.evaluate(()=>{
+      const keys=["#dossiercheck","#bronvraag","#bronkeuzes .action:first-child","#bronkeuzes .action:last-child","#bronstart","#dossier-close"];
+      return keys.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return{s,top:r.top,bottom:r.bottom,left:r.left,right:r.right}});
+     });
+     assert.ok(bounds.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),JSON.stringify({viewport,bounds}));
+     assert.deepEqual(errors,[]);
+    }finally{await page.close();}
+   }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
