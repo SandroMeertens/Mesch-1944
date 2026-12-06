@@ -276,7 +276,7 @@ const scenes=[
 {label:"Onderzoek hoe vluchtelingen werden opgevangen",reply:"Je gaat luisteren bij een opvangplek. Niet alleen de reis, ook het aankomen in een vreemd land is deel van dit verhaal.",next:"opvang",evidence:"Vluchtelingen hadden onderdak en hulp nodig."},
 {label:"Onderzoek wat achterblijvers meemaakten",reply:"Je gaat op zoek naar het verhaal van iemand die in bezet België bleef. De grens scheidde verschillende levens.",next:"achterblijvers",evidence:"Dezelfde oorlog werd anders beleefd door wie vertrok en wie bleef."}
 ]},
-{id:"opvang",year:"1915",place:"De opvangplaats",sub:"Een nieuw bestaan in Nederland",palette:["#8f9990","#cbb69d","#687550"],wire:false,house:true,figures:1,person:"Een vrijwilliger",role:"Samengesteld hulpverlenersperspectief",story:"Veel vluchtelingen vonden in 1914 tijdelijk onderdak in Nederland. Sommigen konden terug, anderen bleven langer. Een veilige plek betekende nog niet dat hun zorgen voorbij waren.",ask:"Wat neem je mee in je onderzoek?",options:[
+{id:"opvang",year:"1915",place:"De opvangplaats",sub:"Een nieuw bestaan in Nederland",palette:["#8f9990","#cbb69d","#687550"],wire:false,house:true,figures:1,person:"Een vrijwilliger",role:"Samengesteld hulpverlenersperspectief",story:"Veel vluchtelingen vonden in 1914 tijdelijk onderdak in Nederland. Sommigen bleven langer. In Eijsden was er in 1915 een naaischool voor Belgische vrouwen en meisjes. Hulp betekende ook werk, kleding en weer een beetje dagelijks leven.",ask:"Wat neem je mee in je onderzoek?",options:[
 {label:"Vergelijk de hulp met het verlies van thuis",reply:"Je verzamelt twee kanten van hetzelfde verhaal: veiligheid hier en gemis van thuis.",next:"slot",evidence:"Veiligheid in Nederland betekende niet dat het verlies van huis en familie voorbij was."},
 {label:"Vraag hoe je dit uit echte bronnen kunt afleiden",reply:"Gebruik bijvoorbeeld opvangregisters, brieven of historische foto's. Deze samengestelde stem is zelf geen bron.",next:"slot",evidence:"Opvangregisters en brieven kunnen de ervaringen van vluchtelingen aanvullen."}
 ]},
@@ -330,7 +330,7 @@ const scenes=[
 const kijkpunten={
 start:{label:"De grensweg",body:"In 1914 bestond de elektrische Dodendraad nog niet. Nederland bleef neutraal, terwijl België bezet werd. De staatsgrens bestond al en kon worden gecontroleerd. Kijk hoe een gewone weg een grens tussen twee ervaringen kon worden.",fact:"In 1914 was er nog geen elektrische Dodendraad; die kwam vanaf 1915.",x:71,y:52,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
 vlucht:{label:"De bagage",body:"Belgische vluchtelingen arriveerden in 1914 in Eijsden, ook uit Moelingen en Visé. De bagage is een reconstructie. De vluchtelingenopvang is lokaal gedocumenteerd.",fact:"In Eijsden werden tijdens de Eerste Wereldoorlog Belgische vluchtelingen opgevangen.",x:37,y:61,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
-opvang:{label:"Een veilig onderkomen",body:"In de jaren 1914–1918 werd in Eijsden en omgeving opvang georganiseerd. Een historisch verslag of register vertelt meer dan deze geschilderde boerderij.",fact:"Een opvangregister kan vertellen wie hulp kreeg, maar niet vanzelf hoe iemand zich voelde.",x:73,y:57,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
+opvang:{label:"Hulp en een nieuw bestaan",body:"Een lokaal historisch verslag noemt een naaischool voor Belgische vrouwen en meisjes, die in 1914 werd geopend en in 1915 steun kreeg. Het interieur in de game is niet exact gedocumenteerd.",fact:"In Eijsden kregen Belgische vluchtelingen tijdens de oorlog ook hulp bij werk en kleding.",x:73,y:57,source:"https://www.eijsdensverleden.nl/artikelen-uit-uev-over-wo-i/"},
 achterblijvers:{label:"De versperring",body:"De oorlog liet in Moelingen al in 1914 verwoeste huizen achter. Vanaf 1915 maakte de elektrische versperring contact over de grens levensgevaarlijk. De precieze huizen op deze plaat zijn niet gedocumenteerd.",fact:"Moelingen werd in augustus 1914 zwaar getroffen door brandstichting; de elektrische versperring kwam in 1915.",x:71,y:53,source:"https://inventaris.onroerenderfgoed.be/themas/13828"},
 familie:{label:"Een huis zo dichtbij",body:"Je kunt het huis aan de overkant nog zien. Door de elektrische draad werd een gewoon bezoek gevaarlijk. De illustratie toont een mogelijk perspectief, geen exacte historische woning.",fact:"De draad maakte contacten tussen grensbewoners moeilijker, zelfs wanneer zij dicht bij elkaar woonden.",x:75,y:53,source:"https://www.eijsdensverleden.nl/projecten/memorial-eijsden-1918-2018/"},
 boer:{label:"Het landpad",body:"Bij Eijsden, Moelingen en de Maas liep de elektrische draad niet overal precies langs de staatsgrens. De historische grenswandeling van Eijsdens Verleden laat zien waarom je kaartmateriaal nodig hebt om een afgesloten route te begrijpen.",fact:"De grensversperring viel niet overal samen met de officiële landsgrens.",x:56,y:62,source:"https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf"},
@@ -347,6 +347,18 @@ const bekeken=new Set();
 // Authentieke beeld- en tekstbronnen. Buiten-Eijsdense locaties worden
 // uitdrukkelijk vermeld; niets wordt gepresenteerd als een foto van Mesch of Eijsden.
 const ARCHIEFBEELDEN={
+opvang:{
+ title:"Eijsden · hulp aan vluchtelingen",
+ description:"Een historisch verslag, heruitgegeven in Uit Eijsdens Verleden 132 (2014), beschrijft onder meer de naaischool voor Belgische vrouwen en meisjes. In 1915 werkten hulporganisaties samen om die voorziening te ondersteunen.",
+ question:"Bewijst dit verslag hoe de binnenruimte er precies uitzag?",
+ correct:"Nee, het beschrijft de hulp, niet de exacte inrichting.",
+ incorrect:"Ja, iedere tafel en ieder raam is ermee bewezen.",
+ explanation:"De hulp en de naaischool zijn gedocumenteerd. Voor het interieur zijn aanvullende afbeeldingen of bouwgegevens nodig.",
+ image:null,
+ link:"https://www.eijsdensverleden.nl/artikelen-uit-uev-over-wo-i/",
+ license:"Uit Eijsdens Verleden, nr. 132 (2014), p. 15. Heruitgave van het historisch opvangverslag. Tekstbron.",
+ fact:"Het opvangverslag documenteert een naaischool voor Belgische vrouwen en meisjes in Eijsden."
+},
 atlas:{
  title:"Atlas V · het lokale historische verslag",
  description:"Stichting Eijsdens Verleden beschrijft de tocht in de nacht van 3 op 4 januari 1917 en de aankomst bij het Bat. Het scheepsregister van Binnenvaart Erfgoed vermeldt ook een foto van de Atlas V in Eijsden. De schildering in het spel is geen archieffoto.",
@@ -399,7 +411,7 @@ prent:{
 };
 const archiefIds={
  atlas:"atlas",atlasboot:"atlas",atlaskade:"atlas",
- vlucht:"vlucht",opvang:"vlucht",
+ vlucht:"vlucht",opvang:"opvang",
  achterblijvers:"draad",familie:"draad",boer:"draad",kind:"draad",
  bewaking:"draad",bevel:"draad",gevaar:"draad",
  slot:"prent"
