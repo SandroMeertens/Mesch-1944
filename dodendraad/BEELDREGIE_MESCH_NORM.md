@@ -14,7 +14,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 |---|---|---|---|
 | start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | Schildering voorbereid, upload niet bevestigd |
 | vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | Nieuwe schildering voorbereid; upload niet bevestigd |
-| opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | SVG |
+| opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | Schildering voorbereid, upload niet bevestigd |
 | achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | SVG |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
 | boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
@@ -42,3 +42,7 @@ Voor vlucht en atlasboot bestaan nieuwe afzonderlijke schilderingen van 1672 × 
 
 ## R2 beeldpakket
 Drie afzonderlijke nieuwe hoofdplaten (start, vlucht, atlasboot), zes WebP-bestanden plus beeldregister. Lokale installatie is tweemaal getest op een synthetische repo met behoud van een bestaand extra record. Publicatie op GitHub is niet bevestigd. De opening toont het gewone grensleven, niet een onbewezen exacte standplaats. De nieuwe opvangbron in de game verwijst naar het historische verslag in Uit Eijsdens Verleden nr. 132 (2014), p. 15: naaischool voor Belgische vrouwen en meisjes, geopend in 1914 en in 1915 ondersteund door hulporganisaties. Het exacte interieur blijft onbekend. De tekst is gecontroleerd; de PDF-paginascreenshot kon niet worden opgehaald.
+
+## R3 beeldpakket — naaischool toegevoegd
+Vier nieuwe hoofdplaten, acht WebP-bestanden. De naaischoolplaat heeft een oorspronkelijke resolutie van 1671 × 941 px en een mobiele variant van 960 × 541 px. Het kijkpunt ligt bij de voorste naaimachine. De precieze machine-uitvoering, kleding van afzonderlijke personen, religieuze voorwerpen en het uitzicht uit de ramen zijn artistieke invulling, niet lokaal bewezen. Hashcontrole, behoud van bestaand register en herhaalde installatie zijn lokaal getest in een synthetische repo. Live upload niet bevestigd.
+Voor achterblijvers (1915) geldt: sporen van de brandstichting in 1914, geen nog brandende huizen als feit, sober bewoond landschap; de elektrische versperring op afstand. Zie Agentschap Onroerend Erfgoed en Stichting Eijsdens Verleden, Memorial Eijsden 1918–2018.
