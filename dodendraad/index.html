@@ -495,7 +495,7 @@ function schilderijBij(scene){
  return result&&String(result.jaar)===String(scene.year)?result:null;
 }
 function schilderijBestand(result){
- const groot=window.innerWidth*(window.devicePixelRatio||1)>=1000;
+ const groot=window.innerWidth>=800||window.innerWidth*(window.devicePixelRatio||1)>=1000;
  return groot&&result.bestandGroot?result.bestandGroot:result.bestand;
 }
 const schilderijCache=new Map();
