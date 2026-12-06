@@ -3,10 +3,11 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {chromium,webkit}=require("playwright");
 const BASE="http://127.0.0.1:8765/dodendraad/";
-async function open(browser,viewport={width:1366,height:768}){
+async function open(browser,viewport={width:1366,height:768},configure=null){
  const page=await browser.newPage({viewport,reducedMotion:"reduce"});
  const errors=[];page.on("pageerror",err=>errors.push(err.message));
  page.on("requestfailed",req=>errors.push("Network: "+req.url()));
+ if(configure)await configure(page);
  const response=await page.goto(BASE,{waitUntil:"domcontentloaded"});
  assert.equal(response.status(),200);
  await page.locator("#start").click();
@@ -652,9 +653,8 @@ try{
   }finally{await page.close();}
  });
  await test("Geen AVIF? Dan blijft de oorspronkelijke schilderachtige SVG speelbaar",async()=>{
-  const {page,errors}=await open(browser);
+  const {page,errors}=await open(browser,undefined,page=>page.route("**/dodendraad/assets/*.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"})));
   try{
-   await page.route("**/dodendraad/assets/*.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"}));
    await pick(page,1);
    await page.waitForFunction(()=>!document.querySelector("#sceneart img.scene-painting"));
    assert.equal(await page.locator("#sceneart svg").count(),1);
@@ -724,6 +724,25 @@ try{
     assert.deepEqual(errors,[]);
    }finally{await page.close();}
   }
+ });
+ await test("Tijdsprongen noemen de juiste route; geen Maasverhaal bij de bewaking",async()=>{
+  for(const [route,choice,expected] of [[2,0,/bewaakt/],[2,1,/bewaakt/],[1,0,/dagelijks leven/]]){
+   const {page,errors}=await open(browser);
+   try{
+    await pick(page,route);await pick(page,choice);
+    const banner=await page.locator("#tijdsprong").textContent();
+    assert.match(banner,expected);assert.doesNotMatch(banner,/Maas/);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
+ await test("Schilderingen worden vooruit geladen en blijven aan het juiste jaar gebonden",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const result=await page.evaluate(()=>({cached:schilderijCache.has(schilderijBestand(GESCHILDERDE_PLATEN.familie)),wrong:schilderijBij({...byId.get("familie"),year:"1914"})}));
+   assert.equal(result.cached,true);assert.equal(result.wrong,null);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
  });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
