@@ -259,7 +259,7 @@ a{color:#f4d79a}
 <div id="dossiercheck"><p id="bronvraag"></p><div id="bronkeuzes"></div><p id="bronfeedback" role="status" hidden></p></div>
 <div class="actions"><button id="bronstart" class="action" type="button">Controleer een bron</button><button id="dossier-close" class="action primary" type="button">Terug naar de wereld</button></div>
 </div></section>
-</main><script>
+</main><script src="assets/extra-platen.js"></script><script>
 "use strict";
 // Elke verhaallijn vertelt een ander, historisch onderbouwd perspectief.
 // De personages zijn samengestelde rollen; keuzes veranderen het onderzoek, niet de feiten.
@@ -526,6 +526,7 @@ slot:{prompt:"Is de hele geschiedenis nu onderzocht?",antwoord:"Nee. Je volgde �
 // Alleen bij een post-1915-scène tonen: vóór 1915 bestond de elektrische draad niet.
 // Voor de overige plekken en zonder AVIF-ondersteuning blijft de SVG-reconstructie.
 const GESCHILDERDE_PLATEN={
+ ...(window.DODENDRAAD_EXTRA_PLATEN||{}),
  familie:{
   bestand:"assets/dodendraad_1915_schildering_mobile.avif",
   bestandGroot:"assets/dodendraad_1915_schildering_full.avif",
