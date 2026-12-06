@@ -754,7 +754,12 @@ try{
     assert.equal(await page.locator("#archive-photo").isHidden(),true);
     assert.match(await page.locator("#archive-image-fallback").textContent(),/tekstbron/);
     assert.match(await page.locator("#archive-source").getAttribute("href"),/eijsdensverleden/);
+    assert.match(await page.locator("#archive-extra").getAttribute("href"),/binnenvaarterfgoed/);
+    assert.equal(await page.locator("#archive").getAttribute("data-text-source"),"");
+    assert.equal(await page.locator("#stage").getAttribute("data-scene"),"atlas");
     await page.locator("#archive-options .action").first().click();
+    const bounds=await page.evaluate(()=>["#archive-title","#archive-options .action:last-child","#archive-feedback","#archive-source","#archive-extra","#archive-license","#archive-close"].map(sel=>{const r=document.querySelector(sel).getBoundingClientRect();return{sel,top:r.top,bottom:r.bottom,left:r.left,right:r.right}}));
+    assert.ok(bounds.every(r=>r.top>=-2&&r.bottom<=viewport.height+2&&r.left>=-2&&r.right<=viewport.width+2),JSON.stringify({viewport,bounds}));
     await page.locator("#archive-close").click();
     assert.equal(await page.locator("#clue-count").textContent(),"2");
     await pick(page,0);
