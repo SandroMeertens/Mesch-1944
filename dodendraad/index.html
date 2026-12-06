@@ -33,10 +33,10 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .arrival svg{animation:arrival .85s cubic-bezier(.15,.55,.3,1) both}
 #top{position:absolute;inset:clamp(16px,3vw,34px) clamp(18px,4vw,60px) auto;display:flex;justify-content:space-between;gap:15px;align-items:start;pointer-events:none}
 #top button{pointer-events:auto}
-#eyebrow{font-size:clamp(11px,1.35vw,15px);font-weight:750;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
+#eyebrow{margin:0 0 5px;font-size:clamp(10px,1.15vw,13px);font-weight:750;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
 h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:760px;text-shadow:0 3px 16px #000b}
-#place{font-size:clamp(15px,2.1vw,23px);color:var(--paper);font-weight:550}
-#chapter{font-size:clamp(12px,1.5vw,16px);color:var(--muted);margin-top:4px}
+#place{margin:0;font-size:clamp(15px,2.1vw,23px);color:var(--paper);font-weight:550}
+#chapter{font-size:clamp(12px,1.5vw,16px);color:var(--muted);margin:4px 0 0}
 #help{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#17251edc}
 .top-actions{display:flex;align-items:center;gap:7px;pointer-events:auto}
 #dossier-toggle,#archief-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;background:#17251edc;font-weight:650;font-size:clamp(12px,1.35vw,15px)}
@@ -184,6 +184,27 @@ a{color:#f4d79a}
 
 .panel{gap:8px}.panel h2{font-size:clamp(27px,7vh,40px)}.panel p{font-size:clamp(12px,3.5vh,16px)}.panel small{font-size:11px}
 }
+/* Scenegebonden beeldregie. Effecten zijn sfeer, geen bewezen weersomstandigheden. */
+#stage[data-scene="opvang"] #weather,#stage[data-scene="bevel"] #weather{opacity:.13;animation:none}
+#stage[data-scene="opvang"] #weather:before,#stage[data-scene="bevel"] #weather:before{display:none}
+#stage[data-scene="atlasboot"] #veil{background:linear-gradient(90deg,#09131dba,transparent 58%,#101a2430),linear-gradient(0deg,#071222bd,transparent 28%,transparent 77%,#091525b6)}
+#stage[data-scene="atlaskade"] #veil{background:linear-gradient(90deg,#0a1422b0,transparent 65%,#0a142056),linear-gradient(0deg,#071222c9,transparent 28%,transparent 78%,#091525b6)}
+#stage[data-scene="slot"] #weather{background:radial-gradient(ellipse at 68% 28%,#e9d39f38,transparent 53%)}
+#stage[data-scene="slot"] #weather:before{opacity:.19}
+#stage:has(#dialogue:not([hidden]),#archive:not([hidden]),#dossier:not([hidden]),#outro:not([hidden]),#about:not([hidden])) :is(#weather,#weather:before,#sceneart:after,.river-ripples){animation-play-state:paused}
+#top h1{font-size:clamp(31px,4.4vw,60px)}
+#lookpoint{box-shadow:0 0 0 3px #f7deb724,0 4px 14px #0008;animation:none}
+#lookpoint:hover,#lookpoint:focus-visible{border-color:#fff8df;background:#273e30}
+#lookpoint[data-observed]{opacity:.85}
+#sceneart.arrival .scene-painting[data-loading="false"]{animation:paintReveal .95s cubic-bezier(.17,.53,.27,1) both,paintDrift .95s cubic-bezier(.15,.55,.3,1) both}
+@keyframes paintDrift{from{transform:scale(1.035) translateX(var(--camera-drift,1.4%))}to{transform:scale(1) translateX(0)}}
+#archive[data-text-source] #archive-image{background:radial-gradient(ellipse at 52% 32%,#3b4540,#17251f 67%)}
+#archive[data-text-source] #archive-image:after{content:"HISTORISCH VERSLAG"}
+#archive[data-text-source] #archive-image-fallback{font:clamp(17px,2.2vw,29px)/1.35 Georgia,serif;max-width:83%}
+#archive-extra{font-size:clamp(11px,1.2vw,14px)}
+#archive[data-text-source] #archive-caption{gap:clamp(5px,1vh,11px)}
+@media(max-aspect-ratio:1/1){#top h1{font-size:clamp(29px,7vw,46px)}#archive[data-text-source] #archive-image{height:21%;min-height:90px}#archive[data-text-source] #archive-caption{height:auto;flex:1;justify-content:center}#archive[data-text-source] #archive-image-fallback{font-size:15px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){#top h1{font-size:32px}#archive[data-text-source] #archive-image-fallback{font-size:16px}#archive[data-text-source] #archive-caption{gap:4px}#archive-extra{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body><main id="stage">
@@ -195,7 +216,7 @@ a{color:#f4d79a}
 <p id="lookbody"></p><small id="lookdisclaimer">Een getekend detail is geen archiefbewijs. Controleer het met historische bronnen.</small>
 <a id="looksource" target="_blank" rel="noopener noreferrer">Bekijk de historische achtergrond</a>
 <div class="actions"><button id="looksave" class="action primary" type="button">Bewaar aanwijzing</button><button id="lookclose" class="action" type="button">Sluiten</button></div></section>
-<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><div class="top-actions"><button id="archief-toggle" type="button" aria-label="Vergelijk de reconstructie met een echte historische beeldbron" hidden>Echte bron</button><button id="dossier-toggle" type="button" aria-label="Bekijk jouw verzamelde aanwijzingen">Aanwijzingen <span id="clue-count">0</span></button><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></div></header>
+<header id="top"><div><p id="eyebrow">Een wereld uit de Eerste Wereldoorlog</p><h1>De Dodendraad</h1><p id="place" tabindex="-1" aria-live="polite"></p><p id="chapter"></p></div><div class="top-actions"><button id="archief-toggle" type="button" aria-label="Vergelijk de reconstructie met een echte historische bron" hidden>Echte bron</button><button id="dossier-toggle" type="button" aria-label="Bekijk jouw verzamelde aanwijzingen">Aanwijzingen <span id="clue-count">0</span></button><button id="help" type="button" aria-label="Over deze geschiedeniswereld" title="Uitleg">?</button></div></header>
 <section id="mission" aria-label="Onderzoeksvraag"><b>Jouw onderzoek</b><p>Hoe werd een gewone grens levensgevaarlijk?</p></section>
 <p id="note" role="status" hidden></p>
 <nav id="controls" aria-label="Looproute"><button id="back" class="nav" type="button">← Terug</button><button id="talk" type="button" data-required>◉ Spreek iemand</button><button id="next" class="nav primary" type="button">Verder →</button></nav>
@@ -225,6 +246,7 @@ a{color:#f4d79a}
 <p id="archive-description"></p><p id="archive-question"></p>
 <div id="archive-options"></div><p id="archive-feedback" role="status" hidden></p>
 <a id="archive-source" target="_blank" rel="noopener noreferrer">Bekijk de originele bron en auteursrechten</a>
+<a id="archive-extra" target="_blank" rel="noopener noreferrer" hidden>Bekijk de vermelding van de historische scheepsfoto</a>
 <small id="archive-license"></small>
 </div><button id="archive-close" type="button">Terug naar de wereld ×</button>
 </section>
@@ -318,7 +340,7 @@ atlaskade:{label:"De Nederlandse oever",body:"Rond één uur ’s nachts legde d
 slot:{label:"Een grens zonder draad",body:"Na de oorlog verdween de elektrische versperring uit gebruik. De herinnering bleef bewaard in bronnen, verhalen en monumenten.",fact:"Het landschap van na 1918 moet je vergelijken met archiefmateriaal om de versperring te reconstrueren.",x:65,y:58,source:"https://www.eijsdensverleden.nl/projecten/memorial-eijsden-1918-2018/"}
 };
 const bekeken=new Set();
-// Drie gecontroleerde authentieke werken. Buiten-Eijsdense locaties worden
+// Authentieke beeld- en tekstbronnen. Buiten-Eijsdense locaties worden
 // uitdrukkelijk vermeld; niets wordt gepresenteerd als een foto van Mesch of Eijsden.
 const ARCHIEFBEELDEN={
 atlas:{
@@ -330,6 +352,7 @@ atlas:{
  explanation:"Het lokale verslag ondersteunt de datum, route en aankomst. Voor de precieze aanblik en persoonlijke ervaringen zijn andere bronnen nodig.",
  image:null,
  link:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/",
+ extra:"https://www.binnenvaarterfgoed.be/bbs1/be_schip.php?BID=BBS013223a",
  license:"Stichting Eijsdens Verleden · informatiebord Vlucht naar de vrijheid. Tekstbron; geen archieffoto in deze kaart.",
  fact:"Het lokale verslag bevestigt de tocht van Atlas V naar Eijsden in januari 1917."
 },
@@ -387,6 +410,8 @@ function toonArchief(){
  $("#archive-question").textContent=record.question;
  $("#archive-license").textContent=record.license;
  $("#archive-source").href=record.link;
+ $("#archive").toggleAttribute("data-text-source",!record.image);
+ const extra=$("#archive-extra");extra.hidden=!record.extra;if(record.extra)extra.href=record.extra;else extra.removeAttribute("href");
  const image=$("#archive-photo");image.alt=record.title+" · "+record.license;
 const fallback=$("#archive-image-fallback");
 image.hidden=!record.image;fallback.hidden=!!record.image;
@@ -1014,6 +1039,7 @@ function render(direction=1){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
 backdrop.style.setProperty("--camera-drift",direction<0?"-1.4%":"1.4%");
 $("#stage").dataset.night=s.night?"true":"false";
+$("#stage").dataset.scene=s.id;
 $("#stage").dataset.branch=branch||"begin";
 werkAanwijzingenBij();
 const bronId=archiefIds[s.id];
