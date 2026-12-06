@@ -191,7 +191,9 @@ a{color:#f4d79a}
 #stage[data-scene="atlaskade"] #veil{background:linear-gradient(90deg,#0a1422b0,transparent 65%,#0a142056),linear-gradient(0deg,#071222c9,transparent 28%,transparent 78%,#091525b6)}
 #stage[data-scene="slot"] #weather{background:radial-gradient(ellipse at 68% 28%,#e9d39f38,transparent 53%)}
 #stage[data-scene="slot"] #weather:before{opacity:.19}
-#stage:has(#dialogue:not([hidden]),#archive:not([hidden]),#dossier:not([hidden]),#outro:not([hidden]),#about:not([hidden])) :is(#weather,#weather:before,#sceneart:after,.river-ripples){animation-play-state:paused}
+#stage:has(#dialogue:not([hidden]),#archive:not([hidden]),#dossier:not([hidden]),#outro:not([hidden]),#about:not([hidden])) :is(#weather,.river-ripples),
+#stage:has(#dialogue:not([hidden]),#archive:not([hidden]),#dossier:not([hidden]),#outro:not([hidden]),#about:not([hidden])) #weather:before,
+#stage:has(#dialogue:not([hidden]),#archive:not([hidden]),#dossier:not([hidden]),#outro:not([hidden]),#about:not([hidden])) #sceneart:after{animation-play-state:paused}
 #top h1{font-size:clamp(31px,4.4vw,60px)}
 #lookpoint{box-shadow:0 0 0 3px #f7deb724,0 4px 14px #0008;animation:none}
 #lookpoint:hover,#lookpoint:focus-visible{border-color:#fff8df;background:#273e30}
