@@ -20,7 +20,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 | boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
 | kind | 1916 | Ooghoogte van kind, veilige afstand tot waarschuwing; geen verzonnen tekst als archiefbewijs | SVG |
 | bewaking | 1915 | Grenspost vanaf veilige afstand; tijdpassende Duitse uniformen, geen 1940-uitrusting | SVG |
-| bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | SVG |
+| bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | Nieuwe schildering voorbereid; upload niet bevestigd |
 | gevaar | 1917 | Versperring als waarneming op afstand, geen technische oversteekinstructie | SVG |
 | atlas | 1917 | Nachtelijk rivierperspectief, Maas als rivier in plaats van generieke grensweg | SVG |
 | atlasboot | 1917 | Ooghoogte op bescheiden stoomsleepboot; kaal wintergeboomte, warm licht, geen exact scheepsportret | Nieuwe schildering voorbereid; upload niet bevestigd |
@@ -52,3 +52,6 @@ De eerste nieuwe plaat voor achterblijvers (Moelingen, 1915) wordt niet vrijgege
 
 ## R4 — beleving voorop
 Op verzoek van de opdrachtgever: historische hoofdfeiten, jaartallen en omstandigheden blijven correct; plausibele details van gevels, kleding, inrichting, licht en weer hoeven niet afzonderlijk bewezen te zijn. Beeldkwaliteit, menselijke ervaring en onderscheid tussen locaties wegen zwaar. De gecorrigeerde Moelingen-plaat (1915, zonder onjuist grensbord of checkpoint) is toegevoegd aan het lokale R4-pakket; vijf nieuwe scèneplaten, tien WebP's. Twee daaropvolgende varianten herhalen de dorpsstraat te sterk en zijn niet gebruikt voor de boerenroute. Die vraagt een geheel nieuwe compositie op het open land. Lokale installatie en beeldbestanden gecontroleerd, publicatie niet bevestigd. Bestaande portretten behouden.
+
+## R5 — grenswachthuis
+Zes afzonderlijke nieuwe hoofdplaten, twaalf WebP-bestanden. Nieuwe plaat bevel (1917): twee grenswachters in een houten interieur met kaart, olielamp en kachel. Exacte inrichting is artistieke invulling. Groot 1672 × 941, mobiel 960 × 540. Kijkpunt bij kaart. SHA256 en twee opeenvolgende installaties getest op synthetische repo. Portretten ongewijzigd. Live publicatie nog niet bevestigd.
