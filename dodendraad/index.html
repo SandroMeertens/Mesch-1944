@@ -1040,6 +1040,29 @@ function portraitSVG(idx){
  '<rect width="400" height="650" filter="url(#grain)" opacity=".8" />'+
  '<path d="M12 590Q200 538 405 615" stroke="#e7d6a5" stroke-width="5" fill="none" opacity=".09"/></svg>';
 }
+// Beeldgebonden kijkpunt: broncoördinaten (0–1) volgen object-fit:cover.
+function plaatsSchilderijKijkpunt(plaat,record){
+ const spot=record.kijkpunt,button=$("#lookpoint");
+ if(!spot||!plaat.naturalWidth||!plaat.naturalHeight||button.hidden)return;
+ const w=backdrop.clientWidth,h=backdrop.clientHeight;
+ const scale=Math.max(w/plaat.naturalWidth,h/plaat.naturalHeight);
+ const iw=plaat.naturalWidth*scale,ih=plaat.naturalHeight*scale;
+ const position=getComputedStyle(plaat).objectPosition.split(/\s+/).map(v=>parseFloat(v)/100);
+ const px=spot.x*iw+(w-iw)*(Number.isFinite(position[0])?position[0]:.5);
+ const py=spot.y*ih+(h-ih)*(Number.isFinite(position[1])?position[1]:.5);
+ const edgeX=button.offsetWidth/2+12,edgeY=button.offsetHeight/2+12;
+ const zichtbaar=px>=edgeX&&px<=w-edgeX&&py>=edgeY&&py<=h-edgeY;
+ // Een uitgesneden detail wordt niet op een willekeurig ander voorwerp geplakt.
+ button.style.setProperty("--look-x",(zichtbaar?px/w*100:50)+"%");
+ button.style.setProperty("--look-y",(zichtbaar?py/h*100:48)+"%");
+ button.textContent=bekeken.has(current)?"✓ Detail bekeken":zichtbaar?"◉ Kijk hier":"◉ Onderzoek de scène";
+ button.toggleAttribute("data-crop-fallback",!zichtbaar);
+}
+window.addEventListener("resize",()=>{
+ const plaat=backdrop.querySelector(".scene-painting[data-loading='false']");
+ const record=schilderijBij(scene());
+ if(plaat&&record)plaatsSchilderijKijkpunt(plaat,record);
+});
 function render(direction=1){
 const s=scene();if(!s)throw Error("Onbekende locatie "+current);
 backdrop.style.setProperty("--camera-drift",direction<0?"-1.4%":"1.4%");
@@ -1052,6 +1075,7 @@ $("#archief-toggle").hidden=!bronId;
 $("#archief-toggle").textContent=bronId&&bronnenBekeken.has(bronId)?"✓ Bron onderzocht":"Echte bron";
 const kijk=kijkpunten[s.id];
 $("#lookpoint").hidden=!kijk;
+$("#lookpoint").removeAttribute("data-crop-fallback");
 if(kijk){$("#lookpoint").style.setProperty("--look-x",kijk.x+"%");$("#lookpoint").style.setProperty("--look-y",kijk.y+"%");
 $("#lookpoint").textContent=bekeken.has(s.id)?"✓ Detail bekeken":"◉ Kijk hier";
 $("#lookpoint").toggleAttribute("data-observed",bekeken.has(s.id));}
@@ -1068,7 +1092,7 @@ if(schilderij){
   const caption=$("#painting-caption");
   const reveal=()=>{if(current!==s.id||!plaat.isConnected)return;plaat.dataset.loading="false";
    caption.textContent=schilderij.bijschrift||"Artistieke reconstructie · geen archieffoto of exacte locatie";
-   caption.hidden=false;};
+   caption.hidden=false;plaatsSchilderijKijkpunt(plaat,schilderij);};
   const urls=[...new Set([schilderijBestand(schilderij),schilderij.bestand,schilderij.bestandGroot].filter(Boolean))];
   let poging=0;
   plaat.onload=reveal;
