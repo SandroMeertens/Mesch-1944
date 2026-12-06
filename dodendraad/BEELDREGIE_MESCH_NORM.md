@@ -15,7 +15,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 | start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | Schildering voorbereid, upload niet bevestigd |
 | vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | Nieuwe schildering voorbereid; upload niet bevestigd |
 | opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | Schildering voorbereid, upload niet bevestigd |
-| achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | SVG |
+| achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | Gecorrigeerde schildering voorbereid; upload niet bevestigd |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
 | boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
 | kind | 1916 | Ooghoogte van kind, veilige afstand tot waarschuwing; geen verzonnen tekst als archiefbewijs | SVG |
@@ -49,3 +49,6 @@ Voor achterblijvers (1915) geldt: sporen van de brandstichting in 1914, geen nog
 
 ## Beeldcontrole achterblijvers — eerste variant afgekeurd
 De eerste nieuwe plaat voor achterblijvers (Moelingen, 1915) wordt niet vrijgegeven: het bord ‘Grenze Deutschland’ geeft een onjuiste geografische indruk, de slagboom en wachtpost zijn niet lokaal onderbouwd, en de voorgrond suggereert grootschalige wederopbouw terwijl het officiële wederopbouwplan pas in 1920 werd vastgesteld. Een vervangende variant moet de nog beschadigde hoeven, beperkt opruimwerk en het dagelijkse leven tonen, met de elektrische grensversperring op afstand in het landbouwlandschap, niet als onbewezen dorpscheckpoint. Bron: https://inventaris.onroerenderfgoed.be/themas/13828 . Geen afbeelding activeren voordat de vervangende variant visueel is gecontroleerd.
+
+## R4 — beleving voorop
+Op verzoek van de opdrachtgever: historische hoofdfeiten, jaartallen en omstandigheden blijven correct; plausibele details van gevels, kleding, inrichting, licht en weer hoeven niet afzonderlijk bewezen te zijn. Beeldkwaliteit, menselijke ervaring en onderscheid tussen locaties wegen zwaar. De gecorrigeerde Moelingen-plaat (1915, zonder onjuist grensbord of checkpoint) is toegevoegd aan het lokale R4-pakket; vijf nieuwe scèneplaten, tien WebP's. Twee daaropvolgende varianten herhalen de dorpsstraat te sterk en zijn niet gebruikt voor de boerenroute. Die vraagt een geheel nieuwe compositie op het open land. Lokale installatie en beeldbestanden gecontroleerd, publicatie niet bevestigd. Bestaande portretten behouden.
