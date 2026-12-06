@@ -744,6 +744,30 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Atlas V: lokale tekstbron werkt zonder ontbrekende foto en telt slechts eenmaal",async()=>{
+  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    await pick(page,3);
+    await page.locator("#archief-toggle").click();
+    assert.match(await page.locator("#archive-title").textContent(),/Atlas V/);
+    assert.equal(await page.locator("#archive-photo").isHidden(),true);
+    assert.match(await page.locator("#archive-image-fallback").textContent(),/tekstbron/);
+    assert.match(await page.locator("#archive-source").getAttribute("href"),/eijsdensverleden/);
+    await page.locator("#archive-options .action").first().click();
+    await page.locator("#archive-close").click();
+    assert.equal(await page.locator("#clue-count").textContent(),"2");
+    await pick(page,0);
+    assert.match(await page.locator("#archief-toggle").textContent(),/Bron onderzocht/);
+    await page.locator("#archief-toggle").click();
+    await page.locator("#archive-options .action").first().click();
+    await page.locator("#archive-close").click();
+    assert.equal(await page.locator("#clue-count").textContent(),"3");
+    assert.match(await page.evaluate(()=>logboekText()),/Atlas V · het lokale historische verslag/);
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
