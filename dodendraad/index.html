@@ -97,7 +97,9 @@ h1{font:700 clamp(38px,6.1vw,82px)/.98 Georgia,serif;margin:3px 0 8px;max-width:
 #intro,#dialogue,#outro,#about,#dossier{position:absolute;inset:0;z-index:5;background:linear-gradient(95deg,#0d1810f8,#19261ce9);display:grid;place-items:center;padding:clamp(14px,4vw,45px);overflow:hidden}
 #intro{background:#121c16}
 #intro-landscape{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.7;filter:saturate(.78)}
-#intro-landscape svg{width:100%;height:100%;object-fit:cover;animation:introfloat 9s ease-out both}
+#intro-landscape svg,#intro-landscape img{width:100%;height:100%;object-fit:cover;animation:introfloat 9s ease-out both}
+#intro-landscape img{position:absolute;inset:0;object-position:var(--intro-focus,50% 50%)}
+@media(max-aspect-ratio:3/4){#intro-landscape img{object-position:var(--intro-mobile-focus,50% 50%)}}
 #intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1713ee 0%,#102019dc 43%,#0d16107a 100%),linear-gradient(0deg,#101c16c2,transparent 55%,#111f17a5);pointer-events:none}
 #intro>.panel{z-index:1;position:relative;margin-left:clamp(0px,2vw,28px)}
 #intro>.panel h2{text-shadow:0 3px 25px #000b}
@@ -326,7 +328,7 @@ const scenes=[
 // Onderzoekspunten op de platen. Dit zijn historisch verifieerbare observaties,
 // niet zogenaamd letterlijk aangetroffen voorwerpen op een gedocumenteerde foto.
 const kijkpunten={
-start:{label:"De grensweg",body:"In 1914 bestond de elektrische Dodendraad nog niet. Nederland bleef neutraal, terwijl België bezet werd. Kijk hoe een gewone weg een grens tussen twee ervaringen kon worden.",fact:"In 1914 was er nog geen elektrische Dodendraad; die kwam vanaf 1915.",x:71,y:52,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
+start:{label:"De grensweg",body:"In 1914 bestond de elektrische Dodendraad nog niet. Nederland bleef neutraal, terwijl België bezet werd. De staatsgrens bestond al en kon worden gecontroleerd. Kijk hoe een gewone weg een grens tussen twee ervaringen kon worden.",fact:"In 1914 was er nog geen elektrische Dodendraad; die kwam vanaf 1915.",x:71,y:52,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
 vlucht:{label:"De bagage",body:"Belgische vluchtelingen arriveerden in 1914 in Eijsden, ook uit Moelingen en Visé. De bagage is een reconstructie. De vluchtelingenopvang is lokaal gedocumenteerd.",fact:"In Eijsden werden tijdens de Eerste Wereldoorlog Belgische vluchtelingen opgevangen.",x:37,y:61,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
 opvang:{label:"Een veilig onderkomen",body:"In de jaren 1914–1918 werd in Eijsden en omgeving opvang georganiseerd. Een historisch verslag of register vertelt meer dan deze geschilderde boerderij.",fact:"Een opvangregister kan vertellen wie hulp kreeg, maar niet vanzelf hoe iemand zich voelde.",x:73,y:57,source:"https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/"},
 achterblijvers:{label:"De versperring",body:"De oorlog liet in Moelingen al in 1914 verwoeste huizen achter. Vanaf 1915 maakte de elektrische versperring contact over de grens levensgevaarlijk. De precieze huizen op deze plaat zijn niet gedocumenteerd.",fact:"Moelingen werd in augustus 1914 zwaar getroffen door brandstichting; de elektrische versperring kwam in 1915.",x:71,y:53,source:"https://inventaris.onroerenderfgoed.be/themas/13828"},
@@ -1287,7 +1289,19 @@ if(hasSavedJourney){
  $("#intro .panel small").textContent="Je eerdere keuzes en aanwijzingen zijn op deze tablet of computer tijdens deze browsersessie bewaard. Je kunt later in de game opnieuw beginnen.";
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
-$("#intro-landscape").innerHTML=hills(byId.get("start"));
+const introScene=byId.get("start"),introArt=$("#intro-landscape");
+introArt.innerHTML=hills(introScene);
+const introPainting=schilderijBij(introScene);
+if(introPainting){
+ const image=new Image();image.alt="";image.decoding="async";
+ image.style.setProperty("--intro-focus",introPainting.focus||"50% 50%");
+ image.style.setProperty("--intro-mobile-focus",introPainting.focusMobiel||introPainting.focus||"50% 50%");
+ const urls=[...new Set([schilderijBestand(introPainting),introPainting.bestand,introPainting.bestandGroot].filter(Boolean))];
+ let attempt=0;
+ image.onload=()=>introArt.append(image);
+ image.onerror=()=>{if(++attempt<urls.length)image.src=urls[attempt];};
+ image.src=urls[0];
+}
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
 $("#savefile").onclick=downloadLogboek;
