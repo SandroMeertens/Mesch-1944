@@ -798,6 +798,18 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Lokale vluchtelingenroute onderscheidt de verwoesting van 1914 van de draad in 1915",async()=>{
+  const {page,errors}=await open(browser);
+  try{
+   const data=await page.evaluate(()=>({vlucht:byId.get("vlucht"),achterblijvers:byId.get("achterblijvers"),bron:kijkpunten.achterblijvers}));
+   assert.equal(data.vlucht.year,"1914");assert.equal(data.vlucht.wire,false);
+   assert.match(data.vlucht.story,/Moelingen.*augustus 1914/);
+   assert.equal(data.achterblijvers.year,"1915");assert.equal(data.achterblijvers.wire,true);
+   assert.match(data.achterblijvers.story,/augustus 1914/);
+   assert.match(data.bron.source,/inventaris.onroerenderfgoed.be/);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
