@@ -13,7 +13,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 | ID | Jaar | Beeldregie | Stand |
 |---|---|---|---|
 | start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | SVG |
-| vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | SVG |
+| vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | Nieuwe schildering voorbereid; upload niet bevestigd |
 | opvang | 1915 | Nederlands opvanginterieur; eenvoudige tafels, beddengoed, hulpverlening; geen exacte locatie zonder bron | SVG |
 | achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | SVG |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
@@ -36,3 +36,6 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 
 ## Productiestatus
 Geen vrijgave op grond van alleen het bestaan van een bestand of een geslaagde codetest. Het beeldregister is technisch voorbereid en getest; de Atlas V-bestanden zijn niet aantoonbaar in de repository. De bestaande platen en portretten blijven beschikbaar. Voor alle nieuwe beelden moet een afzonderlijke visuele controle en bevestigde publicatie volgen.
+
+## R1 beeldpakket (twee platen)
+Voor vlucht en atlasboot bestaan nieuwe afzonderlijke schilderingen van 1672 × 941 px, met mobiele WebP-versies van 960 × 540 px. Het lokale pakket bevat vier WebP's, scènegebonden register en SHA256-controle. De gewone weideomheining op vlucht is geen elektrische Dodendraad. De exacte gebouwen, kerkspits en het tweede vaartuig op atlasboot zijn niet bevestigd; eindvrijgave vereist nadere visuele broncontrole. De live game behoudt de oorspronkelijke fallback zolang de vier bestanden niet zijn gepubliceerd. De code ondersteunt nu beeldgebonden kijkpunten die meebewegen met de uitsnede; bij een afgesneden object wordt het kijkpunt als algemeen scèneonderzoek aangeboden.
