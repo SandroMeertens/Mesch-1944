@@ -210,6 +210,14 @@ a{color:#f4d79a}
 @media(max-aspect-ratio:1/1){#top h1{font-size:clamp(29px,7vw,46px)}#archive[data-text-source] #archive-image{height:21%;min-height:90px}#archive[data-text-source] #archive-caption{height:auto;flex:1;justify-content:center}#archive[data-text-source] #archive-image-fallback{font-size:15px}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){#top h1{font-size:32px}#archive[data-text-source] #archive-image-fallback{font-size:16px}#archive[data-text-source] #archive-caption{gap:4px}#archive-extra{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Beeldpakket installeren: apart van de leerlingeninterface. */
+#beeldpakket{position:absolute;inset:0;z-index:20;background:#16231f;display:grid;place-items:center;padding:clamp(12px,4vw,48px);overflow:auto}
+#beeldpakket .panel{max-width:680px;gap:12px}
+#beeldpakket .panel h2{font-size:clamp(27px,4.7vw,46px)}
+#beeldpakket .panel p{font-size:clamp(13px,1.8vw,18px)}
+#beeldpakket-status{color:var(--gold);min-height:1.4em}
+#beeldpakket .actions{gap:7px}
+#beeldpakket .action{font-size:clamp(12px,1.5vw,16px)}
 </style></head>
 <body><main id="stage">
 <div id="sceneart" aria-hidden="true"></div><div id="veil"></div><div id="weather"></div>
@@ -242,7 +250,7 @@ a{color:#f4d79a}
 <p>Deze interactieve praatplaat heeft vier verhaallijnen en meerdere keuzes die het vervolg veranderen. De Eerste Wereldoorlog blijft historisch dezelfde gebeurtenis; alleen je onderzoeksroute verandert.</p>
 <p>De elektrische versperring werd tussen april en augustus 1915 aangelegd door de Duitse bezetter langs bezet België en neutraal Nederland. Nederland bleef neutraal. De draad stond onder dodelijke hoogspanning. De personages, landschappen en gesprekken zijn gereconstrueerd en niet één-op-één historisch gedocumenteerd.</p>
 <p><small>Historische verdieping: <a href="https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/" target="_blank" rel="noopener noreferrer">Stichting Eijsdens Verleden – Vlucht naar de vrijheid (inclusief Atlas V)</a>; <a href="https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/" target="_blank" rel="noopener noreferrer">Eijsden – vluchtelingen in 1914</a>; <a href="https://www.eijsdensverleden.nl/online/wp-content/uploads/2023/10/wandelroute-2-Withuis-Withuis.pdf" target="_blank" rel="noopener noreferrer">Historische grensroute en kaart van de draad</a>.</small></p>
-<div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button></div>
+<div class="actions"><button id="aboutclose" class="action primary" type="button">Terug naar het verhaal</button><button id="beeldpakket-open" class="action" type="button">Beeldinstellingen</button></div>
 </div></section>
 <section id="archive" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
 <div id="archive-image"><img id="archive-photo" alt="Historische beeldbron uit de Eerste Wereldoorlog" decoding="async" /><p id="archive-image-fallback" hidden>De afbeelding kon niet worden geladen. Gebruik de bronlink om het originele archiefstuk te bekijken.</p></div>
@@ -260,6 +268,14 @@ a{color:#f4d79a}
 <div id="clues" aria-live="polite"></div>
 <div id="dossiercheck"><p id="bronvraag"></p><div id="bronkeuzes"></div><p id="bronfeedback" role="status" hidden></p></div>
 <div class="actions"><button id="bronstart" class="action" type="button">Controleer een bron</button><button id="dossier-close" class="action primary" type="button">Terug naar de wereld</button></div>
+</div></section>
+<section id="beeldpakket" role="dialog" aria-modal="true" aria-labelledby="beeldpakket-title" hidden><div class="panel">
+<p class="kicker">Beeldinstellingen · voor leerkrachten</p><h2 id="beeldpakket-title">Schilderingen installeren</h2>
+<p>Kies het Dodendraad-beeldpakket (.json). Het wordt op dit apparaat geladen. De bestaande gesprekken, routes en bronnen blijven behouden.</p>
+<p id="beeldpakket-status" role="status" aria-live="polite"></p>
+<input id="beeldpakket-file" type="file" accept=".json,application/json" hidden>
+<div class="actions"><button id="beeldpakket-kies" class="action primary" type="button">Kies beeldpakket</button><button id="beeldpakket-wis" class="action" type="button">Verwijder lokaal pakket</button><button id="beeldpakket-sluit" class="action" type="button">Naar het verhaal →</button></div>
+<small>De afbeeldingen worden niet naar een server verstuurd. De browser kan lokaal opgeslagen gegevens verwijderen.</small>
 </div></section>
 </main><script src="assets/extra-platen.js"></script><script>
 "use strict";
@@ -1301,6 +1317,9 @@ if(hasSavedJourney){
  $("#intro .panel small").textContent="Je eerdere keuzes en aanwijzingen zijn op deze tablet of computer tijdens deze browsersessie bewaard. Je kunt later in de game opnieuw beginnen.";
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
+let introGeneration=0;
+function verversIntroBeeld(){
+const generation=++introGeneration;
 const introScene=byId.get("start"),introArt=$("#intro-landscape");
 introArt.innerHTML=hills(introScene);
 const introPainting=schilderijBij(introScene);
@@ -1310,10 +1329,12 @@ if(introPainting){
  image.style.setProperty("--intro-mobile-focus",introPainting.focusMobiel||introPainting.focus||"50% 50%");
  const urls=[...new Set([schilderijBestand(introPainting),introPainting.bestand,introPainting.bestandGroot].filter(Boolean))];
  let attempt=0;
- image.onload=()=>introArt.append(image);
+ image.onload=()=>{if(generation===introGeneration)introArt.append(image);};
  image.onerror=()=>{if(++attempt<urls.length)image.src=urls[attempt];};
  image.src=urls[0];
 }
+}
+verversIntroBeeld();
 talk.onclick=showConversation;next.onclick=forward;back.onclick=rewind;
 $("#close").onclick=hideConversation;
 $("#savefile").onclick=downloadLogboek;
@@ -1351,9 +1372,101 @@ $("#dossier-close").onclick=()=>{$("#dossier").hidden=true;delete $("#dossier").
 $("#help").onclick=()=>{$("#about").hidden=false;$("#aboutclose").focus({preventScroll:true})};
 $("#aboutclose").onclick=()=>{$("#about").hidden=true;$("#help").focus({preventScroll:true})};
 document.addEventListener("keydown",event=>{
-if(!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!$("#dossier").hidden||!$("#archive").hidden||!$("#lookpanel").hidden||!dialogue.hidden)return;
+if(!$("#beeldpakket").hidden||!$("#intro").hidden||!$("#about").hidden||!$("#outro").hidden||!$("#dossier").hidden||!$("#archive").hidden||!$("#lookpanel").hidden||!dialogue.hidden)return;
 if(event.key==="ArrowRight"){event.preventDefault();forward()}
 if(event.key==="ArrowLeft"){event.preventDefault();rewind()}
 });
 render();
+// Local-only beeldpakket. Data is JSON, nooit uitvoerbare JavaScript.
+const basisPlaten={...GESCHILDERDE_PLATEN};
+let lokaalPakket=null,beeldpakketBezig=false;
+function openBeeldpakketDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("dodendraad-beelden-v1",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("packs");
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Opslag geblokkeerd"));
+ });
+}
+async function beeldpakketOpslag(mode,value){
+ const db=await openBeeldpakketDB();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction("packs",mode==="get"?"readonly":"readwrite"),store=tx.objectStore("packs");
+  const req=mode==="get"?store.get("active"):mode==="delete"?store.delete("active"):store.put(value,"active");
+  tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Opslag afgebroken"));
+ });}finally{db.close();}
+}
+function beeldURLVeilig(url){
+ if(typeof url!=="string"||url.length>2200000||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(url))return false;
+ try{const h=atob(url.slice(23,39));return h.slice(0,4)==="RIFF"&&h.slice(8,12)==="WEBP";}catch{return false;}
+}
+function valideerBeeldpakket(p){
+ if(!p||p.format!=="dodendraad-beelden-v1"||!p.platen||typeof p.platen!=="object"||Array.isArray(p.platen))throw Error("Geen geldig Dodendraad-beeldpakket.");
+ const records=Object.entries(p.platen);
+ if(!records.length||records.length>14)throw Error("Ongeldig aantal scènes.");
+ const clean={};
+ for(const [id,r] of records){
+  if(!byId.has(id)||!r||String(r.jaar)!==byId.get(id).year)throw Error("Scène of jaar klopt niet: "+id);
+  if(!beeldURLVeilig(r.bestand)||!beeldURLVeilig(r.bestandGroot))throw Error("Ongeldig WebP-beeld: "+id);
+  const pos=v=>typeof v==="string"&&/^([0-9]{1,2}|100)% ([0-9]{1,2}|100)%$/.test(v)?v:"50% 50%";
+  const point=r.kijkpunt;
+  clean[id]={jaar:String(r.jaar),bestand:r.bestand,bestandGroot:r.bestandGroot,
+    focus:pos(r.focus),focusMobiel:pos(r.focusMobiel),
+    bijschrift:typeof r.bijschrift==="string"?r.bijschrift.slice(0,200):"Artistieke reconstructie · geen archieffoto"};
+  if(point&&[point.x,point.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1))clean[id].kijkpunt={x:point.x,y:point.y};
+ }
+ return {format:"dodendraad-beelden-v1",platen:clean};
+}
+async function controleerBeeldpakket(p){
+ const clean=valideerBeeldpakket(p);
+ for(const r of Object.values(clean.platen)){
+  for(const url of [r.bestand,r.bestandGroot]){
+   const img=new Image();img.src=url;await img.decode();
+   if(img.naturalWidth<640||img.naturalWidth>4096||img.naturalHeight<300||img.naturalHeight>3000)throw Error("Onverwachte beeldafmetingen.");
+  }
+ }
+ return clean;
+}
+function activeerBeeldpakket(p){
+ for(const id of Object.keys(GESCHILDERDE_PLATEN))delete GESCHILDERDE_PLATEN[id];
+ Object.assign(GESCHILDERDE_PLATEN,basisPlaten,p?.platen||{});
+ lokaalPakket=p;schilderijCache.clear();
+ verversIntroBeeld();render();
+}
+function beeldpakketMelding(msg){$("#beeldpakket-status").textContent=msg;}
+function toonBeeldpakket(){
+ $("#beeldpakket").hidden=false;
+ beeldpakketMelding(lokaalPakket?Object.keys(lokaalPakket.platen).length+" extra schilderingen actief.":"Nog geen lokaal beeldpakket actief.");
+ $("#beeldpakket-kies").focus({preventScroll:true});
+}
+function beeldpakketKnoppen(bezig){beeldpakketBezig=bezig;for(const id of ["#beeldpakket-kies","#beeldpakket-wis","#beeldpakket-sluit"])$(id).disabled=bezig;}
+$("#beeldpakket-open").onclick=()=>{$("#about").hidden=true;toonBeeldpakket();};
+$("#beeldpakket-kies").onclick=()=>$("#beeldpakket-file").click();
+$("#beeldpakket-file").onchange=async()=>{
+ const input=$("#beeldpakket-file"),file=input.files?.[0];input.value="";if(!file||beeldpakketBezig)return;
+ beeldpakketKnoppen(true);beeldpakketMelding("Schilderingen controleren…");
+ try{
+  if(file.size>15000000)throw Error("Dit pakket is te groot.");
+  const p=await controleerBeeldpakket(JSON.parse(await file.text()));
+  activeerBeeldpakket(p);
+  try{await beeldpakketOpslag("put",p);beeldpakketMelding(Object.keys(p.platen).length+" extra schilderingen geïnstalleerd en lokaal bewaard.");}
+  catch{beeldpakketMelding(Object.keys(p.platen).length+" schilderingen actief. Lokale opslag niet beschikbaar; bij herladen opnieuw kiezen.");}
+ }catch(e){beeldpakketMelding("Niet geïnstalleerd: "+(e.message||"onbekend bestand"));}
+ finally{beeldpakketKnoppen(false);}
+};
+$("#beeldpakket-wis").onclick=async()=>{
+ beeldpakketKnoppen(true);
+ try{await beeldpakketOpslag("delete");activeerBeeldpakket(null);beeldpakketMelding("Lokaal pakket verwijderd.");}
+ catch{beeldpakketMelding("Verwijderen uit lokale opslag is niet gelukt.");}
+ finally{beeldpakketKnoppen(false);}
+};
+$("#beeldpakket-sluit").onclick=()=>{
+ $("#beeldpakket").hidden=true;
+ if(!$("#intro").hidden)$("#start").focus({preventScroll:true});else $("#help").focus({preventScroll:true});
+};
+if(new URLSearchParams(location.search).get("beeldpakket")==="1")toonBeeldpakket();
+beeldpakketOpslag("get").then(async p=>{
+ if(!p||beeldpakketBezig||lokaalPakket)return;
+ const clean=valideerBeeldpakket(p);
+ if(!beeldpakketBezig&&!lokaalPakket){activeerBeeldpakket(clean);if(!$("#beeldpakket").hidden)beeldpakketMelding(Object.keys(clean.platen).length+" extra schilderingen actief.");}
+}).catch(()=>{});
 </script></body></html>
