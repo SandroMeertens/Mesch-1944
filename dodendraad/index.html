@@ -281,7 +281,7 @@ const scenes=[
 {label:"Een historisch verslag van de gevolgen voor burgers",reply:"Zo voeg je menselijke ervaringen toe aan het beeld van de fysieke versperring.",next:"slot",evidence:"Getuigenissen kunnen de gevolgen van de draad voor burgers zichtbaar maken."},
 {label:"Een kaart waarop de versperring is aangegeven",reply:"Zo onderzoek je het verloop van de grensversperring. Een kaart alleen vertelt nog niet hoe mensen zich voelden.",next:"slot",evidence:"Een kaart toont waar iets lag, maar niet alle ervaringen van mensen."}
 ]},
-{id:"atlas",year:"1917",place:"Bij de Maas",sub:"Nacht van 3 op 4 januari · Atlas V",palette:["#253b49","#5a7482","#263e4d"],river:true,night:true,wire:true,person:"Een onderzoeker bij de Maas",role:"Historische gebeurtenis: januari 1917",story:"In de nacht van 3 op 4 januari 1917 vertrok de sleepboot Atlas V onder leiding van kapitein Jules Hentjens vanuit Luik naar Nederland. Het schip werd beschoten en moest meerdere hindernissen overwinnen. Rond één uur 's nachts legde het in Eijsden aan.",ask:"Welk perspectief wil je onderzoeken?",options:[
+{id:"atlas",year:"1917",place:"Bij de Maas",sub:"Nacht van 3 op 4 januari · Atlas V",palette:["#253b49","#5a7482","#263e4d"],river:true,night:true,wire:true,person:"Een onderzoeker bij de Maas",role:"Historische gebeurtenis: januari 1917",story:"In de nacht van 3 op 4 januari 1917 vertrok de sleepboot Atlas V onder leiding van kapitein Jules Hentjens vanuit Luik naar Nederland. De Dodendraad kruiste ook de Maas, tussen Moelingen en Lixhe. Het schip werd beschoten en moest meerdere hindernissen overwinnen. Rond één uur 's nachts legde het in Eijsden aan.",ask:"Welk perspectief wil je onderzoeken?",options:[
 {label:"Volg de opvarenden die veiligheid zochten",reply:"Je kiest het verhaal van de mensen aan boord. Zij konden niet weten hoe hun tocht zou aflopen.",next:"atlasboot",evidence:"De opvarenden waagden een gevaarlijke reis om Nederlands gebied te bereiken."},
 {label:"Volg wat mensen bij Eijsden konden waarnemen",reply:"Je bekijkt dezelfde gebeurtenis vanaf de Nederlandse oever. Dat levert een ander soort bewijs op.",next:"atlaskade",evidence:"Wie aan de Nederlandse oever stond, zag iets anders dan wie aan boord was."}
 ]},
@@ -490,11 +490,20 @@ const GESCHILDERDE_PLATEN={
  }
 };
 function schilderijBij(scene){
+ if(!scene)return null;
  const result=GESCHILDERDE_PLATEN[scene.id];
- return result&&Number(scene.year)>=1915?result:null;
+ return result&&String(result.jaar)===String(scene.year)?result:null;
 }
 function schilderijBestand(result){
- return result.bestandGroot&&window.matchMedia("(min-width:800px)").matches?result.bestandGroot:result.bestand;
+ const groot=window.innerWidth*(window.devicePixelRatio||1)>=1000;
+ return groot&&result.bestandGroot?result.bestandGroot:result.bestand;
+}
+const schilderijCache=new Map();
+function preloadSchilderij(scene){
+ const record=schilderijBij(scene);if(!record)return;
+ const url=schilderijBestand(record);if(!url||schilderijCache.has(url))return;
+ const img=new Image();img.decoding="async";img.onerror=()=>schilderijCache.delete(url);
+ schilderijCache.set(url,img);img.src=url;
 }
 const byId=new Map(scenes.map(scene=>[scene.id,scene]));
 let current="start", history=[], completed=new Set(), branch=null, evidence=[], pendingNext=null, currentChoice=null, noticeTimer, earlierPerspective=null;
@@ -532,7 +541,7 @@ function remember(fact){if(fact&&!evidence.includes(fact))evidence.push(fact)}
 function choose(entry){currentChoice={...entry,reflectie:null};branch=null;evidence=[];
 for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thread;remember(step.choice.evidence)}
 if(entry.thread&&!branch)branch=entry.thread;
-if(entry.next==="familie"){const preload=new Image();preload.src=schilderijBestand(GESCHILDERDE_PLATEN.familie)}
+preloadSchilderij(byId.get(entry.next));
 remember(entry.evidence);pendingNext=entry.next;completed.add(current);saveProgress()}
 function branchName(){return ({vluchteling:"De vluchteling",grensgezin:"Het grensgezin",bewaking:"De grensbewaking",atlas:"De Atlas V"})[branch]||"Jouw onderzoek"}
 function werkAanwijzingenBij(){
@@ -1004,12 +1013,14 @@ if(schilderij){
  const plaat=document.createElement("img");
  plaat.className="scene-painting";plaat.alt="";plaat.decoding="async";
  plaat.dataset.loading="true";
- plaat.onload=()=>{plaat.dataset.loading="false"};
- plaat.onerror=()=>{plaat.remove();$("#painting-caption").hidden=true};
- plaat.src=schilderijBestand(schilderij);
+ plaat.onload=()=>{if(current!==s.id||!plaat.isConnected)return;plaat.dataset.loading="false"};
+ plaat.onerror=()=>{if(!plaat.isConnected)return;plaat.remove();if(current===s.id)$("#painting-caption").hidden=true};
  backdrop.append(plaat);
+ plaat.src=schilderijBestand(schilderij);
+ if(plaat.complete&&plaat.naturalWidth>0)plaat.dataset.loading="false";
 }
 backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
+ for(const option of s.options)preloadSchilderij(byId.get(option.next));
 place.textContent=s.place;chapter.textContent=s.year+" · "+s.sub+" · "+branchName()+" · "+Math.min(history.length+1,4)+"/4";
 back.disabled=history.length===0;
 const done=completed.has(current);
@@ -1078,9 +1089,11 @@ function toonTijdsprong(from,to){
  if(from.year===to.year){banner.hidden=true;return}
  const verschil=Number(to.year)-Number(from.year);
  banner.textContent=to.year==="1915"?"Een jaar later: de elektrische versperring verandert het grenslandschap.":
- to.year==="1917"?"De draad staat er al. Een bijzondere gebeurtenis bij de Maas.":
- to.year==="1918"?"De oorlog loopt ten einde. De gevolgen blijven voelbaar.":
- "Het verhaal gaat verder.";
+ to.id==="atlas"?"De draad staat er al. Een bijzondere gebeurtenis bij de Maas.":
+ to.id==="bevel"||to.id==="gevaar"?"De versperring wordt al langere tijd bewaakt. Het gevaar blijft.":
+ to.year==="1918"?"De oorlog is voorbij. De gevolgen blijven voelbaar.":
+ to.year==="1916"?"Een jaar later: de draad bepaalt nog steeds het dagelijks leven.":
+ verschil>0?"Het verhaal gaat verder.":"We keren terug naar een eerder moment.";
  banner.hidden=false;banner.style.animation="none";void banner.offsetWidth;banner.style.animation="";
  overgangTimer=setTimeout(()=>{banner.hidden=true},1500);
 }
