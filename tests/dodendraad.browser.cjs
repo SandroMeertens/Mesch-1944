@@ -835,6 +835,39 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Lokaal beeldpakket: import, jaarcontrole, intro en herladen zonder routeverlies",async()=>{
+  const {page,errors}=await open(browser,{width:390,height:844});
+  try{
+   const url=await page.evaluate(()=>{const canvas=document.createElement("canvas");canvas.width=640;canvas.height=360;const c=canvas.getContext("2d");c.fillStyle="#715c44";c.fillRect(0,0,640,360);return canvas.toDataURL("image/webp",.7);});
+   const record={jaar:"1914",bestand:url,bestandGroot:url,focus:"50% 50%",focusMobiel:"30% 50%",kijkpunt:{x:.5,y:.5},bijschrift:"Testreconstructie · geen archieffoto"};
+   const valid={format:"dodendraad-beelden-v1",platen:{start:record,vlucht:{...record}}};
+   await page.locator("#help").click();await page.locator("#beeldpakket-open").click();
+   const upload=async(data)=>page.locator("#beeldpakket-file").setInputFiles({name:"beelden.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(data))});
+   await upload({format:valid.format,platen:{start:{...record,jaar:"1915"}}});
+   await page.waitForFunction(()=>document.querySelector("#beeldpakket-status").textContent.includes("Niet geïnstalleerd"));
+   assert.match(await page.locator("#beeldpakket-status").textContent(),/jaar klopt niet/);
+   await upload(valid);
+   await page.waitForFunction(()=>document.querySelector("#beeldpakket-status").textContent.includes("lokaal bewaard"));
+   assert.match(await page.locator("#beeldpakket-status").textContent(),/2 extra schilderingen/);
+   await page.locator("#beeldpakket-sluit").click();
+   await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+   assert.match(await page.locator("#painting-caption").textContent(),/Testreconstructie/);
+   await pick(page,0);
+   await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+   const before=await page.locator("#clue-count").textContent();
+   await page.reload({waitUntil:"domcontentloaded"});
+   await page.waitForFunction(()=>document.querySelector("#intro-landscape img")?.naturalWidth===640);
+   await page.locator("#start").click();
+   assert.equal(await page.locator("#place").textContent(),"De weg naar Nederland");
+   assert.equal(await page.locator("#clue-count").textContent(),before);
+   await page.locator("#help").click();await page.locator("#beeldpakket-open").click();
+   await page.locator("#beeldpakket-wis").click();
+   await page.waitForFunction(()=>document.querySelector("#beeldpakket-status").textContent.includes("pakket verwijderd"));
+   await page.locator("#beeldpakket-sluit").click();
+   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
