@@ -810,6 +810,31 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Kijkpunt volgt een geschilderd object bij staande en liggende uitsnede",async()=>{
+  const {page,errors}=await open(browser,{width:1366,height:768});
+  try{
+   await pick(page,1);
+   await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+   const point=await page.evaluate(()=>{
+    const record=GESCHILDERDE_PLATEN.familie,plaat=document.querySelector("#sceneart img.scene-painting");
+    record.kijkpunt={x:.5,y:.5};
+    plaatsSchilderijKijkpunt(plaat,record);
+    return parseFloat(document.querySelector("#lookpoint").style.getPropertyValue("--look-x"));
+   });
+   assert.ok(Math.abs(point-50)<1);
+   await page.setViewportSize({width:390,height:844});
+   const result=await page.evaluate(()=>{
+    const record=GESCHILDERDE_PLATEN.familie,plaat=document.querySelector("#sceneart img.scene-painting");
+    record.kijkpunt={x:.99,y:.5};plaatsSchilderijKijkpunt(plaat,record);
+    const button=document.querySelector("#lookpoint");
+    return {fallback:button.hasAttribute("data-crop-fallback"),label:button.textContent};
+   });
+   assert.equal(result.fallback,true);assert.match(result.label,/Onderzoek de scène/);
+   await page.locator("#back").click();
+   assert.equal(await page.locator("#lookpoint").getAttribute("data-crop-fallback"),null);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
