@@ -14,6 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 #sceneart .scene-painting[data-loading="true"]{opacity:0}
 #sceneart .scene-painting[data-loading="false"]{animation:paintReveal .95s cubic-bezier(.17,.53,.27,1) both}
 @keyframes paintReveal{from{opacity:0;filter:blur(8px) brightness(.66) contrast(1.04)}to{opacity:1;filter:blur(0) brightness(1) contrast(1.04) saturate(.91)}}
+#stage[data-night="true"] #sceneart .scene-painting{filter:contrast(1.02) saturate(.92)}
 #painting-caption{position:absolute;right:clamp(15px,3vw,48px);bottom:clamp(90px,13vh,124px);z-index:2;max-width:min(310px,42vw);padding:7px 10px;background:#1a231ddb;border:1px solid #e8d2a35c;border-radius:6px;pointer-events:none;color:#f0e2c7;font-size:clamp(10px,1vw,12px);line-height:1.2;text-align:right}
 @media(max-aspect-ratio:3/4){#sceneart .scene-painting{object-position:30% 50%}#painting-caption{right:12px;bottom:110px;max-width:180px;font-size:10px;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){#sceneart .scene-painting[data-loading="false"]{animation:none}}
@@ -285,7 +286,7 @@ const scenes=[
 {label:"Volg de opvarenden die veiligheid zochten",reply:"Je kiest het verhaal van de mensen aan boord. Zij konden niet weten hoe hun tocht zou aflopen.",next:"atlasboot",evidence:"De opvarenden waagden een gevaarlijke reis om Nederlands gebied te bereiken."},
 {label:"Volg wat mensen bij Eijsden konden waarnemen",reply:"Je bekijkt dezelfde gebeurtenis vanaf de Nederlandse oever. Dat levert een ander soort bewijs op.",next:"atlaskade",evidence:"Wie aan de Nederlandse oever stond, zag iets anders dan wie aan boord was."}
 ]},
-{id:"atlasboot",year:"1917",place:"Aan boord van de Atlas V",sub:"Vlucht onder dekking van de nacht",palette:["#203542","#68818b","#223b48"],river:true,night:true,wire:true,figures:1,person:"Verteller van de Atlas V",role:"Historische reconstructie van een vlucht",story:"De Atlas V werd vanaf de oevers beschoten en moest allerlei hindernissen in de Maas passeren. Het schip wist de versperringen bij de grens te doorbreken en Nederland te bereiken. De afloop kennen wij uit later opgeschreven bronnen.",ask:"Hoe vertel je hierover zonder details te verzinnen?",options:[
+{id:"atlasboot",year:"1917",place:"Aan boord van de Atlas V",sub:"Vlucht onder dekking van de nacht",palette:["#203542","#68818b","#223b48"],river:true,night:true,wire:true,figures:1,person:"Verteller van de Atlas V",role:"Historische reconstructie van een vlucht",story:"De Atlas V werd vanaf de oevers beschoten en moest allerlei hindernissen in de Maas passeren. De mensen aan boord zochten veiligheid. Het schip wist de versperringen bij de grens te doorbreken en Nederland te bereiken. De afloop kennen wij uit later opgeschreven bronnen.",ask:"Hoe vertel je hierover zonder details te verzinnen?",options:[
 {label:"Ik beschrijf wat de bron over de tocht zegt",reply:"Goed. De schoten, de hindernissen en het bereiken van de grens zijn uit historische verslagen bekend. Wat één opvarende dacht, weten we niet zonder diens eigen getuigenis.",next:"slot",evidence:"Een historisch verslag beschrijft de tocht, maar niet automatisch ieders gedachten."},
 {label:"Ik vergelijk de tocht met de vluchtelingen over land",reply:"Zo zie je dat mensen verschillende routes probeerden. Een elektrische grensversperring beïnvloedde het reizen over land én over het water.",next:"slot",evidence:"De Atlas V laat zien dat het grensgebied ook via de Maas gevaarlijk was."}
 ]},
@@ -320,6 +321,18 @@ const bekeken=new Set();
 // Drie gecontroleerde authentieke werken. Buiten-Eijsdense locaties worden
 // uitdrukkelijk vermeld; niets wordt gepresenteerd als een foto van Mesch of Eijsden.
 const ARCHIEFBEELDEN={
+atlas:{
+ title:"Atlas V · het lokale historische verslag",
+ description:"Stichting Eijsdens Verleden beschrijft de tocht in de nacht van 3 op 4 januari 1917 en de aankomst bij het Bat. Het scheepsregister van Binnenvaart Erfgoed vermeldt ook een foto van de Atlas V in Eijsden. De schildering in het spel is geen archieffoto.",
+ question:"Bewijst dit verslag hoe de nacht eruitzag voor iedere opvarende?",
+ correct:"Nee, het beschrijft gebeurtenissen, niet ieders waarneming.",
+ incorrect:"Ja, het bewijst alle details van de geschilderde nacht.",
+ explanation:"Het lokale verslag ondersteunt de datum, route en aankomst. Voor de precieze aanblik en persoonlijke ervaringen zijn andere bronnen nodig.",
+ image:null,
+ link:"https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/",
+ license:"Stichting Eijsdens Verleden · informatiebord Vlucht naar de vrijheid. Tekstbron; geen archieffoto in deze kaart.",
+ fact:"Het lokale verslag bevestigt de tocht van Atlas V naar Eijsden in januari 1917."
+},
 vlucht:{
  title:"Belgische vluchtelingen, 1914",
  description:"Dit is een echte historische opname van Belgische vluchtelingen in 1914. De precieze opnamelocatie is niet vastgesteld. Het is dus géén bewezen foto van vluchtelingen in Eijsden.",
@@ -358,6 +371,7 @@ prent:{
 }
 };
 const archiefIds={
+ atlas:"atlas",atlasboot:"atlas",atlaskade:"atlas",
  vlucht:"vlucht",opvang:"vlucht",
  achterblijvers:"draad",familie:"draad",boer:"draad",kind:"draad",
  bewaking:"draad",bevel:"draad",gevaar:"draad",
@@ -374,9 +388,11 @@ function toonArchief(){
  $("#archive-license").textContent=record.license;
  $("#archive-source").href=record.link;
  const image=$("#archive-photo");image.alt=record.title+" · "+record.license;
-image.hidden=false;$("#archive-image-fallback").hidden=true;
-image.onerror=()=>{image.hidden=true;$("#archive-image-fallback").hidden=false;};
-image.src=record.image;
+const fallback=$("#archive-image-fallback");
+image.hidden=!record.image;fallback.hidden=!!record.image;
+fallback.textContent=record.image?"De afbeelding kon niet worden geladen. Gebruik de bronlink om het originele archiefstuk te bekijken.":"Dit is een tekstbron. Open het lokale historische verslag via de bronlink.";
+image.onerror=()=>{image.hidden=true;fallback.hidden=false;};
+if(record.image)image.src=record.image;else image.removeAttribute("src");
  $("#archive-feedback").hidden=true;
  const options=$("#archive-options");options.replaceChildren();
  for(const [text,correct] of [[record.correct,true],[record.incorrect,false]]){
@@ -709,13 +725,16 @@ function andereWereldSVG(s){
  }
  if(id==="atlaskade"||id==="atlasboot"){
  const aboard=id==="atlasboot";
+ const houses=Array.from({length:11},(_,i)=>{const x=65+i*137,y=456+(i%3)*7,w=48+(i%4)*9;return `<g opacity="${.43+(i%3)*.14}"><path d="M${x} ${y}v-37l${w/2} -23 ${w/2} 23v37Z" fill="#252c2c"/><path d="M${x-4} ${y-34}l${w/2+4} -29 ${w/2+4} 29" fill="none" stroke="#1b2228" stroke-width="8"/><rect x="${x+12}" y="${y-22}" width="9" height="13" fill="#c69a62" opacity="${i%3===0?.85:.22}"/></g>`}).join("");
+ const reflections=Array.from({length:46},(_,i)=>{const x=30+(i*137)%1510,y=561+(i*43)%325;return `<path d="M${x} ${y}q${13+i%8} -3 ${28+i%17} 0" fill="none" stroke="${i%7===0?"#c29861":"#879aa2"}" stroke-width="${1+i%3}" opacity="${.08+(i%5)*.035}"/>`}).join("");
+ const deck=aboard?`<g><path d="M1600 150H1390L1310 550 1600 900Z" fill="#3c3028"/><path d="M1420 165V713M1490 165V818M1560 165V900" stroke="#76604a" stroke-width="8" opacity=".8"/><path d="M1285 780L1600 900H310L815 641 1140 650Z" fill="#483b2d" stroke="#75634d" stroke-width="6"/>${Array.from({length:14},(_,i)=>`<path d="M${470+i*91} 900L${850+i*23} 648" stroke="#201e1c" stroke-width="4" opacity=".55"/>`).join("")}<ellipse cx="1390" cy="730" rx="230" ry="140" fill="url(#lantern)" opacity=".34"/><path d="M1330 280v67" stroke="#191d20" stroke-width="9"/><rect x="1310" y="346" width="40" height="72" rx="10" fill="#bd8a48" stroke="#322a25" stroke-width="9"/><ellipse cx="1330" cy="382" rx="104" ry="102" fill="url(#lantern)" opacity=".6"/><path d="M0 847L700 632 1135 600" stroke="#302a25" stroke-width="24" fill="none"/><path d="M0 840L700 625 1135 593" stroke="#9c8b73" stroke-width="5" fill="none"/><g transform="translate(536 756) rotate(-17)">${Array.from({length:7},(_,i)=>`<ellipse cx="0" cy="${i*10}" rx="72" ry="28" fill="none" stroke="${i%2?"#80694a":"#a08761"}" stroke-width="10"/>`).join("")}</g></g>`:"";
  return head+'<defs><linearGradient id="skyNight" x2="0" y2="1"><stop stop-color="#101c2a"/><stop offset=".7" stop-color="#2a3d4d"/><stop offset="1" stop-color="#48525a"/></linearGradient>'+
  '<linearGradient id="riverNight" x2="0" y2="1"><stop stop-color="#516a70"/><stop offset=".45" stop-color="#233b48"/><stop offset="1" stop-color="#162c3b"/></linearGradient>'+
  '<radialGradient id="lantern"><stop stop-color="#ffdb94" stop-opacity=".86"/><stop offset="1" stop-color="#ffdb94" stop-opacity="0"/></radialGradient>'+grain+'</defs>'+
  '<rect width="1600" height="900" fill="url(#skyNight)"/>'+
  '<path d="M0 450Q300 385 610 420T1250 385L1600 425v260H0Z" fill="#222e32"/>'+
  Array.from({length:20},(_,i)=>'<path d="M'+(i*113-30)+' 460v-'+(70+(i%4)*22)+'m0 12-29-34m29 20 25-43" stroke="#18252b" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/>').join('')+
- '<rect x="0" y="545" width="1600" height="355" fill="url(#riverNight)"/>'+
+ houses+'<rect x="0" y="545" width="1600" height="355" fill="url(#riverNight)"/>'+reflections+
  '<path d="M0 555Q450 518 850 568T1600 542" fill="none" stroke="#bdc3b5" stroke-width="7" opacity=".22"/>'+
  '<g class="river-ripples">'+Array.from({length:16},(_,i)=>'<path d="M'+(70+i*114)+' '+(580+(i%4)*66)+'q60-9 138 5" fill="none" stroke="#a9bac0" stroke-width="'+(2+i%3)+'" opacity="'+(.12+(i%4)*.06)+'"/>').join('')+'</g>'+
  (aboard?'<g><path d="M0 900L295 565l240 46 350 289Z" fill="#4b4134" stroke="#827661" stroke-width="16"/>'+
@@ -739,7 +758,7 @@ function andereWereldSVG(s){
  '<g transform="translate(1460 600)"><ellipse cx="0" cy="-56" rx="18" ry="23" fill="#978b7d"/>'+
  '<path d="M-32-31h68l42 133H-77Z" fill="#3b4141"/></g>'+
  '<ellipse cx="1160" cy="700" rx="208" ry="88" fill="url(#lantern)" opacity=".32"/>')+
- finish;
+ deck+finish;
  }
  if(id==="slot"){
  return head+'<defs><linearGradient id="after" x2="0" y2="1"><stop stop-color="#a49b85"/><stop offset=".45" stop-color="#d5c7a6"/><stop offset="1" stop-color="#596b57"/></linearGradient>'+grain+'</defs>'+
