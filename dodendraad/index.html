@@ -10,13 +10,13 @@
 button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff3bf;outline-offset:3px}
 #stage{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#17251e;isolation:isolate}
 #sceneart,#sceneart svg{position:absolute;inset:0;width:100%;height:100%}#sceneart svg{object-fit:cover}
-#sceneart .scene-painting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:1;pointer-events:none;filter:contrast(1.04) saturate(.91)}
+#sceneart .scene-painting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--paint-focus,50% 50%);opacity:1;pointer-events:none;filter:contrast(1.04) saturate(.91)}
 #sceneart .scene-painting[data-loading="true"]{opacity:0}
 #sceneart .scene-painting[data-loading="false"]{animation:paintReveal .95s cubic-bezier(.17,.53,.27,1) both}
 @keyframes paintReveal{from{opacity:0;filter:blur(8px) brightness(.66) contrast(1.04)}to{opacity:1;filter:blur(0) brightness(1) contrast(1.04) saturate(.91)}}
 #stage[data-night="true"] #sceneart .scene-painting{filter:contrast(1.02) saturate(.92)}
 #painting-caption{position:absolute;right:clamp(15px,3vw,48px);bottom:clamp(90px,13vh,124px);z-index:2;max-width:min(310px,42vw);padding:7px 10px;background:#1a231ddb;border:1px solid #e8d2a35c;border-radius:6px;pointer-events:none;color:#f0e2c7;font-size:clamp(10px,1vw,12px);line-height:1.2;text-align:right}
-@media(max-aspect-ratio:3/4){#sceneart .scene-painting{object-position:30% 50%}#painting-caption{right:12px;bottom:110px;max-width:180px;font-size:10px;padding:5px 7px}}
+@media(max-aspect-ratio:3/4){#sceneart .scene-painting{object-position:var(--paint-mobile-focus,30% 50%)}#painting-caption{right:12px;bottom:110px;max-width:180px;font-size:10px;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){#sceneart .scene-painting[data-loading="false"]{animation:none}}
 #veil{position:absolute;inset:0;background:linear-gradient(90deg,#0b1712bd,#10201940 52%,#0b1711a1),linear-gradient(0deg,#07110cdd,transparent 28%,transparent 78%,#08130ed0);pointer-events:none}
 #weather{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse at 70% 22%,#eed7a025,transparent 42%);mix-blend-mode:screen;animation:light 10s ease-in-out infinite alternate}
@@ -529,7 +529,9 @@ const GESCHILDERDE_PLATEN={
  familie:{
   bestand:"assets/dodendraad_1915_schildering_mobile.avif",
   bestandGroot:"assets/dodendraad_1915_schildering_full.avif",
-  jaar:"1915",versie:"historische olieverf-reconstructie, twee beeldformaten"
+  jaar:"1915",versie:"historische olieverf-reconstructie, twee beeldformaten",
+   bijschrift:"Artistieke reconstructie van de grens in 1915 · geen archieffoto of exacte locatie",
+   focus:"50% 50%",focusMobiel:"30% 50%"
  }
 };
 function schilderijBij(scene){
@@ -1055,16 +1057,27 @@ $("#lookpoint").toggleAttribute("data-observed",bekeken.has(s.id));}
 $("#lookpanel").hidden=true;
 backdrop.innerHTML=hills(s);
 const schilderij=schilderijBij(s);
-$("#painting-caption").hidden=!schilderij;
+$("#painting-caption").hidden=true;
 if(schilderij){
  const plaat=document.createElement("img");
  plaat.className="scene-painting";plaat.alt="";plaat.decoding="async";
  plaat.dataset.loading="true";
- plaat.onload=()=>{if(current!==s.id||!plaat.isConnected)return;plaat.dataset.loading="false"};
- plaat.onerror=()=>{if(!plaat.isConnected)return;plaat.remove();if(current===s.id)$("#painting-caption").hidden=true};
- backdrop.append(plaat);
- plaat.src=schilderijBestand(schilderij);
- if(plaat.complete&&plaat.naturalWidth>0)plaat.dataset.loading="false";
+  plaat.style.setProperty("--paint-focus",schilderij.focus||"50% 50%");
+  plaat.style.setProperty("--paint-mobile-focus",schilderij.focusMobiel||schilderij.focus||"50% 50%");
+  const caption=$("#painting-caption");
+  const reveal=()=>{if(current!==s.id||!plaat.isConnected)return;plaat.dataset.loading="false";
+   caption.textContent=schilderij.bijschrift||"Artistieke reconstructie · geen archieffoto of exacte locatie";
+   caption.hidden=false;};
+  const urls=[...new Set([schilderijBestand(schilderij),schilderij.bestand,schilderij.bestandGroot].filter(Boolean))];
+  let poging=0;
+  plaat.onload=reveal;
+  plaat.onerror=()=>{if(!plaat.isConnected||current!==s.id)return;
+   schilderijCache.delete(urls[poging]);
+   if(++poging<urls.length){plaat.src=urls[poging];return}
+   plaat.remove();caption.hidden=true;};
+  backdrop.append(plaat);
+  plaat.src=urls[0];
+  if(plaat.complete&&plaat.naturalWidth>0)reveal();
 }
 backdrop.classList.remove("arrival");void backdrop.offsetWidth;backdrop.classList.add("arrival");
  for(const option of s.options)preloadSchilderij(byId.get(option.next));
@@ -1135,7 +1148,8 @@ function toonTijdsprong(from,to){
  const banner=$("#tijdsprong");clearTimeout(overgangTimer);
  if(from.year===to.year){banner.hidden=true;return}
  const verschil=Number(to.year)-Number(from.year);
- banner.textContent=to.year==="1915"?"Een jaar later: de elektrische versperring verandert het grenslandschap.":
+ banner.textContent=to.id==="opvang"?"Een jaar later: ook in Nederland zoeken vluchtelingen een nieuw bestaan.":
+  to.year==="1915"?"Een jaar later: de elektrische versperring verandert het grenslandschap.":
  to.id==="atlas"?"De draad staat er al. Een bijzondere gebeurtenis bij de Maas.":
  to.id==="bevel"||to.id==="gevaar"?"De versperring wordt al langere tijd bewaakt. Het gevaar blijft.":
  to.year==="1918"?"De oorlog is voorbij. De gevolgen blijven voelbaar.":
