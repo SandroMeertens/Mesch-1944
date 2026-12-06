@@ -74,3 +74,12 @@ Leerlingen kunnen nu vier routes kiezen: vluchteling, grensgezin, grensbewaking 
 De game herinnert leerlingen in de introductie aan de **startvraag uit hun eigen les**. Bij de afsluiting en in het gedownloade onderzoekslogboek keren ze naar die vraag terug. Dit voegt **geen verplichte lesinhoud of extra registratie** toe. Zie [KINDANTE_LESBRUG.md](./KINDANTE_LESBRUG.md) voor de praktische onderwijskoppeling.
 
 De exacte inhoud van de gedeelde Google Sites-trigger voor groep 8 is nog niet inhoudelijk geverifieerd. Die trigger betreft een andere, WOII-gerichte onderwijsroute; de Dodendraad in 1914–1918 moet daarmee niet worden verward.
+
+
+## Atlas V: lokale bronkaart en beeldregie
+
+De drie scènes van de Atlas V delen voortaan één bronkaart. De leerling kan het lokale verslag bekijken zonder dat een ontbrekende afbeelding of een onzekere foto als bewijs wordt gepresenteerd. De kaart verwijst naar [Stichting Eijsdens Verleden, Vlucht naar de vrijheid – 't Bat](https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/). De bron wordt slechts eenmaal in het dossier geteld. De versperring kruiste de Maas tussen Moelingen en Lixhe; het schip bereikte Eijsden in de nacht van 3 op 4 januari 1917.
+
+Een aanvullende **te verifiëren beeldbron** is [Binnenvaart Erfgoed, scheepsrecord Atlas V (BBS013223a)](https://binnenvaarterfgoed.be/bbs1/fr_schip.php?BID=BBS013223a). Het geïndexeerde record vermeldt een foto van de sleepboot bij een café in Eijsden. De oorspronkelijke afbeelding, datering en publicatierechten zijn nog niet zelfstandig gecontroleerd. De foto is daarom niet in het spel opgenomen.
+
+Het aangepaste SVG-scheepsdek, de oeverbebouwing, lantaarnverlichting en waterreflecties zijn artistieke reconstructies. Ze vormen geen exacte weergave van de Atlas V, de bebouwing van Eijsden of het weer in die nacht. De uiteindelijke olieverfbeelden moeten afzonderlijk worden gecontroleerd en geïntegreerd. Het vooraf laden van beeldbestanden is uitgebreid; de scène en het bijbehorende jaar worden bij de toewijzing gecontroleerd.
