@@ -18,7 +18,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 | achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | Gecorrigeerde schildering voorbereid; upload niet bevestigd |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
 | boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | Nieuwe schildering voorbereid; upload niet bevestigd |
-| kind | 1916 | Ooghoogte van kind, veilige afstand tot waarschuwing; geen verzonnen tekst als archiefbewijs | SVG |
+| kind | 1916 | Kinderperspectief vanuit de boomgaard, familie en veilige afstand tot draad | Schildering voorbereid; upload niet bevestigd |
 | bewaking | 1915 | Grenspost vanaf veilige afstand; tijdpassende Duitse uniformen, geen 1940-uitrusting | SVG |
 | bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | Nieuwe schildering voorbereid; upload niet bevestigd |
 | gevaar | 1917 | Versperring als waarneming op afstand, geen technische oversteekinstructie | SVG |
@@ -58,3 +58,6 @@ Zes afzonderlijke nieuwe hoofdplaten, twaalf WebP-bestanden. Nieuwe plaat bevel 
 
 ## R6 — afgesloten landpad
 Zeven nieuwe hoofdplaten, veertien WebP-bestanden. Boer (1916): open akkerlandschap bij ochtendlicht met trekpaard en ploeg, grensversperring op afstand. Sterk afwijkende compositie van de dorpsstraat, met nadruk op beleving en menselijke gevolgen. Groot 1672 × 941, mobiel 960 × 540. Kijkpunt bij het afgesloten landpad en de draad. Alle WebP-bestanden gedecodeerd/gecontroleerd, SHA256-manifest bijgewerkt en tweemaal geïnstalleerd in synthetische repo met behoud van bestaand record. Live upload niet uitgevoerd; bestaande portretten blijven behouden.
+
+## R7 — kinderperspectief
+Acht nieuwe hoofdplaten, zestien WebP-bestanden. De boomgaardplaat toont een gezin, speelgoed en de versperring op afstand; het verhaal en kijkpunt zijn aangepast aan de tuin. De plaat is artistieke invulling. De browsertests bij commit d9e3c9471fa4fde019550983c5bce17037f33af4 zijn geslaagd. Publicatie van de nieuwe beeldbestanden is nog niet bevestigd. Volgende plaat: bewaking (1915), buiten bij een kleine wachtpost, koel en bewolkt daglicht, duidelijke ruimtelijke variatie tegenover het interieur uit 1917. Portretten ongewijzigd.
