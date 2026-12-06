@@ -1,0 +1,38 @@
+# Dodendraad — beeldvrijgave volgens Mesch 1944
+Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SCENEPLAN_R3_OVERIGE_NEGEN.md. Hoofdplaten eerst; bestaande portretten behouden.
+
+## Vrijgavecriteria
+- Native breedbeeldschildering (16:9), menselijk standpunt circa 145–160 cm, natuurlijke perspectiefwerking, realistische olieverftextuur en terughoudend kleurgebruik. Geen interface, tekstoverlay of moderne elementen in de afbeelding.
+- Streek vóór sfeer: Maasterrassen, akkers, weiden, hagen, baksteen en streekgebonden gesloten hoeven; exacte gevels alleen met een gedateerde bron. Geen 1944-materiaal als bewijs voor 1914–1918.
+- Continuïteit van licht, richting, herkenningspunten en personages binnen dezelfde tijd/locatie; bij tijdsprongen geen fysieke doorgang suggereren.
+- Elke scène een afzonderlijke eindplaat. Geen hergebruik van dezelfde plaat voor een ander jaar. Afzonderlijke grote en mobiele variant, met gemeten uitsnede en kijkpunt. Streef naar minstens 1600 px breed als origineel; geen kunstmatige vergroting als kwaliteitsbewijs.
+- Afbeelding in repository, scène-ID en jaar controleren, juiste beeldbron en onzekerheidsnotitie, fallback behouden. Test op telefoon staand en liggend, iPad en digibord, inclusief hotspots, gesprekken en terugroute. Publicatie en beeldinspectie afzonderlijk controleren.
+- Niet als archieffoto presenteren. Geen reconstructies van oversteektechnieken, geen spektakel rond slachtoffers.
+
+## Scènepaspoorten
+| ID | Jaar | Beeldregie | Stand |
+|---|---|---|---|
+| start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | SVG |
+| vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | SVG |
+| opvang | 1915 | Nederlands opvanginterieur; eenvoudige tafels, beddengoed, hulpverlening; geen exacte locatie zonder bron | SVG |
+| achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | SVG |
+| familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
+| boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
+| kind | 1916 | Ooghoogte van kind, veilige afstand tot waarschuwing; geen verzonnen tekst als archiefbewijs | SVG |
+| bewaking | 1915 | Grenspost vanaf veilige afstand; tijdpassende Duitse uniformen, geen 1940-uitrusting | SVG |
+| bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | SVG |
+| gevaar | 1917 | Versperring als waarneming op afstand, geen technische oversteekinstructie | SVG |
+| atlas | 1917 | Nachtelijk rivierperspectief, Maas als rivier in plaats van generieke grensweg | SVG |
+| atlasboot | 1917 | Ooghoogte op bescheiden stoomsleepboot; kaal wintergeboomte, warm licht, geen exact scheepsportret | Nieuwe schildering voorbereid; upload niet bevestigd |
+| atlaskade | 1917 | Oever bij Eijsden, aankomst nabij 't Bat; geen exacte cafégevel zonder foto; passend bij voorafgaande scheepsbeeld | SVG |
+| slot | 1918 | Na afloop oorlog; open grenslandschap, geen feestelijke bevrijding 1944, geen bewijs voor precieze ontmantelingsdag | SVG |
+
+## Lokale broncontrole
+- [Agentschap Onroerend Erfgoed: Moelingen](https://inventaris.onroerenderfgoed.be/themas/13828): circa 70 huizen, waaronder vierkanthoeven, werden tijdens de Duitse doortocht op 4–8 augustus 1914 afgebrand. Een wederopbouwplan dateert uit 1920. Het hedendaagse dorpsbeeld is dus niet zonder meer een betrouwbare referentie voor de oorlogsjaren. Landschap: relatief vlak Maasterras, landbouw, bebouwing rond dorpskern en enkele linten.
+- [Stichting Eijsdens Verleden: vluchtelingen](https://www.eijsdensverleden.nl/infobord-vluchtelingen-wo-i-station/): lokale opvangcontext.
+- [Stichting Eijsdens Verleden: WOI-artikelen](https://www.eijsdensverleden.nl/artikelen-uit-uev-over-wo-i/): zoekingang voor oorspronkelijk opvangverslag en studie van de draad tussen Moelingen en Eijsden.
+- [Stichting Eijsdens Verleden: fotoarchief](https://www.eijsdensverleden.nl/collecties/fotocollecties/): lokale gevel- en objectreferenties zoeken; datering en toestemming apart vaststellen.
+- [Atlas V lokaal verslag](https://www.eijsdensverleden.nl/infobord-vlucht-naar-de-vrijheid-t-bat/) en [scheepsregister](https://www.binnenvaarterfgoed.be/bbs1/be_schip.php?BID=BBS013223a): bron voor gebeurtenis, niet voor onbevestigde dekdetails.
+
+## Productiestatus
+Geen vrijgave op grond van alleen het bestaan van een bestand of een geslaagde codetest. Het beeldregister is technisch voorbereid en getest; de Atlas V-bestanden zijn niet aantoonbaar in de repository. De bestaande platen en portretten blijven beschikbaar. Voor alle nieuwe beelden moet een afzonderlijke visuele controle en bevestigde publicatie volgen.
