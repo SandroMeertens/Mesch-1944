@@ -663,6 +663,16 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
  });
+ await test("Ontbrekende grote schildering gebruikt de kleine variant",async()=>{
+  const {page,errors}=await open(browser,{width:1920,height:1080},page=>page.route("**/dodendraad/assets/*_full.avif",route=>route.fulfill({status:200,contentType:"text/plain",body:"geen image"})));
+  try{
+   await pick(page,1);
+   await page.waitForFunction(()=>{const img=document.querySelector("#sceneart img.scene-painting");return img?.naturalWidth>0&&img.dataset.loading==="false"});
+   assert.match(await page.locator("#sceneart img.scene-painting").getAttribute("src"),/_mobile\.avif$/);
+   assert.equal(await page.locator("#painting-caption").isVisible(),true);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("Schildering en gesprek blijven bruikbaar in portret-, iPad- en digibordformaat",async()=>{
   for(const viewport of [{width:390,height:844},{width:844,height:390},{width:820,height:1180},{width:1920,height:1080}]){
    const {page,errors}=await open(browser,viewport);
@@ -726,7 +736,7 @@ try{
   }
  });
  await test("Tijdsprongen noemen de juiste route; geen Maasverhaal bij de bewaking",async()=>{
-  for(const [route,choice,expected] of [[2,0,/bewaakt/],[2,1,/bewaakt/],[1,0,/dagelijks leven/]]){
+  for(const [route,choice,expected] of [[2,0,/bewaakt/],[2,1,/bewaakt/],[1,0,/dagelijks leven/],[0,0,/vluchtelingen een nieuw bestaan/]]){
    const {page,errors}=await open(browser);
    try{
     await pick(page,route);await pick(page,choice);
