@@ -17,7 +17,7 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 | opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | Schildering voorbereid, upload niet bevestigd |
 | achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | Gecorrigeerde schildering voorbereid; upload niet bevestigd |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
-| boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
+| boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | Nieuwe schildering voorbereid; upload niet bevestigd |
 | kind | 1916 | Ooghoogte van kind, veilige afstand tot waarschuwing; geen verzonnen tekst als archiefbewijs | SVG |
 | bewaking | 1915 | Grenspost vanaf veilige afstand; tijdpassende Duitse uniformen, geen 1940-uitrusting | SVG |
 | bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | Nieuwe schildering voorbereid; upload niet bevestigd |
@@ -55,3 +55,6 @@ Op verzoek van de opdrachtgever: historische hoofdfeiten, jaartallen en omstandi
 
 ## R5 — grenswachthuis
 Zes afzonderlijke nieuwe hoofdplaten, twaalf WebP-bestanden. Nieuwe plaat bevel (1917): twee grenswachters in een houten interieur met kaart, olielamp en kachel. Exacte inrichting is artistieke invulling. Groot 1672 × 941, mobiel 960 × 540. Kijkpunt bij kaart. SHA256 en twee opeenvolgende installaties getest op synthetische repo. Portretten ongewijzigd. Live publicatie nog niet bevestigd.
+
+## R6 — afgesloten landpad
+Zeven nieuwe hoofdplaten, veertien WebP-bestanden. Boer (1916): open akkerlandschap bij ochtendlicht met trekpaard en ploeg, grensversperring op afstand. Sterk afwijkende compositie van de dorpsstraat, met nadruk op beleving en menselijke gevolgen. Groot 1672 × 941, mobiel 960 × 540. Kijkpunt bij het afgesloten landpad en de draad. Alle WebP-bestanden gedecodeerd/gecontroleerd, SHA256-manifest bijgewerkt en tweemaal geïnstalleerd in synthetische repo met behoud van bestaand record. Live upload niet uitgevoerd; bestaande portretten blijven behouden.
