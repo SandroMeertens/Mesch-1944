@@ -266,6 +266,8 @@ try{
   try{
    await page.goto(BASE);
    assert.equal(await page.locator("#intro-landscape svg").count(),1);
+    await page.waitForFunction(()=>document.querySelector("#intro-landscape img")?.naturalWidth>0);
+    assert.match(await page.locator("#intro-landscape img").getAttribute("src"),/start_1914_full\.webp$/);
    assert.equal(await page.locator("#intro").isVisible(),true);
    assert.match(await page.locator("#intro").textContent(),/België wordt bezet.*Nederland blijft neutraal/s);
    await page.locator("#start").click();
@@ -633,10 +635,11 @@ try{
  await test("Echte gecomprimeerde olieverfschildering verschijnt alleen in juiste 1915-scène",async()=>{
   const {page,errors}=await open(browser);
   try{
-   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
-   assert.equal(await page.locator("#painting-caption").isHidden(),true);
-   assert.equal(await page.evaluate(()=>schilderijBij(byId.get("start"))),null);
-   assert.equal(await page.evaluate(()=>schilderijBij(byId.get("vlucht"))),null);
+    await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+    assert.match(await page.locator("#sceneart img.scene-painting").getAttribute("src"),/start_1914_full\.webp$/);
+    assert.match(await page.locator("#painting-caption").textContent(),/1914/);
+    assert.equal(await page.evaluate(()=>schilderijBij({...byId.get("start"),year:"1915"})),null);
+    assert.equal(await page.evaluate(()=>schilderijBij({...byId.get("vlucht"),year:"1915"})),null);
    await pick(page,1);
    assert.equal(await page.locator("#place").textContent(),"De boerderij aan de grens");
    const painted=page.locator("#sceneart img.scene-painting");
@@ -864,9 +867,26 @@ try{
    await page.locator("#beeldpakket-wis").click();
    await page.waitForFunction(()=>document.querySelector("#beeldpakket-status").textContent.includes("pakket verwijderd"));
    await page.locator("#beeldpakket-sluit").click();
-   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
+    await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+    assert.match(await page.locator("#sceneart img.scene-painting").getAttribute("src"),/vlucht_1914_(mobile|full)\.webp$/);
    assert.deepEqual(errors,[]);
   }finally{await page.close();}
+ });
+ await test("R7: alle acht gepubliceerde schilderingen laden in beide beeldformaten",async()=>{
+  for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1920,height:1080}]){
+   const {page,errors}=await open(browser,viewport);
+   try{
+    for(const id of ["start","vlucht","opvang","achterblijvers","boer","kind","bevel","atlasboot"]){
+     await page.evaluate(id=>{current=id;render()},id);
+     await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+     const result=await page.evaluate(id=>{const img=document.querySelector("#sceneart img.scene-painting");return {path:img.getAttribute("src"),expected:schilderijBestand(GESCHILDERDE_PLATEN[id]),width:img.naturalWidth,caption:document.querySelector("#painting-caption").textContent}},id);
+     assert.equal(result.path,result.expected);
+     assert.ok(result.width>=960);
+     assert.match(result.caption,/reconstructie/);
+    }
+    assert.deepEqual(errors,[]);
+   }finally{await page.close();}
+  }
  });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});

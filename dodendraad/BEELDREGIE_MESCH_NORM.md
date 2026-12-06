@@ -12,18 +12,18 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 ## Scènepaspoorten
 | ID | Jaar | Beeldregie | Stand |
 |---|---|---|---|
-| start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | Schildering voorbereid, upload niet bevestigd |
-| vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | Nieuwe schildering voorbereid; upload niet bevestigd |
-| opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | Schildering voorbereid, upload niet bevestigd |
-| achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | Gecorrigeerde schildering voorbereid; upload niet bevestigd |
+| start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
+| vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
+| opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
+| achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
-| boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | Nieuwe schildering voorbereid; upload niet bevestigd |
-| kind | 1916 | Kinderperspectief vanuit de boomgaard, familie en veilige afstand tot draad | Schildering voorbereid; upload niet bevestigd |
+| boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
+| kind | 1916 | Kinderperspectief vanuit de boomgaard, familie en veilige afstand tot draad | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
 | bewaking | 1915 | Grenspost vanaf veilige afstand; tijdpassende Duitse uniformen, geen 1940-uitrusting | SVG |
-| bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | Nieuwe schildering voorbereid; upload niet bevestigd |
+| bevel | 1917 | Sober wachthuisinterieur, kaarten zonder schijnprecisie | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
 | gevaar | 1917 | Versperring als waarneming op afstand, geen technische oversteekinstructie | SVG |
 | atlas | 1917 | Nachtelijk rivierperspectief, Maas als rivier in plaats van generieke grensweg | SVG |
-| atlasboot | 1917 | Ooghoogte op bescheiden stoomsleepboot; kaal wintergeboomte, warm licht, geen exact scheepsportret | Nieuwe schildering voorbereid; upload niet bevestigd |
+| atlasboot | 1917 | Ooghoogte op bescheiden stoomsleepboot; kaal wintergeboomte, warm licht, geen exact scheepsportret | R7 geregistreerd op GitHub; browser- en Pagescontrole volgt |
 | atlaskade | 1917 | Oever bij Eijsden, aankomst nabij 't Bat; geen exacte cafégevel zonder foto; passend bij voorafgaande scheepsbeeld | SVG |
 | slot | 1918 | Na afloop oorlog; open grenslandschap, geen feestelijke bevrijding 1944, geen bewijs voor precieze ontmantelingsdag | SVG |
 
@@ -64,3 +64,6 @@ Acht nieuwe hoofdplaten, zestien WebP-bestanden. De boomgaardplaat toont een gez
 
 ## R7 — lokale beeldinstallatie in de oorspronkelijke game
 De foutieve Tweede Wereldoorlog-plaat uit de laatste beeldronde is afgekeurd en niet opgenomen. Er blijven acht nieuwe schilderingen en één bestaande geïntegreerde schildering. De originele game ondersteunt nu via `?beeldpakket=1` (of Uitleg → Beeldinstellingen) het lokaal importeren van een JSON-pakket met WebP-data. De import valideert scène-ID, jaartal, afbeeldingsformaat en afmetingen; er wordt geen code uitgevoerd en niets naar een server geüpload. De browser bewaart het pakket in IndexedDB als lokale opslag beschikbaar is. De bestaande routes, portretten en bronnen blijven behouden; verwijderen herstelt het oorspronkelijke beeldregister. Dit is een tijdelijke oplossing voor de nog niet uitgevoerde publicatie van de beeldbestanden naar GitHub. Automatische tests voor import, afwijzing van verkeerde jaartallen, herladen en verwijderen zijn toegevoegd. Test- en publicatiestatus afzonderlijk controleren.
+
+## R7 — publicatie van acht nieuwe platen
+Alle zestien WebP-bestanden en het bijpassende beeldregister worden samen in één commit geplaatst. De bestaande familieplaat, portretten, spelroutes en lokale import blijven behouden. Een eerder lokaal geïnstalleerd pakket kan via Beeldinstellingen worden verwijderd om de standaardbeelden te gebruiken. De automatische browsertests en de uiteindelijke GitHub Pages-publicatie moeten nog afzonderlijk worden bevestigd. De onjuiste Tweede Wereldoorlog-plaat blijft uitgesloten.
