@@ -12,9 +12,9 @@ Versie 6 december 2026. Afgeleid van docs/BEELD-AUDIT-EINDSELECTIE.md en docs/SC
 ## Scènepaspoorten
 | ID | Jaar | Beeldregie | Stand |
 |---|---|---|---|
-| start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | SVG |
+| start | 1914 | Grensweg Withuis–Moelingen; vlakker Maasterras, open weg; geen elektrische versperring; normale grenscontrole niet uitsluiten | Schildering voorbereid, upload niet bevestigd |
 | vlucht | 1914 | Belgische burgers met draagbare bagage, weg naar Eijsden; sporen van verlies, geen gruwel; geen draad | Nieuwe schildering voorbereid; upload niet bevestigd |
-| opvang | 1915 | Nederlands opvanginterieur; eenvoudige tafels, beddengoed, hulpverlening; geen exacte locatie zonder bron | SVG |
+| opvang | 1915 | Nederlands opvanginterieur; lokale naaischool voor Belgische vrouwen en meisjes als historische basis; geen exacte inrichting zonder bron | SVG |
 | achterblijvers | 1915 | Belgische zijde; sporen van brandstichting uit augustus 1914; geen naoorlogse herbouwgevels | SVG |
 | familie | 1915 | Afgesloten grens en zicht op woning; draad op afstand, menselijke schaal | Compacte AVIF live; visuele herkeuring nodig |
 | boer | 1916 | Landpad, werk en afgesloten contacten; Maasterras i.p.v. steile berghellingen | SVG |
@@ -39,3 +39,6 @@ Geen vrijgave op grond van alleen het bestaan van een bestand of een geslaagde c
 
 ## R1 beeldpakket (twee platen)
 Voor vlucht en atlasboot bestaan nieuwe afzonderlijke schilderingen van 1672 × 941 px, met mobiele WebP-versies van 960 × 540 px. Het lokale pakket bevat vier WebP's, scènegebonden register en SHA256-controle. De gewone weideomheining op vlucht is geen elektrische Dodendraad. De exacte gebouwen, kerkspits en het tweede vaartuig op atlasboot zijn niet bevestigd; eindvrijgave vereist nadere visuele broncontrole. De live game behoudt de oorspronkelijke fallback zolang de vier bestanden niet zijn gepubliceerd. De code ondersteunt nu beeldgebonden kijkpunten die meebewegen met de uitsnede; bij een afgesneden object wordt het kijkpunt als algemeen scèneonderzoek aangeboden.
+
+## R2 beeldpakket
+Drie afzonderlijke nieuwe hoofdplaten (start, vlucht, atlasboot), zes WebP-bestanden plus beeldregister. Lokale installatie is tweemaal getest op een synthetische repo met behoud van een bestaand extra record. Publicatie op GitHub is niet bevestigd. De opening toont het gewone grensleven, niet een onbewezen exacte standplaats. De nieuwe opvangbron in de game verwijst naar het historische verslag in Uit Eijsdens Verleden nr. 132 (2014), p. 15: naaischool voor Belgische vrouwen en meisjes, geopend in 1914 en in 1915 ondersteund door hulporganisaties. Het exacte interieur blijft onbekend. De tekst is gecontroleerd; de PDF-paginascreenshot kon niet worden opgehaald.
