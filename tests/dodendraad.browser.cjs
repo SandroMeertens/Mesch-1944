@@ -783,6 +783,21 @@ try{
    }finally{await page.close();}
   }
  });
+ await test("Extern beeldregister activeert Atlas V alleen in de passende scène",async()=>{
+  const {page,errors}=await open(browser,undefined,page=>page.route("**/dodendraad/assets/extra-platen.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:'window.DODENDRAAD_EXTRA_PLATEN={atlasboot:{jaar:"1917",bestand:"assets/dodendraad_1915_schildering_mobile.avif",bestandGroot:"assets/dodendraad_1915_schildering_full.avif",bijschrift:"Testbeeld – geen archieffoto",focusMobiel:"34% 50%"}};'})));
+  try{
+   assert.equal(await page.evaluate(()=>schilderijBij({...byId.get("atlasboot"),year:"1915"})),null);
+   await pick(page,3);
+   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
+   await pick(page,0);
+   await page.waitForFunction(()=>document.querySelector("#sceneart img.scene-painting")?.dataset.loading==="false");
+   assert.match(await page.locator("#painting-caption").textContent(),/Testbeeld/);
+   assert.equal(await page.locator("#sceneart img.scene-painting").evaluate(el=>el.style.getPropertyValue("--paint-mobile-focus")),"34% 50%");
+   await page.locator("#back").click();
+   assert.equal(await page.locator("#sceneart img.scene-painting").count(),0);
+   assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+ });
  await test("WebKit op iPhone: verhaallijn kiezen en terugkeren",async()=>{
   const safari=await webkit.launch({headless:true});
   try{
