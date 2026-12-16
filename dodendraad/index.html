@@ -434,6 +434,10 @@ const archiefIds={
 };
 const bronnenBekeken=new Set();
 let huidigeArchief=null;
+function antwoordVolgorde(juist,fout){
+ const opties=[[juist,true],[fout,false]];
+ return Math.random()<0.5?opties:opties.reverse();
+}
 function toonArchief(){
  const name=archiefIds[current],record=ARCHIEFBEELDEN[name];if(!record)return;
  huidigeArchief=name;
@@ -452,7 +456,7 @@ image.onerror=()=>{image.hidden=true;fallback.hidden=false;};
 if(record.image)image.src=record.image;else image.removeAttribute("src");
  $("#archive-feedback").hidden=true;
  const options=$("#archive-options");options.replaceChildren();
- for(const [text,correct] of [[record.correct,true],[record.incorrect,false]]){
+ for(const [text,correct] of antwoordVolgorde(record.correct,record.incorrect)){
   const button=document.createElement("button");button.className="action";button.type="button";button.textContent=text;
   button.onclick=()=>{
    $("#archive-feedback").textContent=(correct?"Goed onderzocht. ":"Niet helemaal. ")+record.explanation;
@@ -479,7 +483,7 @@ function broncheck(){
 const q=bronvragen[branch||"begin"],root=$("#dossier");
 root.dataset.check="";$("#bronvraag").textContent=q.vraag;
 $("#bronfeedback").hidden=true;$("#bronkeuzes").replaceChildren();
-for(const [answer,correct] of [[q.juist,true],[q.fout,false]]){
+for(const [answer,correct] of antwoordVolgorde(q.juist,q.fout)){
  const button=document.createElement("button");button.type="button";button.className="action";
  button.textContent=answer;button.onclick=()=>{
  $("#bronfeedback").textContent=(correct?"Goed onderbouwd. ":"Kijk nog eens kritisch. ")+q.uitleg;
@@ -1151,9 +1155,10 @@ story.textContent=s.story+"\n\n"+s.ask;story.style.whiteSpace="pre-line";choices
 dialogue.dataset.locked="";close.hidden=true;
 const chosen=completed.has(current), entries=s.options;
 if(chosen){
- story.textContent="Je hebt dit deel onderzocht. Ga verder met jouw gekozen route of bekijk het gesprek nog eens.";
+ story.textContent=currentChoice?"Jouw keuze: "+currentChoice.label+"\n\n"+currentChoice.reply:s.story;
  const again=document.createElement("button");again.className="action";again.type="button";again.textContent="Lees het verhaal opnieuw";
  again.onclick=()=>{story.textContent=s.story+"\n\n"+s.ask;choices.replaceChildren();choices.append(...entries.map(makeChoice))};
+ if(currentChoice){choices.append(maakVerderKnop(currentChoice));const ask=maakDoorvraagKnop(currentChoice);if(ask)choices.append(ask)}
  choices.append(again);close.hidden=false;delete dialogue.dataset.locked;
 }else choices.append(...entries.map(makeChoice));
 dialogue.hidden=false;$("#chat").setAttribute("tabindex","-1");$("#chat").focus({preventScroll:true});
@@ -1238,20 +1243,27 @@ for(const step of history){if(step.choice.thread&&!branch)branch=step.choice.thr
 render(-1);place.focus({preventScroll:true});
 }
 function logboekText(){
- const facts=[...new Set([...evidence,...[...bekeken].map(id=>kijkpunten[id]?.fact).filter(Boolean)])];
+ const stappen=currentChoice?[...history,{id:current,choice:currentChoice}]:history;
+ const bronnen=[...bronnenBekeken].map(id=>ARCHIEFBEELDEN[id]).filter(Boolean);
  const lines=[
  "DE DODENDRAAD | MIJN HISTORISCH ONDERZOEK",
  "Eerste Wereldoorlog · grens bij Eijsden en Moelingen",
  "",
  "Mijn gevolgde verhaal: "+branchName(),
- "Authentieke bronnen die ik heb vergeleken:",
- ...[...bronnenBekeken].map(id=>ARCHIEFBEELDEN[id].title+" | "+ARCHIEFBEELDEN[id].link),
+ "MIJN ROUTE EN GESPREKKEN",
+ "De gesprekken zijn verzonnen voor het spel. Mijn antwoorden zijn geen historische bronnen.",
+ ...stappen.flatMap(({id,choice},i)=>{
+  const s=byId.get(id),vraag=vervolgGesprekken[id];
+  return ["",(i+1)+". "+s.place+" ("+s.year+") · "+s.person,
+   "Mijn keuze: "+choice.label,"Aanwijzing: "+choice.evidence,
+   ...(choice.reflectie&&vraag?["Tegenvraag: "+vraag.tegenvraag,"Mijn reactie: "+choice.reflectie]:[])];
+ }),
  "",
- "Mijn reacties op tegenvragen (geen historische bron):",
- ...[...history.map(step=>step.choice?.reflectie),currentChoice?.reflectie].filter(Boolean).map((answer,i)=>(i+1)+". "+answer),
+ "DETAILS DIE IK OP DE SCHILDERINGEN HEB BEKEKEN",
+ ...([...bekeken].length?[...bekeken].filter(id=>kijkpunten[id]).flatMap(id=>[byId.get(id).place+" · "+kijkpunten[id].fact,kijkpunten[id].source]):["Ik heb nog geen detail bekeken."]),
  "",
- "Historische aanwijzingen uit het spel (controleer ze met echte bronnen):",
- ...facts.map((fact,i)=>(i+1)+". "+fact),
+ "BRONNEN DIE IK HEB ONDERZOCHT",
+ ...(bronnen.length?bronnen.flatMap(r=>["",r.title,r.fact,"Bronvraag: "+r.question,"Uitleg: "+r.explanation,r.link]):["Ik heb nog geen bronvraag goed beantwoord."]),
  "",
  ...(earlierPerspective?[
  "Vergeleken met de eerdere route: "+earlierPerspective.name,
@@ -1296,7 +1308,7 @@ $("#endtitle").textContent=branchName()+": jouw verhaal";
 $("#reflection").innerHTML="";
 for(const paragraph of [
 "Jouw ontdekkingen: "+(lines[branch]||"Je onderzocht de grens tijdens de Eerste Wereldoorlog."),
-"Wat je hebt verzameld: "+evidence.slice(0,4).join(" · "),
+bronnenBekeken.size?"Uit je brononderzoek: "+ARCHIEFBEELDEN[[...bronnenBekeken][0]].fact:"Je hebt nog geen bron onderzocht. Ga terug naar de plaat en kies ‘Echte bron’.",
 ...(earlierPerspective?[("Vergelijk: eerder onderzocht je "+earlierPerspective.name+". Daarbij vond je: "+earlierPerspective.clue+" Wat verklaart het verschil met jouw huidige route?")]:[]),
 "Logboekvraag: Hoe werd de grens levensgevaarlijk? Gebruik twee concrete details en leg uit wat Nederland en België onderscheidde.",
 "Nieuwe onderzoeksvraag: Wat uit de start van jullie les wil je nog met een echte historische bron controleren?"
@@ -1307,7 +1319,7 @@ $("#outro").hidden=false;$("#restart").focus({preventScroll:true});
 }
 function restart(keepEarlier=false){
 $("#tijdsprong").hidden=true;clearTimeout(overgangTimer);
-if(keepEarlier)earlierPerspective={name:branchName(),clue:evidence[0]||"Je hebt de grens vanuit een ander perspectief bekeken."};
+if(keepEarlier)earlierPerspective={name:branchName(),clue:[...bronnenBekeken].map(id=>ARCHIEFBEELDEN[id]?.fact).find(Boolean)||evidence[1]||evidence[0]||"Je hebt de grens vanuit een ander perspectief bekeken."};
 else earlierPerspective=null;
 current="start";history=[];completed.clear();bekeken.clear();bronnenBekeken.clear();branch=null;evidence=[];pendingNext=null;currentChoice=null;$("#outro").hidden=true;render();place.focus({preventScroll:true});
 }
