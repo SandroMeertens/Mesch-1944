@@ -609,7 +609,7 @@ function restoreProgress(){
   pendingNext=byId.has(saved.pendingNext)||saved.pendingNext==="einde"?saved.pendingNext:null;
   currentChoice=saved.currentChoice||null;
   earlierPerspective=saved.earlierPerspective&&typeof saved.earlierPerspective.name==="string"?saved.earlierPerspective:null;
-  return history.length>0||completed.size>0||bekeken.size>0;
+  return history.length>0||completed.size>0||bekeken.size>0||bronnenBekeken.size>0||!!earlierPerspective;
  }catch(e){return false}
 }
 function scene(){return byId.get(current)}
@@ -1313,8 +1313,17 @@ current="start";history=[];completed.clear();bekeken.clear();bronnenBekeken.clea
 }
 const hasSavedJourney=restoreProgress();
 if(hasSavedJourney){
- $("#start").textContent="Hervat jouw verhaal →";
- $("#intro .panel small").textContent="Je eerdere keuzes en aanwijzingen zijn op deze tablet of computer tijdens deze browsersessie bewaard. Je kunt later in de game opnieuw beginnen.";
+ const resume=$("#start"),note=$("#intro .panel small");
+ resume.textContent="Verder spelen";
+ const fresh=document.createElement("button");
+ fresh.type="button";fresh.className="action";fresh.textContent="Nieuw verhaal";
+ resume.after(fresh);
+ note.textContent=branchName()+" · Je kunt in dit tabblad verdergaan met de bewaarde keuzes en aanwijzingen.";
+ fresh.onclick=()=>{
+  if(!window.confirm("Een nieuw verhaal beginnen? De keuzes en aanwijzingen van het vorige verhaal in dit tabblad verdwijnen."))return;
+  $("#intro").hidden=true;
+  restart(false);
+ };
 }
 $("#start").onclick=()=>{$("#intro").hidden=true;render();place.focus({preventScroll:true})};
 let introGeneration=0;
