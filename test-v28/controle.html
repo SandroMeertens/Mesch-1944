@@ -1,9 +1,9 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mesch 1944 · Spelcontrole</title><style>body{background:#152720;color:#fff4db;max-width:950px;margin:auto;padding:3vw;font:17px/1.5 system-ui}iframe{position:fixed;left:110vw;border:none}button{padding:10px;font:inherit}pre{white-space:pre-wrap}</style><h1>Spelcontrole · Mesch 1944</h1><p>Deze proef gebruikt een eigen sessie. De antwoorden op papier en de voortgang van de groep blijven ongemoeid.</p><button id="run">Controle starten</button><pre id="report" role="status"></pre><iframe title="Testvenster" inert></iframe><script>
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mesch 1944 · Spelcontrole</title><style>body{background:#152720;color:#fff4db;max-width:950px;margin:auto;padding:3vw;font:17px/1.5 system-ui}iframe{position:fixed;left:110vw;border:none}button{padding:10px;font:inherit}pre{white-space:pre-wrap}</style><h1>Spelcontrole · Mesch 1944</h1><p>Deze proef gebruikt een eigen sessie. De antwoorden op papier en de voortgang van de groep blijven ongemoeid.</p><button id="run">Start de uitgebreide controle</button><pre id="report" role="status"></pre><iframe title="Testvenster" inert></iframe><script>
 const f=document.querySelector('iframe'),out=document.querySelector('pre'),run=document.querySelector('button')
 const log=t=>out.textContent+=t+'\n'
 const store='mesch-1944-controle-28'
 const frame=()=>new Promise(r=>requestAnimationFrame(r))
-const load=()=>new Promise(r=>{f.onload=r;f.src='index.html?controle=1'})
+const load=()=>new Promise(r=>{f.onload=r;f.src='./?controle=1'})
 run.onclick=async()=>{
  run.disabled=true;out.textContent='';let tests=0,paths=0,bad=0
  try{
@@ -27,7 +27,7 @@ run.onclick=async()=>{
  }
  }}
  for(let j=0;j<4;j++){
- a.encounter26(j>>1);inspect(j<2?'straat':'erf')
+ a.encounter26(j>>1);expect(d.querySelector('.person26').style.maxHeight,'Oude spelversie in browsercache');inspect(j<2?'straat':'erf')
  action('greet26('+j+')','talk');inspect('gesprek '+j)
  for(let k=0;k<2;k++){
  a.talk();action('reply('+k+')','arrival');inspect('lopen '+j);action('look(branch)','look');inspect('zoeken '+j)
