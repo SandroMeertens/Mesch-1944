@@ -468,6 +468,7 @@ function frame26(){
  const height=width*9/16
  const top=Math.max(side?Math.max(0,119-height*.12):48-height*.30,Math.min((avail-height)/2,avail-height*(side?.66:.77)))
  land.style.cssText='width:'+width+'px;height:'+height+'px;left:'+((w-width)/2)+'px;top:'+top+'px'
+ for(const e of land.querySelectorAll('.person26'))e.style.maxHeight=Math.max(46,avail-top-height*parseFloat(e.style.top)/100-4)+'px'
 }
 window.addEventListener('resize',frame26)
 function paperPDF(){window.open('../test-v24/Mesch-1944-Logboek.pdf','_blank','noopener')}
@@ -806,7 +807,7 @@ const invites=['Ik zat hier toen het stil werd. Waar wil je me iets over vragen?
 function look(k){mark15('look',k);
  leaveWalk();mainEl.hidden=true;village.hidden=true;trail.hidden=false
  const pair=finds[i],back='arrive('+k+')',prompt=roomLines[i][k]
- trail.innerHTML='<section class="searchScene"><div class="frame19"><div class="room">'+pair.map(([title,x,y,w,h],n)=>'<button class="thing" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" aria-label="'+title+' — '+pair[n][5]+'" onclick="respond('+k+','+n+')"><span aria-hidden="true"></span><b>'+title+'</b></button>').join('')+'</div></div><div class="listenBar"><span class="head" style="background-position:'+pos[i]+'"></span><div><small>'+names[i]+'</small><p>“'+prompt+'”</p><div class="guide">'+missions16[i]+'</div></div><div class="controls">'+btn(back==='home()'?'← Beginplaat':'← Terug',back)+'<button aria-pressed="false" onclick="toggleRead(this)">Voorlezen</button><span id="audioStatus" role="status"></span></div></div></section>'
+ trail.innerHTML='<section class="searchScene"><div class="frame19"><div class="room">'+pair.map(([title,x,y,w,h],n)=>'<button class="thing" style="max-width:calc(100vw - '+Math.abs(100-2*x)+'% - 8px);left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" aria-label="'+title+' — '+pair[n][5]+'" onclick="respond('+k+','+n+')"><span aria-hidden="true"></span><b>'+title+'</b></button>').join('')+'</div></div><div class="listenBar"><span class="head" style="background-position:'+pos[i]+'"></span><div><small>'+names[i]+'</small><p>“'+prompt+'”</p><div class="guide">'+missions16[i]+'</div></div><div class="controls">'+btn(back==='home()'?'← Beginplaat':'← Terug',back)+'<button aria-pressed="false" onclick="toggleRead(this)">Voorlezen</button><span id="audioStatus" role="status"></span></div></div></section>'
  const room=trail.querySelector('.room');room.style.backgroundImage='url('+pics[31]+')';room.style.backgroundPosition=pos[i];trail.style.setProperty('--room25',room.style.backgroundImage);trail.style.setProperty('--pos25',pos[i]);atmosphere(i===0?'avond':'binnen',i===0);dust(room)
  speechLines=[prompt,missions16[i],pair[0][0],'Of',pair[1][0]]
  window.scrollTo(0,0)
@@ -1231,7 +1232,7 @@ function clear15(){
  window.location.reload()
 }
 for(const type of ['click','input','change'])document.addEventListener(type,store15)
-window.addEventListener('pagehide',store15)
+if(!test28)window.addEventListener('pagehide',store15)
 
 async function toggleScreen25(){
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
