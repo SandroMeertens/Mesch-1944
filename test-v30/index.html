@@ -428,7 +428,7 @@ svg:nth-child(2) .far29{animation-delay:0s}
 #unlock29:disabled{opacity:1;color:#ffe9c2;background:#211c15e8;border:1px dashed #d1b988}
 </style><audio id="steps23" preload="none"></audio><audio id="fareAudio" preload="none" src="james.mp3"></audio><section id="cinema" aria-label="Openingsfilm"><video id="james" playsinline preload="none" aria-label="Vogelvlucht en de begroeting van James, met Nederlandse ondertitels" poster="poster.jpg" src="opening.mp4"></video><div id="filmCover"><small>Zuid-Limburg</small><h1>Vier verhalen, één dorp</h1><p id="movieHint">22 seconden · Engels gesproken · Nederlands ondertiteld</p><button id="startMovie" onclick="playFilm()">▶　Start de film met geluid</button><button onclick="finishFilm()">Direct naar de les</button></div><div id="movieTools" hidden><button id="playFilm" onclick="moviePause()">Pauze</button><button id="soundFilm" onclick="movieMute()">Demp</button><button onclick="finishFilm()">Overslaan</button></div></section><nav id="fx" aria-label="Sfeer"><button id="amb" onclick="toggleAmbience()" aria-label="Omgevingsgeluid">Geluid uit</button><button id="motion" onclick="changeMotion()" aria-label="Beweging">Beweging</button><button id="wide25" hidden onclick="toggleScreen25()">Volledig scherm</button><span id="fxmsg" role="status"></span></nav><section id="village" aria-live="polite" hidden></section><div id="paper"></div><section id="trail" hidden aria-live="polite"></section><main><section hidden id="cross" aria-label="De vier aanwijzingen"></section><div id="compare" hidden></div><div id="art" role="img" hidden></div><article aria-live="polite"></article></main>
 <script>
-const pics={"35":"plaat-11572454.webp","34":"plaat-12074029.webp","33":"plaat-13009308.webp","32":"plaat-13995083.webp","5": "plaat-14809494.webp", "1": "plaat-15100962.webp", "3": "plaat-15649574.webp", "6": "plaat-16192990.webp", "9": "plaat-16878378.webp", "10": "plaat-17590931.webp", "11": "plaat-18200108.webp", "12": "plaat-18673977.webp", "14": "plaat-19335242.webp", "21": "plaat-19946331.webp", "22": "plaat-20622200.webp", "30": "plaat-21095133.webp", "31": "plaat-21684046.webp"}, routes=[
+const pics={"35":"plaat-11572454.webp","34":"plaat-12074029.webp","33":"plaat-13009308.webp","32":"plaat-13995083.webp","5": "plaat-14809494.webp", "1": "plaat-15100962.webp", "3": "plaat-15649574.webp", "6": "plaat-16192990.webp", "9": "plaat-16878378.webp", "10": "plaat-17590931.webp", "11": "plaat-18200108.webp", "12": "plaat-18673977.webp", "14": "plaat-19335242.webp", "21": "plaat-19946331.webp", "22": "plaat-20622200.webp", "30": "plaat-21095133.webp", "31": "../test-v30/zoekplaten.webp"}, routes=[
 ['Het kind','De schoolwoning',9,9,
 'Sst… Hoor je dat? Daarnet klonk er nog van alles op straat. Nu is het stil. Zou jij de trap op durven?',
 ['Ja, ik wil zien wie er is.','Nee, ik zou eerst luisteren.'],
@@ -920,13 +920,13 @@ const finds=[
  ['De deken',17,71,30,26,'Wat deed je met die deken?'],
  ['De kelderdeur',78,30,23,48,'Wat kon je door die kier zien?']
  ],[
- ['Het verband',16,54,30,37,'Wat dacht je toen je het verband zag?'],
- ['De schaar',43,85,46,16,'Is die schaar van jou?']
+ ['Het verband',20,54,30,37,'Wat dacht je toen je het verband zag?'],
+ ['De schaar',43,84,53,18,'Is die schaar van jou?']
  ],[
  ['Het inktpotje',18,60,24,46,'Wat zou jij met de inkt doen?'],
  ['De schriften',69,69,55,30,'Schreef hier iemand een brief?']
  ],[
- ['De stoelen',57,39,23,18,'Waarom staan die stoelen op elkaar?'],
+ ['De stoelen',58,37,23,16,'Waarom staan die stoelen op elkaar?'],
  ['Het veldbed',47,69,47,25,'Wie moest hier slapen?']
  ]]
 const invites=['Ik zat hier toen het stil werd. Waar wil je me iets over vragen?','Kijk eens wat ik tussen de tafels vond. Wat valt jou op?','Hier gaf de meester ons iets mee. Wat wil je van dichtbij bekijken?','Hier kwamen eerst de gasten van het café. Wat is er veranderd?']
