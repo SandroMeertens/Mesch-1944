@@ -1,0 +1,79 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mesch 1944 · Spelcontrole</title><style>body{background:#152720;color:#fff4db;max-width:950px;margin:auto;padding:3vw;font:17px/1.5 system-ui}iframe{position:fixed;left:110vw;border:none}button{padding:10px;font:inherit}pre{white-space:pre-wrap}</style><h1>Spelcontrole · Mesch 1944</h1><p>Deze proef gebruikt een eigen sessie. De antwoorden op papier en de voortgang van de groep blijven ongemoeid.</p><button id="run">Start de uitgebreide controle</button><pre id="report" role="status"></pre><iframe title="Testvenster" inert></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),run=document.querySelector('button')
+const log=t=>out.textContent+=t+'\n'
+const store='mesch-1944-controle-31'
+const frame=()=>new Promise(r=>requestAnimationFrame(r))
+const load=()=>new Promise(r=>{f.onload=r;f.src='index.html?controle=1'})
+run.onclick=async()=>{
+ run.disabled=true;out.textContent='';let tests=0,paths=0,bad=0
+ try{
+ sessionStorage.removeItem(store);await load()
+ let a=f.contentWindow,d=a.document
+ const expect=(ok,label)=>{if(!ok)throw Error(label);tests++}
+ const screen=()=>JSON.parse(sessionStorage.getItem(store)).point15
+ const action=(prefix,step)=>{const b=[...d.querySelectorAll('button')].find(e=>e.offsetWidth&&e.getAttribute('onclick')?.startsWith(prefix));expect(b&&!b.disabled,'Onbereikbaar '+prefix);b.click();expect(screen()[0]===step,'Verkeerd scherm na '+prefix)}
+ a.finishFilm()
+ for(const [w,h] of [[3840,2160],[2560,1440],[1363,936],[1366,768],[1024,768],[1920,1080],[768,1024],[390,844],[360,740],[844,390],[1280,720],[820,1180],[375,667],[800,600]]){
+ f.width=w;f.height=h;await frame();await frame();expect(a.innerWidth===w,'Breedte')
+ let checked=0;const issues=new Set()
+ const inspect=label=>{
+ checked++
+ const main=d.querySelector('main'),art=d.querySelector('#art'),box=d.querySelector('article')
+ if(!main.hidden&&!art.hidden){
+  const A=art.getBoundingClientRect(),B=box.getBoundingClientRect()
+  if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>2&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>2)issues.add(label+' plaat en tekst overlappen')
+  if(a.getComputedStyle(main).backgroundImage.includes('url('))issues.add(label+' dubbele achtergrondplaat')
+ }
+ if(!main.hidden&&!d.querySelector('#compare').hidden&&(!d.querySelector('#after31')?.style.clipPath||!d.querySelector('#overlay')?.style.clipPath))issues.add(label+' beelden niet gescheiden')
+ if(!d.querySelector('#village').hidden&&d.querySelector('.view17')&&(!d.querySelector('#past31')?.style.clipPath||!d.querySelector('#today17')?.style.clipPath))issues.add(label+' toen/nu niet gescheiden')
+
+ for(const e of d.querySelectorAll('button,button .bubble26,.thing span,article h2,article p,article blockquote,.caption p,.listenBar p,.words26 p,.words26 h1,.under17 p,.guide,.brief p,footer,.pair22 p,input')){
+ const r=e.getBoundingClientRect();if(!r.width||!r.height)continue
+ if(r.left< -2||r.top< -2||r.right>w+2||r.bottom>h+2)issues.add(label+' rand '+(e.innerText||e.ariaLabel||e.className).slice(0,14))
+ if(e.matches('button:not(:disabled),button .bubble26,.thing span,input')){
+ const hit=d.elementFromPoint(r.x+r.width/2,r.y+r.height/2),parent=e.closest('button')||e
+ if(!parent.contains(hit))issues.add(label+' bedekt '+(parent.innerText||parent.ariaLabel||'').slice(0,14))
+ }
+ }}
+ for(let j=0;j<4;j++){
+ a.encounter26(j>>1);expect(d.querySelector('.person26').style.maxHeight,'Oude spelversie in browsercache');inspect(j<2?'straat':'erf')
+ action('greet26('+j+')','talk');inspect('gesprek '+j)
+ for(let k=0;k<2;k++){
+ a.talk();action('reply('+k+')','arrival');inspect('lopen '+j);action('look(branch)','look');inspect('zoeken '+j)
+ for(let n=0;n<2;n++){
+ a.look(k);action('respond('+k+','+n+')','respond');inspect('opdracht '+j)
+ for(let m=0;m<2;m++){
+ a.respond(k,n);action('pass('+k+','+m+')','pass');inspect('reactie '+j);const right=[1,0,0,1][j]
+ action('verify29('+k+','+(1-right)+')','retry');inspect('opnieuw '+j);expect(d.querySelector('article .lock29')?.disabled,'Fout antwoord')
+ action('verify29('+k+','+right+')','book');inspect('bewijs '+j);paths++
+ }
+ }
+ }}
+ for(let n=0;n<2;n++){
+ a.table(n);inspect('tafel');action('meet(','meet');inspect('duo')
+ for(let k=0;k<2;k++){a.meet(n);action('pick('+n+','+k+')','reflect');inspect('uitleg')}
+ }
+ a.panorama();inspect('dorp');a.visit(0);inspect('school');a.verifyPlace29(0,0);a.visit(1);inspect('café');a.verifyPlace29(1,1)
+ for(let fn of ['conclusion','end','reason','farewell','summary','recap17','teacher','guide14','archiveDesk','askClear']){a[fn]();inspect(fn)}
+ bad+=issues.size;log(w+' × '+h+' · '+checked+' schermen · '+(issues.size?[...issues].join(' / '):'in beeld en bereikbaar'))
+ }
+ for(let step of ['teacher','guide14','archiveDesk','askClear','home','talk','arrival','look','respond','pass','book','table','meet','reflect','panorama','visit','conclusion','end','reason','farewell','summary','recap17']){
+ if(step==='arrival')a.arrive(1);else if(step==='talk')a.greet26(1);else if(step==='reflect')a.pick(0,0);else if(step==='respond'||step==='pass')a[step](1,1);else if(['table','visit','meet','book','look'].includes(step))a[step](0);else a[step]()
+ a.store15();let before=JSON.stringify(screen());expect(a.recover15(),'Herstel '+step);a.store15();expect(before===JSON.stringify(screen()),'Ander scherm '+step)
+ }
+ log('Herstel van 22 spelposities geslaagd.')
+ await new Promise(r=>{f.onload=r;f.src="about:blank"});sessionStorage.removeItem(store);await load();a=f.contentWindow;d=a.document;a.finishFilm()
+ expect(d.querySelector('.tools26 button').disabled,'Start zonder stempel')
+ action('greet26(0)','talk');action('reply(0)','arrival');action('look(branch)','look');action('respond(0,0)','respond');action('pass(0,0)','pass');action('verify29(0,1)','book');action('collect29','collect')
+ const locked=()=>d.querySelector('#unlock29')?.disabled
+ const input=(j,v)=>{const el=d.querySelector('#code'+j);el.value=v;el.dispatchEvent(new a.Event('input',{bubbles:true}))}
+ expect(locked(),'Lege tafel');input(1,'000');expect(locked(),'Onbekende stempel')
+ input(1,'264');input(2,'751');expect(locked(),'Drie stempels');input(3,'625');expect(!locked(),'Vier stempels')
+ input(3,'');expect(locked(),'Eén stempel verwijderd');input(3,'943');action('table(0)','table')
+ for(let n=0;n<2;n++){action('meet(','meet');action('pick('+n+','+n+')','reflect');expect(d.querySelector('article .lock29')?.disabled,'Duo zonder bewijs');action('meet(','meet');action('pick('+n+','+(1-n)+')','reflect');action('table('+(n+1),n?'panorama':'table')}
+ expect(!d.querySelector('#village [onclick="conclusion()"]'),'Hoofdvraag te vroeg');action('visit(1','visit');action('verifyPlace29(1,0)','visit');expect(d.querySelector('article .lock29')?.disabled,'Café zonder uitleg');action('verifyPlace29(1,1)','visit');expect(!d.querySelector('article [onclick="conclusion()"]'),'Eén gebouw');action('visit(0','visit');action('verifyPlace29(0,0)','visit');action('conclusion','conclusion');action('end','panorama');action('reason','reason');action('farewell','farewell');action('summary','summary');action('recap17','recap17');action('home()','encounter');expect(!d.querySelector('#village [onclick="resumeGroup()"]'),'Eindlus')
+ log('Stempels, opnieuw proberen, beide gebouwen en de afsluiting geslaagd.')
+ log('Klaar · '+paths+' routes · '+tests+' controles · '+bad+' schermmeldingen')
+ }catch(e){log('Gestopt bij '+e.message+' '+e.stack?.slice(0,280))}finally{f.src='about:blank';sessionStorage.removeItem(store);run.disabled=false}
+}
+</script></html>
