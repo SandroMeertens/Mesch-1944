@@ -610,9 +610,9 @@ function book(k){
  mark15('book',k)
  if(object22(i)>=0&&object22(i)!==last){groupPoint=null;seen.clear();choice=[-1,-1]}
  done.add(i);found[i]=last
- const f=finds[i][last],code=seal29(i)
- show(r[2],letters[i]+' · Mijn bewijskaart',f[0],'<div class="stamp29">Stempel '+letters[i]+' · '+code+'</div><p>'+r[10]+'</p><p><strong>2 · Schrijf op blad '+letters[i]+'</strong> je stempel en je antwoord. '+prompts[i]+' '+detail34[i]+'</p><p><strong>3 · Vraag aan '+r[12]+'</strong><br>'+handoff[i][3]+'</p>'+route29()+(done.size<4?btn('Volgende leerling op dit apparaat','choose()'):''),'pass('+k+','+parting+')')
- setPlate35(proofPlate35(i,last),f[0]);sound(f[0],'Stempel '+code.split('').join(', '),r[10],prompts[i],detail34[i],handoff[i][3])
+ const f=finds[i][last],code=seal29(i),title35=['Het gezin in de kelder','Scharen en verband','De Amerikaanse gast','De cafézaal als ziekenhuis'][i]
+ show(r[2],letters[i]+' · Mijn bewijskaart',title35,'<div class="stamp29">Stempel '+letters[i]+' · '+code+'</div><p>'+r[10]+'</p><p><strong>2 · Schrijf op blad '+letters[i]+'</strong> je stempel en je antwoord. '+prompts[i]+' '+detail34[i]+'</p><p><strong>3 · Vraag aan '+r[12]+'</strong><br>'+handoff[i][3]+'</p>'+route29()+(done.size<4?btn('Volgende leerling op dit apparaat','choose()'):''),'pass('+k+','+parting+')')
+ setPlate35(proofPlate35(i,last),title35);sound(title35,'Stempel '+code.split('').join(', '),r[10],prompts[i],detail34[i],handoff[i][3])
 }
 
 function home(){encounter26(0)}
