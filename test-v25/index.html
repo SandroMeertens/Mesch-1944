@@ -276,7 +276,15 @@ main,main:has(#art:not([hidden])),main:has(#art.face:not([hidden])),main:has(#cr
 #village .stop{top:34%}
 #trail .caption{padding:5vh 3vw 1vh}
 }
-</style><audio id="steps23" preload="none"></audio><audio id="fareAudio" preload="none" src="james.mp3"></audio><section id="cinema" aria-label="Openingsfilm"><video id="james" playsinline preload="none" aria-label="Vogelvlucht en de begroeting van James, met Nederlandse ondertitels" poster="poster.jpg" src="opening.mp4"></video><div id="filmCover"><small>Zuid-Limburg</small><h1>Vier verhalen, één dorp</h1><p id="movieHint">22 seconden · Engels gesproken · Nederlands ondertiteld</p><button id="startMovie" onclick="playFilm()">▶　Start de film met geluid</button><button onclick="finishFilm()">Direct naar de les</button></div><div id="movieTools" hidden><button id="playFilm" onclick="moviePause()">Pauze</button><button id="soundFilm" onclick="movieMute()">Demp</button><button onclick="finishFilm()">Overslaan</button></div></section><nav id="fx" aria-label="Sfeer"><button id="amb" onclick="toggleAmbience()" aria-label="Omgevingsgeluid">Geluid uit</button><button id="motion" onclick="changeMotion()" aria-label="Beweging">Beweging</button><button id="wide25" hidden onclick="wide25()">Volledig scherm</button><span id="fxmsg" role="status"></span></nav><section id="village" aria-live="polite" hidden></section><div id="paper"></div><section id="trail" hidden aria-live="polite"></section><main><section hidden id="cross" aria-label="De vier aanwijzingen"></section><div id="compare" hidden></div><div id="art" role="img" hidden></div><article aria-live="polite"></article></main>
+@media screen and (min-aspect-ratio:1001/1000){
+main #art.face{width:max(60vw,100dvh);height:max(60vw,100dvh);left:min(0px,30vw - 50dvh);mask-image:linear-gradient(to right,#000 calc(50% + 10vw),transparent calc(50% + 28vw));animation:none}
+main:has(#art.face:not([hidden])) article{z-index:2}
+}
+@media screen and (min-aspect-ratio:5/3){main #art.face{width:100dvh;height:100dvh;left:0;mask-image:linear-gradient(to right,#000 73%,transparent 100%)}}
+@media screen and (min-width:800px) and (min-height:560px) and (orientation:landscape){
+.frame19 .room{width:clamp(min(100vw,194dvh),177.778dvh,124vw)}
+}
+</style><audio id="steps23" preload="none"></audio><audio id="fareAudio" preload="none" src="james.mp3"></audio><section id="cinema" aria-label="Openingsfilm"><video id="james" playsinline preload="none" aria-label="Vogelvlucht en de begroeting van James, met Nederlandse ondertitels" poster="poster.jpg" src="opening.mp4"></video><div id="filmCover"><small>Zuid-Limburg</small><h1>Vier verhalen, één dorp</h1><p id="movieHint">22 seconden · Engels gesproken · Nederlands ondertiteld</p><button id="startMovie" onclick="playFilm()">▶　Start de film met geluid</button><button onclick="finishFilm()">Direct naar de les</button></div><div id="movieTools" hidden><button id="playFilm" onclick="moviePause()">Pauze</button><button id="soundFilm" onclick="movieMute()">Demp</button><button onclick="finishFilm()">Overslaan</button></div></section><nav id="fx" aria-label="Sfeer"><button id="amb" onclick="toggleAmbience()" aria-label="Omgevingsgeluid">Geluid uit</button><button id="motion" onclick="changeMotion()" aria-label="Beweging">Beweging</button><button id="wide25" hidden onclick="toggleScreen25()">Volledig scherm</button><span id="fxmsg" role="status"></span></nav><section id="village" aria-live="polite" hidden></section><div id="paper"></div><section id="trail" hidden aria-live="polite"></section><main><section hidden id="cross" aria-label="De vier aanwijzingen"></section><div id="compare" hidden></div><div id="art" role="img" hidden></div><article aria-live="polite"></article></main>
 <script>
 const pics={"35":"plaat-11572454.webp","34":"plaat-12074029.webp","33":"plaat-13009308.webp","32":"plaat-13995083.webp","5": "plaat-14809494.webp", "1": "plaat-15100962.webp", "3": "plaat-15649574.webp", "6": "plaat-16192990.webp", "9": "plaat-16878378.webp", "10": "plaat-17590931.webp", "11": "plaat-18200108.webp", "12": "plaat-18673977.webp", "14": "plaat-19335242.webp", "21": "plaat-19946331.webp", "22": "plaat-20622200.webp", "30": "plaat-21095133.webp", "31": "plaat-21684046.webp"}, routes=[
 ['Het kind','De schoolwoning',9,9,
@@ -316,7 +324,7 @@ let done=new Set(),i=0,r,notes=['','','',''],answers=['','',''],stage=0
 const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=(t,f)=>btn(t,f,'go'),src=p=>'<a target="_blank" rel="noopener" href="https://www.eijsdensverleden.nl/De_bevrijding_van_Eijsden-Margraten.pdf#page='+p+'">Lees de bron ↗</a>'
 function show(pic,label,title,html,back=''){village.hidden=true;leaveWalk();document.querySelector('#compare').hidden=true;document.querySelector('main').style.setProperty('--bg','url('+pics[pic]+')');box.innerHTML='<small>'+label+'</small><h2>'+title+'</h2>'+html+'<footer>'+(back?btn(back==='home()'?'← Beginplaat':'← Terug',back):'')+(back==='home()'?'':(label.startsWith(letters[i]+' · ')?'':btn('Beginplaat','home()')))+' Verbeeld · gesprekken zijn bedacht</footer>';document.querySelector('#art').hidden=true;window.scrollTo(0,0);fit()}
 let guess='',insight='',witness=-1
-function home(){mark15("home");atmosphere('dorp');
+function home(){warm25(33,30);mark15("home");atmosphere('dorp');
  leaveWalk();mainEl.hidden=true;village.hidden=false
  village.innerHTML='<div class="painting" role="img" aria-label="Op straat staat een meisje bij het hek van de school en een vrouw met een emmer bij het café."></div><div class="brief"><div><small>Zuid-Limburg　/　12 september 1944</small><h1>Mesch 1944</h1><p>Het meisje staat bij het hek. De vrouw draagt een emmer. Wat gebeurt er achter de deuren?</p></div><div class="commands">'+go(groupPoint?'Verder met de groep':done.size||guess.trim()?'Kies een verhaal':'Samen beginnen',groupPoint?'resumeGroup()':done.size||guess.trim()?'choose()':'opening()')+(groupPoint?btn('Kies een verhaal','choose()'):btn('Aan de onderzoekstafel','table(0)'))+btn('Voor de leerkracht','teacher()')+'</div></div>'
  village.querySelector('.painting').style.backgroundImage='url('+pics[34]+')';window.scrollTo(0,0)
@@ -505,7 +513,8 @@ function scene(type){mark15(type===1?'door':'road');stopVoice();
  v.style.backgroundSize=road&&!place?'100% 100%':'200% 200%'
  atmosphere(!arriving&&i>=2?'weide':'dorp',road||type===1);layoutWalk();trail.querySelector('.pin').focus({preventScroll:true})
 }
-function start(j){i=j;r=routes[j];scene('road')}
+function warm25(...ids){for(const id of ids){const im=new Image();im.src=pics[id]}}
+function start(j){i=j;r=routes[j];warm25(32,30,r[2]);scene('road')}
 function choose(){mark15("choose");atmosphere('dorp');show(34,'Verdeel de vier rollen','Wie volg jij?','<p>Kies ieder een andere letter. Volg de pijl naar je gesprek.</p>'+routes.map((x,j)=>btn('<span class="head" style="background-position:'+pos[j]+'"></span><span>'+letters[j]+'　'+names[j]+(done.has(j)?' ✓':'')+'<br><span class="hint">'+['Luisteren','Sporen zoeken','Een brief bedenken','De zaal inrichten'][j]+'</span>'+'</span>','start('+j+')','role')).join(''),'opening()')}
 window.addEventListener('resize',layoutWalk)
 let voiceToken=0,reading=false,speechLines=[],activeButton=null
@@ -628,7 +637,7 @@ function investigate18(j,n){
 }
 
 let parting=0
-function talk(){mark15("talk");
+function talk(){warm25(31,35);mark15("talk");
  show(r[2],letters[i]+' · '+routeSteps[i],names[i],'<blockquote>“'+r[4]+'”</blockquote><small>'+['Wat doe jij?','Wat vraag jij haar?','Welk gebaar maak je?','Wat vraag jij hem?'][i]+'</small>'+r[5].map((x,k)=>btn(x,'reply('+k+')')).join(''),'scene(1)')
  art(30,i);sound(r[4],['Wat doe jij?','Wat vraag jij haar?','Welk gebaar maak je?','Wat vraag jij hem?'][i],...r[5])
 }
@@ -1084,7 +1093,7 @@ function clear15(){
 for(const type of ['click','input','change'])document.addEventListener(type,store15)
 window.addEventListener('pagehide',store15)
 
-function wide25(){
+function toggleScreen25(){
  const task=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  task.catch(()=>{document.querySelector('#wide25').hidden=true})
 }
