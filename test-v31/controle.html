@@ -3,7 +3,7 @@ const f=document.querySelector('iframe'),out=document.querySelector('pre'),run=d
 const log=t=>out.textContent+=t+'\n'
 const store='mesch-1944-controle-31'
 const frame=()=>new Promise(r=>requestAnimationFrame(r))
-const load=()=>new Promise(r=>{f.onload=r;f.src='index.html?controle=1'})
+const load=()=>new Promise(r=>{f.onload=r;f.src='index.html?controle=1&run='+Date.now()})
 run.onclick=async()=>{
  run.disabled=true;out.textContent='';let tests=0,paths=0,bad=0
  try{

@@ -1,4 +1,5 @@
 <!doctype html><html lang="nl"><meta charset="utf-8"><base href="../test-v23/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mesch 1944 · Vier verhalen, één dorp · 12 september 1944 · V31 · 4K</title>
+<link rel="preload" as="image" href="../test-v31/straat.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172825;color:#fff8e6;font:clamp(16px,1.35vw,22px)/1.4 system-ui}main{min-height:100dvh;display:flex;align-items:center;justify-content:flex-end;padding:4vw;background:linear-gradient(90deg,transparent 30%,#10232250 50%,#102322ec 78%),var(--bg) center/cover}article{width:min(43vw,640px);padding:clamp(18px,2.4vw,48px);background:#102824ef;border:1px solid #e8ca8845;border-radius:5px;box-shadow:0 12px 50px #100f0a40}h1,h2{font:normal clamp(30px,3.3vw,60px)/1.02 Georgia;margin:.35em 0}h1{font-size:clamp(45px,5vw,86px)}p{margin:.75em 0}small,a{color:#f5d490;font-size:.81em}small{letter-spacing:.11em;font-weight:650;text-transform:uppercase}button,textarea{font:inherit;border:1px solid #e6d9ba66;border-radius:5px;background:#ffffff09;color:inherit;padding:.62em .8em;display:block;text-align:left;width:100%;margin-top:.45em;cursor:pointer}button:hover,button:focus-visible{background:#ffedc9;color:#142f29}button.go{background:#f1ce85;color:#152822;font-weight:650}button.go:after{content:'→';float:right}footer{margin-top:1em;font-size:.77em;color:#e3ddca}footer button{display:inline;width:auto;padding:.35em .6em;margin-right:.6em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}blockquote{font:normal 1.27em/1.26 Georgia;margin:.75em 0}textarea{background:#fffae9;color:#152822;cursor:text}strong{color:#ffdc95}button:disabled{opacity:.55}button:disabled:after{content:''}
 @media(min-aspect-ratio:3/2) and (max-height:790px){main{padding:2vw}article{padding:1.6vw;width:46vw}body{font-size:clamp(14px,2.28vh,18px)}h2{font-size:5vh}h1{font-size:7vh}}
@@ -450,7 +451,7 @@ svg:nth-child(2) .far29{animation-delay:0s}
 }
 @media screen and (max-aspect-ratio:1/1){
  main #art.face{width:min(100vw,calc(34dvh - 42px));height:auto;aspect-ratio:1;left:50%;top:40px;transform:translateX(-50%)}
- main #art.detail,main #art.case18{width:min(98vw,calc((34dvh - 40px)*16/9));height:auto;left:50%;top:40px;transform:translateX(-50%);aspect-ratio:16/9}
+ main #art.detail:not(.case18),main #art.case18{width:min(98vw,calc((34dvh - 40px)*16/9));height:auto;left:50%;top:40px;transform:translateX(-50%);aspect-ratio:16/9}
  main:has(#art:not([hidden])) article{margin-top:35dvh}
 }
 
@@ -1375,7 +1376,7 @@ movie.onplay=()=>{document.querySelector('#playFilm').textContent='Pauze'}
 movie.onerror=filmError
 window.addEventListener('keydown',e=>{if(!cinema.hidden&&e.key==='Escape')finishFilm()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!cinema.hidden)movie.pause()})
-const test28=location.search==='?controle=1'&&window!==window.top
+const test28=new URLSearchParams(location.search).get('controle')==='1'&&window!==window.top
 const key15=test28?'mesch-1944-controle-31':'mesch-1944-v31-paper'
 let point15=['home'],groupPoint=null,draft15=null,canKeep=false,clearing=false
 function mark15(...point){point15=point}
