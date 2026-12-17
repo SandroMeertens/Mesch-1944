@@ -1,0 +1,61 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mesch 1944 · Spelcontrole</title><style>body{background:#152720;color:#fff4db;max-width:950px;margin:auto;padding:3vw;font:17px/1.5 system-ui}iframe{position:fixed;left:110vw;border:none}button{padding:10px;font:inherit}pre{white-space:pre-wrap}</style><h1>Spelcontrole · Mesch 1944</h1><p>Deze proef gebruikt een eigen sessie. De antwoorden op papier en de voortgang van de groep blijven ongemoeid.</p><button id="run">Controle starten</button><pre id="report" role="status"></pre><iframe title="Testvenster" inert></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),run=document.querySelector('button')
+const log=t=>out.textContent+=t+'\n'
+const store='mesch-1944-controle-28'
+const frame=()=>new Promise(r=>requestAnimationFrame(r))
+const load=()=>new Promise(r=>{f.onload=r;f.src='index.html?controle=1'})
+run.onclick=async()=>{
+ run.disabled=true;out.textContent='';let tests=0,paths=0,bad=0
+ try{
+ sessionStorage.removeItem(store);await load()
+ let a=f.contentWindow,d=a.document
+ const expect=(ok,label)=>{if(!ok)throw Error(label);tests++}
+ const screen=()=>JSON.parse(sessionStorage.getItem(store)).point15
+ const action=(prefix,step)=>{const b=[...d.querySelectorAll('button')].find(e=>e.offsetWidth&&e.getAttribute('onclick')?.startsWith(prefix));expect(b&&!b.disabled,'Onbereikbaar '+prefix);b.click();expect(screen()[0]===step,'Verkeerd scherm na '+prefix)}
+ a.finishFilm()
+ for(const [w,h] of [[1363,936],[1366,768],[1024,768],[1920,1080],[768,1024],[390,844],[360,740],[844,390]]){
+ f.width=w;f.height=h;await frame();await frame();expect(a.innerWidth===w,'Breedte')
+ let checked=0;const issues=new Set()
+ const inspect=label=>{
+ checked++
+ for(const e of d.querySelectorAll('button,button .bubble26,.thing span,article h2,article p,article blockquote,.caption p,.listenBar p,.words26 p,.words26 h1,.under17 p,.guide,.brief p,footer,.pair22 p,input[type=range]')){
+ const r=e.getBoundingClientRect();if(!r.width||!r.height)continue
+ if(r.left< -2||r.top< -2||r.right>w+2||r.bottom>h+2)issues.add(label+' rand '+(e.innerText||e.ariaLabel||e.className).slice(0,14))
+ if(e.matches('button:not(:disabled),button .bubble26,.thing span,input[type=range]')){
+ const hit=d.elementFromPoint(r.x+r.width/2,r.y+r.height/2),parent=e.closest('button')||e
+ if(!parent.contains(hit))issues.add(label+' bedekt '+(parent.innerText||parent.ariaLabel||'').slice(0,14))
+ }
+ }}
+ for(let j=0;j<4;j++){
+ a.encounter26(j>>1);inspect(j<2?'straat':'erf')
+ action('greet26('+j+')','talk');inspect('gesprek '+j)
+ for(let k=0;k<2;k++){
+ a.talk();action('reply('+k+')','arrival');inspect('lopen '+j);action('look(branch)','look');inspect('zoeken '+j)
+ for(let n=0;n<2;n++){
+ a.look(k);action('respond('+k+','+n+')','respond');inspect('opdracht '+j)
+ for(let m=0;m<2;m++){
+ a.respond(k,n);action('pass('+k+','+m+')','pass');inspect('reactie '+j);action('book('+k+')','book');inspect('bewijs '+j);paths++
+ }
+ }
+ }}
+ for(let n=0;n<2;n++){
+ a.table(n);inspect('tafel');action('meet(','meet');inspect('duo')
+ for(let k=0;k<2;k++){a.meet(n);action('pick('+n+','+k+')','reflect');inspect('uitleg')}
+ }
+ a.panorama();inspect('dorp');a.visit(0);inspect('school');a.visit(1);inspect('café')
+ for(let fn of ['conclusion','end','reason','farewell','summary','recap17','teacher','guide14','archiveDesk','askClear']){a[fn]();inspect(fn)}
+ bad+=issues.size;log(w+' × '+h+' · '+checked+' schermen · '+(issues.size?[...issues].join(' / '):'in beeld en bereikbaar'))
+ }
+ for(let step of ['teacher','guide14','archiveDesk','askClear','home','talk','arrival','look','respond','pass','book','table','meet','reflect','panorama','visit','conclusion','end','reason','farewell','summary','recap17']){
+ if(step==='arrival')a.arrive(1);else if(step==='talk')a.greet26(1);else if(step==='reflect')a.pick(0,0);else if(step==='respond'||step==='pass')a[step](1,1);else if(['table','visit','meet','book','look'].includes(step))a[step](0);else a[step]()
+ a.store15();let before=JSON.stringify(screen());expect(a.recover15(),'Herstel '+step);a.store15();expect(before===JSON.stringify(screen()),'Ander scherm '+step)
+ }
+ log('Herstel van 22 spelposities geslaagd.')
+ sessionStorage.removeItem(store);await load();a=f.contentWindow;d=a.document;a.finishFilm()
+ for(let n=0;n<2;n++){a.table(n);const locked=()=>d.querySelector('article .go').disabled;expect(locked(),'Lege tafel');a.select22(n,0);expect(locked(),'Eén voorwerp');a.select22(n+2,1);expect(!locked(),'Twee voorwerpen');a.select22(n+2,1);expect(locked(),'Keuze wissen');a.select22(n+2,0);action('meet(','meet');action('pick('+n+',0)','reflect')}
+ a.panorama();action('visit(1','visit');action('visit(0','visit');action('conclusion','conclusion');action('end','panorama');action('reason','reason');action('farewell','farewell');action('summary','summary');action('recap17','recap17')
+ log('Gedeelde onderzoekstafel en eindroute geslaagd.')
+ log('Klaar · '+paths+' routes · '+tests+' controles · '+bad+' schermmeldingen')
+ }catch(e){log('Gestopt bij '+e.message+' '+e.stack?.slice(0,280))}finally{f.src='about:blank';sessionStorage.removeItem(store);run.disabled=false}
+}
+</script></html>
