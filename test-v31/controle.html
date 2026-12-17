@@ -24,6 +24,14 @@ run.onclick=async()=>{
   if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>2&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>2)issues.add(label+' plaat en tekst overlappen')
   if(a.getComputedStyle(main).backgroundImage.includes('url('))issues.add(label+' dubbele achtergrondplaat')
  }
+ if(!main.hidden){
+  for(const id of ['#compare','#cross']){
+   const panel=d.querySelector(id)
+   if(panel.hidden)continue
+   const A=panel.getBoundingClientRect(),B=box.getBoundingClientRect()
+   if(Math.min(A.right,B.right)-Math.max(A.left,B.left)>2&&Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top)>2)issues.add(label+' '+id+' overlapt tekst')
+  }
+ }
  if(!main.hidden&&!d.querySelector('#compare').hidden&&(!d.querySelector('#after31')?.style.clipPath||!d.querySelector('#overlay')?.style.clipPath))issues.add(label+' beelden niet gescheiden')
  if(!d.querySelector('#village').hidden&&d.querySelector('.view17')&&(!d.querySelector('#past31')?.style.clipPath||!d.querySelector('#today17')?.style.clipPath))issues.add(label+' toen/nu niet gescheiden')
 
@@ -73,6 +81,14 @@ run.onclick=async()=>{
  for(let n=0;n<2;n++){action('meet(','meet');action('pick('+n+','+n+')','reflect');expect(d.querySelector('article .lock29')?.disabled,'Duo zonder bewijs');action('meet(','meet');action('pick('+n+','+(1-n)+')','reflect');action('table('+(n+1),n?'panorama':'table')}
  expect(!d.querySelector('#village [onclick="conclusion()"]'),'Hoofdvraag te vroeg');action('visit(1','visit');action('verifyPlace29(1,0)','visit');expect(d.querySelector('article .lock29')?.disabled,'Café zonder uitleg');action('verifyPlace29(1,1)','visit');expect(!d.querySelector('article [onclick="conclusion()"]'),'Eén gebouw');action('visit(0','visit');action('verifyPlace29(0,0)','visit');action('conclusion','conclusion');action('end','panorama');action('reason','reason');action('farewell','farewell');action('summary','summary');action('recap17','recap17');action('home()','encounter');expect(!d.querySelector('#village [onclick="resumeGroup()"]'),'Eindlus')
  log('Stempels, opnieuw proberen, beide gebouwen en de afsluiting geslaagd.')
+ const manifest=await (await fetch('beelden.json')).json()
+ for(const rec of manifest){
+  const img=new Image()
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(Error('Beeld ontbreekt: '+rec.file));img.src=rec.file})
+  expect(img.naturalWidth===rec.width&&img.naturalHeight===rec.height,'Afmetingen van '+rec.file)
+  img.src=''
+ }
+ log('Alle '+manifest.length+' beeldbestanden online aanwezig en op de opgegeven resolutie.')
  log('Klaar · '+paths+' routes · '+tests+' controles · '+bad+' schermmeldingen')
  }catch(e){log('Gestopt bij '+e.message+' '+e.stack?.slice(0,280))}finally{f.src='about:blank';sessionStorage.removeItem(store);run.disabled=false}
 }

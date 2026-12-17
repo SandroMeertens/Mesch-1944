@@ -198,8 +198,8 @@ article :is(button,input,textarea,select):focus-visible,.thing:focus-visible spa
 .grid19{display:grid;grid-template-columns:1fr 1fr;gap:.4em;font-size:.92em}.grid19 button{margin:0;min-height:44px}
 html[data-check19="yes"] *{animation:none!important;transition:none!important}
 #art .times18 span{background-size:620% 350%;background-repeat:no-repeat}
-#art #tidy18{background-position:82% 75%!important}
-#art #ward18{background-position:72% 88%!important}
+
+
 #art .times18 b{font-weight:600}
 textarea.fact20{margin:.25em 0 .45em;padding:.35em .6em;line-height:1.28}
 .select22{display:flex;align-items:center;gap:.45em;font-size:.88em;margin:0 0 .7em}
@@ -429,7 +429,7 @@ svg:nth-child(2) .far29{animation-delay:0s}
 
 @media screen{
  main:has(#art:not([hidden])),main:has(#cross:not([hidden])),main:has(#compare:not([hidden])){
- background:linear-gradient(115deg,#231f17,#161c17 60%,#151b16);
+ background:linear-gradient(115deg,#231f17,#161c17 60%,#151b16)!important;
  }
  .enc26:before,.enc26.street26:before,#trail:has(.room):before{content:none!important}
  #village:has(.then17),#village:has(.stop){background:#211e18}
@@ -452,6 +452,21 @@ svg:nth-child(2) .far29{animation-delay:0s}
  main #art.face{width:min(100vw,calc(34dvh - 42px));height:auto;aspect-ratio:1;left:50%;top:40px;transform:translateX(-50%)}
  main #art.detail,main #art.case18{width:min(98vw,calc((34dvh - 40px)*16/9));height:auto;left:50%;top:40px;transform:translateX(-50%);aspect-ratio:16/9}
  main:has(#art:not([hidden])) article{margin-top:35dvh}
+}
+
+@media screen and (max-aspect-ratio:1/1){
+ main:has(#art:not([hidden])),main:has(#cross:not([hidden])),main:has(#compare:not([hidden])){
+ display:grid;grid-template-columns:100%;grid-template-rows:35dvh minmax(0,1fr);
+ align-items:start;justify-items:center;justify-content:center;align-content:stretch;
+ padding:0 2vw 1dvh!important;
+ }
+ main:has(#art:not([hidden])) article,main:has(#cross:not([hidden])) article,main:has(#compare:not([hidden])) article{
+ grid-row:2;grid-column:1;align-self:start;justify-self:center;margin:0!important;
+ width:94vw;max-width:100%;
+ }
+ #compare{top:40px;width:min(94vw,calc((34dvh - 82px)*16/9));}
+ #compare .bar{margin-top:0;}
+ #cross{top:40px}
 }
 </style><audio id="steps23" preload="none"></audio><audio id="fareAudio" preload="none" src="james.mp3"></audio><section id="cinema" aria-label="Openingsfilm"><video id="james" playsinline preload="none" aria-label="Vogelvlucht en de begroeting van James, met Nederlandse ondertitels" poster="../test-v31/poster.webp" src="opening.mp4"></video><div id="filmCover"><small>Zuid-Limburg</small><h1>Vier verhalen, één dorp</h1><p id="movieHint">22 seconden · Engels gesproken · Nederlands ondertiteld</p><button id="startMovie" onclick="playFilm()">▶　Start de film met geluid</button><button onclick="finishFilm()">Direct naar de les</button></div><div id="movieTools" hidden><button id="playFilm" onclick="moviePause()">Pauze</button><button id="soundFilm" onclick="movieMute()">Demp</button><button onclick="finishFilm()">Overslaan</button></div></section><nav id="fx" aria-label="Sfeer"><button id="amb" onclick="toggleAmbience()" aria-label="Omgevingsgeluid">Geluid uit</button><button id="motion" onclick="changeMotion()" aria-label="Beweging">Beweging</button><button id="wide25" hidden onclick="toggleScreen25()">Volledig scherm</button><span id="fxmsg" role="status"></span></nav><section id="village" aria-live="polite" hidden></section><div id="paper"></div><section id="trail" hidden aria-live="polite"></section><main><section hidden id="cross" aria-label="De vier aanwijzingen"></section><div id="compare" hidden></div><div id="art" role="img" hidden></div><article aria-live="polite"></article></main>
 <script>
@@ -912,8 +927,8 @@ function investigate18(j,n){
   v.setAttribute('aria-label','Bedachte brief van James op de schoolbank. Kies een slotzin.')
  }else{
   v.innerHTML='<div class="times18"><span id="tidy18"><b>Stoelen</b></span><span id="ward18"><b>Veldbedden</b></span></div>'
-  v.style.backgroundImage='none';for(const [id,p] of [['#tidy18','67% 26%'],['#ward18','49% 73%']]){
-   const panel=v.querySelector(id);panel.style.backgroundImage='url('+tile31(31,3)+')';panel.style.backgroundPosition=p;panel.style.backgroundSize='360% 200%'
+  v.style.backgroundImage='none';for(const [id,p] of [['#tidy18','61% 24%'],['#ward18','46% 88%']]){
+   const panel=v.querySelector(id);panel.style.backgroundImage='url('+tile31(31,3)+')';panel.style.backgroundPosition=p;panel.style.backgroundSize='400% 200%'
   }
   v.setAttribute('aria-label','Twee details van dezelfde geschilderde zaal. Links opgestapelde stoelen, rechts veldbedden.')
  }
@@ -1297,7 +1312,7 @@ function atmosphere(next,walk=false){if(checking19)return;
  document.documentElement.setAttribute('data-place',zone)
  if(walk)footfall()
 }
-function glint(node){if(checking19)return;
+function glint(node){if(checking19||node?.id==='art')return;
  if(!animated||!node||!node.animate)return
  node.animate([{opacity:.7},{opacity:1}],{duration:185,easing:'ease-out'})
 }
