@@ -6,7 +6,7 @@
 
 Niet vier afzonderlijke minigames, maar één doorlopende ontdekkingstocht waarin het kind een dorp in stapt. De leerling kan bij één van de vier personages beginnen. Een ontmoeting leidt vervolgens via een plaats, vraag of aanwijzing naar iemand anders. Dezelfde speelsessie, dezelfde voortgang, geen opnieuw starten vanaf een keuzemenu. Het perspectief wisselt wanneer de ontmoeting daar aanleiding toe geeft. De geschiedenis zelf verandert niet; de volgorde, beleving, informatie en interpretatie die het kind tegenkomt wel.
 
-V37 bevat al routes van 11, 12, 12 en 10 unieke platen (volgens de ingebouwde controle); die zijn de basis, niet het einddoel. Laat iedere leerling minstens twee personages ontmoeten en meerdere betekenisvolle scènes beleven voor de groepsuitwisseling. Streef naar een langere ervaring met onderscheidende ontdekkingen in plaats van alleen meer tekst of meer klikken.
+V37 bevat al routes van 11, 12, 12 en 10 unieke platen (volgens de ingebouwde controle); die zijn de basis, niet het einddoel. Laat de leerling meerdere personages ontmoeten als gevolg van zijn route, maar nooit alle afzonderlijke verhaallijnen verplicht uitspelen. De informatie blijft bewust onvolledig. Streef naar een langere ervaring met onderscheidende ontdekkingen in plaats van alleen meer tekst of meer klikken.
 
 ## Voorbeeldscène: bij de schoolwoning
 
@@ -43,7 +43,15 @@ Elke routekeuze heeft een eigen scène-ID, eigen plaat en eigen informatie-ID; s
 - open vragen en vrijgekomen ontmoetingen;
 - gekozen volgorde van de hoofdstukken.
 
-Een latere ontmoeting reageert daarop. Het systeem kan een vervolg openzetten, een terugblik aanbieden of een vraag aanpassen. Oude keuzes blijven geldig als een leerling van perspectief wisselt. Geen verplicht antwoord waarmee een kind vastloopt; onzekere antwoorden leiden tot een aanvullende observatie of gesprek, niet naar een foutscherm. Alleen de werkelijke historische feiten zijn onveranderlijk. Geef bij de gezamenlijke reconstructie ook gelegenheid wezenlijke ontbrekende informatie te horen van klasgenoten.
+Een latere ontmoeting reageert daarop. Het systeem kan een vervolg openzetten, een terugblik aanbieden of een vraag aanpassen. Oude keuzes blijven geldig als een leerling van perspectief wisselt. Geen verplicht antwoord waarmee een kind vastloopt; onzekere antwoorden leiden tot een aanvullende observatie of gesprek, niet naar een foutscherm. Alleen de werkelijke historische feiten zijn onveranderlijk. De leerling kan ontbrekende informatie niet ophalen door na afloop de andere routes uit te spelen. Die wordt uitsluitend in de gezamenlijke reconstructie aangevuld door klasgenoten.
+
+## Eén speelronde per leerling of groep
+
+- Een afgeronde individuele reis eindigt met een overzicht van uitsluitend de eigen aanwijzingen, plus open vragen; nooit een menu om de overige drie verhaallijnen alsnog uit te spelen.
+- De voortgang houdt ook een afgeronde status bij. Verversen of later hervatten binnen dezelfde lessessie toont het einde, niet de routekeuze. Afgeronde sessies mogen niet per ongeluk worden gewist doordat een leerling terug navigeert.
+- Geen knop “opnieuw spelen” of opdracht om alle personages af te vinken. Alleen de leerkracht mag bewust een nieuwe lessessie starten (bijvoorbeeld voor een volgende klas); dit is een ontwerpbesluit, geen permanente technische blokkade op een ander apparaat.
+- Het ontbrekende deel is juist het didactische doel: leerlingen brengen hun verschillende waarnemingen samen, vergelijken hun informatie, vragen elkaar wat zij hebben ontdekt en vormen gezamenlijk een vollediger historisch beeld.
+- De eindvragen vragen om het bewijs van een klasgenoot, niet om opnieuw te spelen. Geen kunstmatige score voor het vinden van alles in één reis.
 
 ## Beeldregie, bronnen en kwaliteit
 
@@ -61,3 +69,4 @@ Een latere ontmoeting reageert daarop. Het systeem kan een vervolg openzetten, e
 4. Controleer dat de hand-off geen beginmenu, reset, herhaling of verloren voortgang veroorzaakt.
 5. Controleer latere verhaallussen en sessieherstel, foutloze navigatie, passende teksten en onderscheidende platen op 1920×1080 en 3840×2160.
 6. Laat leerlingen met verschillende routes hun bevindingen samenbrengen: de docu eindigt als één gedeelde reconstructie.
+7. Controleer dat een afgeronde lessessie na verversen, terugnavigeren en hervatten niet terugkeert naar het startmenu. Alleen een bewuste leerkrachtreset opent een nieuwe lessessie.
