@@ -5,13 +5,14 @@ const KEY='mesch1944-v38-journey';
 const roots=['a-intro','b-intro','c-intro','d-intro'];
 const opening='../test-v37/o-vogelvlucht.webp', street='../test-v37/o-dorpsstraat.webp';
 const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margraten_in_september_1944.pdf';
-let state={version:1,phase:'film',start:null,scene:null,visited:[],choices:[],clues:[],people:[],finished:false,groupNote:''};
+let state=fresh();
 let storageOK=true, reading=false, plateSeq=0, focusPlate=false, inModal=false, previousFocus=null, soundContext;
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fresh(){return {version:1,phase:'film',start:null,scene:null,visited:[],choices:[],clues:[],people:[],finished:false,groupNote:''}}
+function fresh(entryRole=null){return {version:1,phase:'film',entryRole,start:null,scene:null,visited:[],choices:[],clues:[],people:[],finished:false,groupNote:''}}
+function entryRole(){if(!Number.isInteger(state.entryRole)||state.entryRole<0||state.entryRole>=roots.length)state.entryRole=Math.floor(Math.random()*roots.length);return state.entryRole;}
 function validate(s){
- if(!s||s.version!==1||!['film','choose','scene','end'].includes(s.phase)||!Array.isArray(s.visited)||!Array.isArray(s.choices)||!Array.isArray(s.clues)||!Array.isArray(s.people))return false;
- if(s.phase==='film'||s.phase==='choose')return s.start===null&&!s.visited.length&&!s.finished;
+ if(!s||s.version!==1||!['film','choose','arrival','scene','end'].includes(s.phase)||!Array.isArray(s.visited)||!Array.isArray(s.choices)||!Array.isArray(s.clues)||!Array.isArray(s.people))return false;
+ if(s.phase==='film'||s.phase==='choose'||s.phase==='arrival')return s.start===null&&!s.visited.length&&!s.finished;
  if(!Number.isInteger(s.start)||!roots[s.start]||s.visited[0]!==roots[s.start])return false;
  let id=roots[s.start],clues=[],people=[],visited=[];
  for(const choice of s.choices){
@@ -44,9 +45,10 @@ function fit(){
  for(let i=0;i<15&&p.scrollHeight>p.clientHeight+1;i++)p.style.fontSize=(base*(1-(i+1)*.025))+'px';
 }
 function chooseRole(n){
- if(state.phase!=='choose'||state.finished||!roots[n])return;
+ if(!['arrival','choose'].includes(state.phase)||state.finished||!roots[n])return;
  state.start=n;state.phase='scene';state.scene=roots[n];state.visited=[roots[n]];state.people=[n];state.choices=[];state.clues=[];save();render(true);
 }
+function enterVillage(){if(!['arrival','choose'].includes(state.phase)||state.finished)return;chooseRole(entryRole())}
 function advance(idx){
  if(state.phase!=='scene'||state.finished)return;
  const s=SCENES[state.scene],o=s.options[idx];if(!o)return;
@@ -70,18 +72,18 @@ function panelContent(k,title,body,dialogue=false){
 function resetPlateView(){focusPlate=false;$('frame').classList.remove('focusPlate');$('view').textContent='Bekijk plaat';}
 function render(focus=false){
  stopReading();resetPlateView();
- const film=state.phase==='film';$('cinema').hidden=!film;$('toolbar').hidden=film;$('panel').hidden=film;$('legend').hidden=film;$('counter').hidden=film||state.phase==='choose';
+ const film=state.phase==='film',arrival=['arrival','choose'].includes(state.phase);$('cinema').hidden=!film;$('toolbar').hidden=film;$('panel').hidden=film||arrival;$('arrival').hidden=!arrival;$('legend').hidden=film;$('counter').hidden=film||arrival;
  if(film){setPlate(opening,'Verbeelde vogelvlucht boven Mesch');$('cover').hidden=false;$('film').hidden=true;$('filmTools').hidden=true;return}
  $('film').pause();$('film').hidden=true;
- $('view').hidden=state.phase==='choose';$('listen').hidden=false;
+ $('view').hidden=arrival;$('listen').hidden=arrival;
  const p=$('panel'); p.className='panel';
  $('counter').innerHTML='';$('legend').textContent='Historische reconstructie · geen archieffoto';
- if(state.phase==='choose'){
+ if(arrival){
+  state.phase='arrival';entryRole();save();
   setPlate(street,'Verbeelde dorpsstraat van Mesch');
-  p.classList.add('startpanel');
-  p.innerHTML='<span class="eyebrow">Mesch, 1944</span><h1 tabindex="-1">Wie ontmoet jij?</h1><p>Kies één beginpunt. Onderweg ontmoet je ook iemand anders. Je klasgenoten ontdekken andere delen.</p><div class="rolegrid"></div>';
-  const grid=p.querySelector('.rolegrid');
-  ROLES.forEach((role,i)=>{const b=document.createElement('button');b.className='role';b.innerHTML='<img alt="" src="'+escapeHtml(role.image)+'"><div>'+escapeHtml(role.name)+'<small>'+escapeHtml(role.where)+'</small></div>';b.onclick=()=>chooseRole(i);grid.append(b)});
+  p.innerHTML='';
+  if(focus)$('walkIn').focus({preventScroll:true});
+  return;
  }else if(state.phase==='scene'){
   const s=SCENES[state.scene],role=ROLES[s.role];
   setPlate(s.image,s.title);
@@ -116,7 +118,7 @@ function playSteps(){
   [0,.48,1.05].forEach((delay,i)=>{const osc=soundContext.createOscillator(),gain=soundContext.createGain();osc.type='triangle';osc.frequency.setValueAtTime(82+i*9,now+delay);osc.frequency.exponentialRampToValueAtTime(35,now+delay+.12);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.22,now+delay+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.17);osc.connect(gain);gain.connect(soundContext.destination);osc.start(now+delay);osc.stop(now+delay+.19)})
  }catch{$('status').textContent='Geluid is niet beschikbaar.'}
 }
-function finishFilm(){if(state.phase!=='film')return;$('film').pause();state.phase='choose';save();render(true)}
+function finishFilm(){if(state.phase!=='film')return;$('film').pause();state.phase='arrival';entryRole();save();render(true)}
 function startFilm(){
  if(state.phase!=='film')return; const film=$('film');$('cover').hidden=true;film.hidden=false;$('filmTools').hidden=false;film.muted=false;film.play().catch(filmError);
 }
@@ -137,8 +139,9 @@ function teacher(){
 }
 function confirmReset(){
  $('modal').innerHTML='<h2 id="modalTitle">Nieuwe lessessie?</h2><p>De huidige ontdekkingen en de groepsnotitie worden gewist. Gebruik dit alleen voor een nieuwe leerling of groep.</p><label><input id="resetCheck" type="checkbox"> Ik ben de leerkracht en wil deze lessessie wissen.</label>';
- const reset=addButton('Wis voortgang en start opnieuw',()=>{if(!$('resetCheck').checked)return;try{localStorage.removeItem(KEY)}catch{}state=fresh();save();closeModal();render(true)},true);reset.disabled=true;$('modal').append(reset,addButton('Annuleren',teacher));$('resetCheck').onchange=()=>{reset.disabled=!$('resetCheck').checked};$('resetCheck').focus();
+ const reset=addButton('Wis voortgang en start opnieuw',()=>{if(!$('resetCheck').checked)return;try{localStorage.removeItem(KEY)}catch{}state=fresh(((state.start??state.entryRole??Math.floor(Math.random()*roots.length))+1)%roots.length);save();closeModal();render(true)},true);reset.disabled=true;$('modal').append(reset,addButton('Annuleren',teacher));$('resetCheck').onchange=()=>{reset.disabled=!$('resetCheck').checked};$('resetCheck').focus();
 }
+$('walkIn').onclick=enterVillage;
 $('listen').onclick=readScene;
 $('view').onclick=()=>{focusPlate=!focusPlate;$('frame').classList.toggle('focusPlate',focusPlate);$('view').textContent=focusPlate?'Terug naar het verhaal':'Bekijk plaat'};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='Volledig scherm is niet beschikbaar.'}};

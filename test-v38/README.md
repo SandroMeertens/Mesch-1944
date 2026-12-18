@@ -2,7 +2,7 @@
 
 Deze aparte versie laat V37 en de bestaande lesgame ongewijzigd.
 
-- Vier startpersonen, een doorlopende route van dertien afzonderlijke verhaalplaten per reis, twee perspectieven en drie eigen aanwijzingen.
+- Geen personagekeuzescherm: na de film sta je in de dorpsstraat. Eén loopknop in de plaat brengt je automatisch bij de eerste ontmoeting. Nieuwe browserprofielen krijgen een willekeurige eerste route; na een bewuste leerkrachtreset wisselt de route. Een doorlopende route van dertien afzonderlijke verhaalplaten per reis, twee perspectieven en drie eigen aanwijzingen.
 - 68 scène-ID's, 32 mogelijke doorklikpaden (inclusief antwoordvarianten). Iedere reis heeft dertien unieke beeldbestanden.
 - De koppeling A↔C of B↔D volgt de bestaande historische thema's; perspectiefwissels gebruiken de eerder gevonden aanwijzing. Een terugblik is expliciet gemarkeerd.
 - Eén afgeronde reis per browserprofiel (localStorage); geen knop om een andere route te spelen. De leerkrachtreset vraagt een bewuste bevestiging maar is geen beveiligde authenticatie.
