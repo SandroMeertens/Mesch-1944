@@ -1,0 +1,774 @@
+[
+  {
+    "file": "../test-v31/plaat-34.webp",
+    "source": "plaat-12074029.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1222974,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-5.webp",
+    "source": "plaat-14809494.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 472674,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-1.webp",
+    "source": "plaat-15100962.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 912580,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-3.webp",
+    "source": "plaat-15649574.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 879242,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-6.webp",
+    "source": "plaat-16192990.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1115246,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-9.webp",
+    "source": "plaat-16878378.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1192714,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-10.webp",
+    "source": "plaat-17590931.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 989890,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-11.webp",
+    "source": "plaat-18200108.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 782124,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-12.webp",
+    "source": "plaat-18673977.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1074870,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-14.webp",
+    "source": "plaat-19335242.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 996818,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-21.webp",
+    "source": "plaat-19946331.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1104812,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-22.webp",
+    "source": "plaat-20622200.webp",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 791942,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-32-0.webp",
+    "source": "plaat-13995083.webp",
+    "original_width": 836,
+    "original_height": 470,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 491198,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-32-1.webp",
+    "source": "plaat-13995083.webp",
+    "original_width": 836,
+    "original_height": 470,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 505496,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-32-2.webp",
+    "source": "plaat-13995083.webp",
+    "original_width": 836,
+    "original_height": 471,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 585508,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-32-3.webp",
+    "source": "plaat-13995083.webp",
+    "original_width": 836,
+    "original_height": 471,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 501438,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-33-0.webp",
+    "source": "plaat-13009308.webp",
+    "original_width": 836,
+    "original_height": 470,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 605662,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-33-1.webp",
+    "source": "plaat-13009308.webp",
+    "original_width": 836,
+    "original_height": 470,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 629408,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-33-2.webp",
+    "source": "plaat-13009308.webp",
+    "original_width": 836,
+    "original_height": 471,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 435170,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-33-3.webp",
+    "source": "plaat-13009308.webp",
+    "original_width": 836,
+    "original_height": 471,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 580910,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-31-0.webp",
+    "source": "scene0.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 577242,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-0-0.webp",
+    "source": "source0.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 390158,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-0-1.webp",
+    "source": "source0.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 394378,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-31-1.webp",
+    "source": "scene1.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 775908,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-1-0.webp",
+    "source": "source1.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 509158,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-1-1.webp",
+    "source": "source1.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 505594,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-31-2.webp",
+    "source": "scene2.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 726174,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-2-0.webp",
+    "source": "source2.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 431998,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-2-1.webp",
+    "source": "source2.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 417596,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/plaat-31-3.webp",
+    "source": "scene3.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 706596,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-3-0.webp",
+    "source": "source3.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 509560,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/portret-3-1.webp",
+    "source": "source3.png",
+    "original_width": 887,
+    "original_height": 887,
+    "width": 2160,
+    "height": 2160,
+    "bytes": 497720,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/straat.webp",
+    "source": "source4.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1328632,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/nu.webp",
+    "source": "nu.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1330638,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v31/poster.webp",
+    "source": "poster.jpg",
+    "original_width": 1280,
+    "original_height": 720,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 362244,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-0-0.webp",
+    "source": "scene-0-0.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 841404,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-0-1.webp",
+    "source": "scene-0-1.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 770462,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-1-0.webp",
+    "source": "scene-1-0.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 849148,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-1-1.webp",
+    "source": "scene-1-1.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 819494,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-2-0.webp",
+    "source": "scene-2-0.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1017796,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-2-1.webp",
+    "source": "scene-2-1.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1017942,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-3-0.webp",
+    "source": "scene-3-0.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1057842,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v32/gesprek-3-1.webp",
+    "source": "scene-3-1.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 986172,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v34/route-0.webp",
+    "source": "reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 826056,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v34/route-1.webp",
+    "source": "reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 961508,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v34/route-2.webp",
+    "source": "reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 993926,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v34/route-3.webp",
+    "source": "reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 968956,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v35/kelder.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 512332,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v35/handdruk.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 920412,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v35/brief.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 576948,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v35/nacht.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 554630,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v35/cafe.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 956664,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/a-deken.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 427138,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/a-kier.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 546896,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/a-nacht.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 601854,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/b-verband.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 737476,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/b-schaar.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 793906,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/b-schrobben.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 799042,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/b-kopje.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 631154,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/c-kaars.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 518928,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/c-briefdicht.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 471044,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/d-stoelen.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 641576,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/d-zorg.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 506330,
+    "upscaled": true
+  },
+  {
+    "file": "../test-v36/d-kast.webp",
+    "source": "verbeelde reconstructie",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 785326,
+    "upscaled": true
+  },
+  {
+    "file": "o-vogelvlucht.webp",
+    "source": "exec-3124f37b-2b9d-4143-a92d-b0d7ca04ddff.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 991896,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "o-dorpsstraat.webp",
+    "source": "exec-ef03b1cd-e856-4b90-9c43-382c0737286b.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 1161856,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "a-raam.webp",
+    "source": "exec-5fbcfcb0-8b0b-429c-95cf-da113461c1a3.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 554736,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "b-ruimte.webp",
+    "source": "exec-4ae6002a-eb9e-47f5-b31a-9813a0b5e23f.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 657296,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "a-buiten.webp",
+    "source": "exec-6534a72c-f98b-49c8-9489-9f9850231b61.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 814090,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "b-deuropen.webp",
+    "source": "exec-ceb16fc1-4431-44de-a43a-5c72a30f883b.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 600548,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "c-dorp.webp",
+    "source": "exec-b8a3aba4-94b7-418c-b69c-2671c092ea7c.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 771166,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "c-boomgaard.webp",
+    "source": "exec-baa60eaa-bbd1-42ad-9f92-f254a2e9a178.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 809260,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "a-avondraam.webp",
+    "source": "exec-eac7d024-4a1d-40a3-a076-d2cf78ef8a5d.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 500960,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "b-herstel.webp",
+    "source": "exec-bc464bed-7032-4859-af0c-78950e31079d.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 583528,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "a-trap.webp",
+    "source": "exec-314b4853-6145-4284-b4fb-0b263df3b475.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 541986,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  },
+  {
+    "file": "c-meester.webp",
+    "source": "exec-b16c5319-3fe3-4e85-ad93-f21633676c74.png",
+    "original_width": 1672,
+    "original_height": 941,
+    "width": 3840,
+    "height": 2160,
+    "bytes": 855836,
+    "upscaled": true,
+    "type": "historische reconstructie"
+  }
+]
