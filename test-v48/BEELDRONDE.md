@@ -1,0 +1,5 @@
+# Mesch 1944 — beeldronde V48
+
+V48 verbetert vier veelgebruikte binnenplaten: schoolwoning bij het raam, schoolwoning bij de trap, familie onder de deken in de kelder en cafézaal na het vertrek. De herkenbare fictieve personages zijn in de nieuwe schilderijen gekoppeld aan hun portretvarianten. De trap toont nu een smalle lichtstreep bij een vrijwel gesloten deur, in plaats van een open zicht naar buiten. De cafébewoonster heeft een uitnodigend gebaar en de tafel met onderzoeksmateriaal blijft een herkenbaar element. De aanklikbare elementen zijn gecontroleerd op hun nieuwe posities. Interieurindeling, voorwerpen, personen en gebaren zijn illustratieve reconstructies en niet als exacte details uit 1944 bewezen. Het historische gebruik van Café Van Hoven als tijdelijk ziekenhuis blijft in de game als brongegeven apart herkenbaar.
+
+24 schilderijen in het beeldatelier, 21 toegepast in spelscènes. Vier perspectieven, 92 scènes en 64 speelroutes blijven behouden. V47 blijft afzonderlijk beschikbaar.
