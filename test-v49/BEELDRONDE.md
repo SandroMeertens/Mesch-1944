@@ -1,0 +1,5 @@
+# Mesch 1944 — beeldronde V49
+
+Op verzoek van de gebruiker: natuurlijke houding en variatie, niet steeds een uitgestoken open hand. Acht bestaande illustraties zijn herzien: schoolwoning, café-ingang, cafézaal, James aan tafel, meester bij de heg, Duitse soldaat (reactie), oudere dorpsbewoner en jongen. Handen rusten, houden een voorwerp vast of blijven ontspannen dichtbij het lichaam. De expressie komt uit de blik, houding en onderlinge interactie. In vier scènes zijn de beschrijvingen van wenken of wijzen minimaal aangepast aan het beeld. Functioneel passende gebaren (een handdruk of naar een raam wijzen) blijven behouden.
+
+De vier perspectieven en 92 scènes, 64 speelroutes en alle keuzes en aanwijzingen zijn onveranderd; er worden 24 schilderijen in het atelier getoond. De twee aangepaste extra portretten blijven samen met het overige extra portret buiten het spel. De voorgestelde interieurs en individuele ontmoetingen, gezichten en gebaren blijven artistieke reconstructies. V48 blijft afzonderlijk beschikbaar.
