@@ -1,0 +1,5 @@
+# Mesch 1944 — beeldronde V47
+
+Vier nieuwe schilderijen, in de bestaande ruwe olieverfstijl: schoolwoning met meisje nabij de begrenzing van het terrein (geen onbewezen grote deur in de puntgevel), Café Van Hoven met uitnodiging aan de ingang, een verbeelde ontmoeting tussen de meester en James bij de heg, en James die tijdens een gesprek naar de tafel gebaart. De schoolgevel is gebaseerd op de bouwmassa, kleine ronde opening in de linkerpuntgevel en vier bovenramen in de interne referentiekaart. De exacte toestand en ingangen in 1944, gezichten, gebaren en interieurs zijn niet bewezen. De archieffoto's zelf worden niet gepubliceerd. De eerste scène verwijst nu naar het meisje in plaats van naar een specifieke deur; het keuzeverloop blijft gelijk. De eerdere versie blijft apart beschikbaar.
+
+20 vernieuwde illustraties in het beeldatelier: 10 verhaalplaten, 7 actieve gesprekvarianten, 3 aanvullende portretten. De vier perspectieven, 92 scènes en 64 speelroutes blijven behouden. De nieuwe afbeeldingen zijn WebP-bestanden.
