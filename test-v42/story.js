@@ -1589,7 +1589,7 @@ const SCENES = {
   "ac-talk-reactie-2": {
     "id": "ac-talk-reactie-2",
     "role": 2,
-    "image": "../test-v32/gesprek-2-1.webp",
+    "image": "../test-v37/c-meester.webp",
     "title": "James",
     "body": "‘Something to share?’ James wijst naar de tafel. ‘Kijk eens naar wat mensen elkaar kunnen geven, ook zonder veel woorden.’",
     "options": [
@@ -1620,7 +1620,7 @@ const SCENES = {
   "ca-talk-reactie-2": {
     "id": "ca-talk-reactie-2",
     "role": 0,
-    "image": "../test-v32/gesprek-0-1.webp",
+    "image": "../test-v37/a-raam.webp",
     "title": "Het meisje",
     "body": "‘Kom naast me staan. Door het raam kun je een stukje straat zien. Zou je ook meteen weten wat die mensen denken?’",
     "options": [
@@ -1635,7 +1635,7 @@ const SCENES = {
   "bd-talk-reactie-1": {
     "id": "bd-talk-reactie-1",
     "role": 3,
-    "image": "../test-v32/gesprek-3-1.webp",
+    "image": "../test-v34/route-3.webp",
     "title": "De cafézaal",
     "body": "De terugblik toont een verbeelde zorgplek. Een tijdelijk ziekenhuis in een café is historisch beschreven; de schildering vult de inrichting in.",
     "options": [
@@ -1651,7 +1651,7 @@ const SCENES = {
   "bd-talk-reactie-2": {
     "id": "bd-talk-reactie-2",
     "role": 3,
-    "image": "../test-v32/gesprek-3-1.webp",
+    "image": "../test-v35/cafe.webp",
     "title": "De cafézaal",
     "body": "De terugblik toont hoe een gebouw een andere functie kan krijgen. Vergelijk het gewone servies met de verbeelde zorgplek.",
     "options": [
@@ -1682,7 +1682,7 @@ const SCENES = {
   "db-talk-reactie-2": {
     "id": "db-talk-reactie-2",
     "role": 1,
-    "image": "../test-v32/gesprek-1-1.webp",
+    "image": "../test-v37/b-deuropen.webp",
     "title": "De cafébewoonster",
     "body": "‘Kijk naar de stoelen en de tafel. Een zaal is pas weer een café als er mensen terechtkunnen. Help je me kijken?’",
     "options": [
