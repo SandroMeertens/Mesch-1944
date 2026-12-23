@@ -338,7 +338,7 @@ function render(focus=false){
   p.classList.add('endpanel');
   plateReady=setPlate(opening,'Verbeelde vogelvlucht van Mesch');
   const role=ROLES[state.start];
-  p.innerHTML='<span class="eyebrow">Mijn logboek · Reis afgerond</span><h2 tabindex="-1">Jij hebt een deel van het verhaal</h2><p class="endsub">Jouw onderzoek: '+escapeHtml(role.theme)+'. Neem deze drie aanwijzingen mee naar je groep.</p><p class="encounters">Ontmoetingen: '+state.people.map(n=>escapeHtml(ROLES[n].name)).join(' · ')+'</p><div class="evidence"></div><p class="question">'+escapeHtml(role.question)+'</p><p class="endsub">Vraag voor je groep: '+escapeHtml(peerQuestion(state.clues))+'</p><div class="choices"></div>';
+  p.innerHTML='<h2 tabindex="-1">Jouw drie aanwijzingen</h2><p class="endsub">'+escapeHtml(role.theme)+' · '+state.people.map(n=>escapeHtml(ROLES[n].name)).join(' en ')+'</p><div class="evidence"></div><div class="choices"></div>';
   const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+'</small>'+escapeHtml(c.text);evidence.append(el)});
   p.querySelector('.choices').append(addButton('Samen reconstrueren',()=>group(),true),addButton('Mijn logboek',()=>showLogbook()));
   $('counter').innerHTML='<span>✓ Reis afgerond</span>';
@@ -468,9 +468,9 @@ function muteDocumentary(){
  if('speechSynthesis' in window){speechSynthesis.cancel();if(!docMuted&&!docPaused&&docShot>=0)speakDocumentary(DOC_SHOTS[docShot].text)}
 }
 function modal(title,html){
- if(!inModal)previousFocus=document.activeElement;inModal=true;quiet();stopReading();$('overlay').hidden=false;$('modal').innerHTML='<button class="tool" id="modalClose">Sluiten ×</button><h2 id="modalTitle">'+escapeHtml(title)+'</h2>'+html;$('modalClose').onclick=closeModal;$('modalClose').focus();
+ if(!inModal)previousFocus=document.activeElement;for(const e of $('frame').children)if(e.id!=='overlay'&&e.id!=='status')e.inert=true;inModal=true;quiet();stopReading();$('overlay').hidden=false;$('modal').innerHTML='<button class="tool" id="modalClose">Sluiten ×</button><h2 id="modalTitle">'+escapeHtml(title)+'</h2>'+html;$('modalClose').onclick=closeModal;$('modalClose').focus();
 }
-function closeModal(){$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
+function closeModal(){for(const e of $('frame').children)e.inert=false;$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
 function showSource(src){
  modal(src.title,'<p class="eyebrow">Bronnotitie · geen scan</p><p>'+escapeHtml(src.text)+'</p><p class="warning">'+escapeHtml(src.ref)+'</p>'+(src.link?'<p><a href="'+SOURCE+'" target="_blank" rel="noopener">Open de oorspronkelijke publicatie ↗</a></p>':''));
 }
@@ -486,7 +486,7 @@ function showLogbook(page=0){
   const [sid,n]=notes[tab-1],q=thinkQuestion(SCENES[sid],state.choices);
   body='<p><strong>'+escapeHtml(q.q.split(' Vergelijk daarna')[0])+'</strong></p><small>Mijn uitleg</small><p>'+escapeHtml(state.drafts[sid]?.trim()||'Mondeling toegelicht')+'</p><small>Mijn keuze</small><p>'+escapeHtml(q.a[n])+'</p><p>'+escapeHtml(q.f[n])+'</p>';
  }else if(pages[tab]==='Onderweg')body=observations.map(f=>'<p><strong>'+escapeHtml(f.detail)+'</strong><br>'+escapeHtml(f.label)+' '+escapeHtml(f.note||'')+(f.proof?'<br><small>'+escapeHtml(state.clues[f.proof].text)+'</small>':'')+'</p>').join('');
- else body='<p>'+escapeHtml(state.clues[state.ownClue]?.text||'Kies een aanwijzing bij Samen reconstrueren.')+'</p><p>'+escapeHtml(state.ownNote||'')+'</p>';
+ else body='<p>'+escapeHtml(state.clues[state.ownClue]?.text||'Kies een aanwijzing bij Samen reconstrueren.')+'</p><p>'+escapeHtml(state.ownNote||'')+'</p>'+(state.peer?'<p>Klasgenoot — '+escapeHtml(state.peer)+'</p><p>Samen — '+escapeHtml(state.team[2]||'')+'</p>':'');
  modal('Mijn logboek','<nav id="tabs" aria-label="Logboek"></nav><div class="evidence">'+body+'</div>');
  pages.forEach((v,i)=>{const t=addButton(v,()=>showLogbook(i));t.className='tool';t.setAttribute('aria-pressed',String(i===tab));$('tabs').append(t)});
  if(state.finished)$('modal').append(addButton('Samen reconstrueren',()=>group(),true));
@@ -494,13 +494,37 @@ function showLogbook(page=0){
 }
 function group(i=0){
  if(!state.finished)return;
- const prompts=[END_TASKS[state.start],'Wat gebeurde er in Mesch? Zet twee gebeurtenissen in volgorde.','Wie beleefde die dag anders? Beschrijf het verschil.','Welke twee aanwijzingen uit verschillende routes steunen jullie uitleg?','Wat blijft onzeker? Welke vraag zou je nog willen stellen?'];
- modal(i?'Samen reconstrueren · '+i+' van 4':'Mijn ontdekking','<p>'+escapeHtml(prompts[i])+'</p><div id="cards"></div><textarea maxlength="500" rows="3" aria-label="Uitleg" placeholder="Bespreek het samen of schrijf het hier op."></textarea>');
- const m=$('modal'),t=m.querySelector('textarea');t.value=i?state.team[i-1]||'':state.ownNote;
- if(i===3)t.placeholder='Mijn klasgenoot ontdekte … Samen weten we nu …';t.oninput=()=>{t.setCustomValidity('');if(i)state.team[i-1]=t.value;else state.ownNote=t.value;save()};
- if(!i)state.clues.forEach((c,n)=>{const b=addButton(c.text,()=>{state.ownClue=n;save();group(0)},state.ownClue===n);$('cards').append(b)});
- else {const line=document.createElement('p');line.textContent=i===1?peerQuestion(state.clues):state.clues[state.ownClue]?.text||'';$('cards').append(line);m.append(addButton('Terug',()=>group(i-1)))}
- m.append(addButton(i===4?'Bekijk ons verhaal':'Verder',()=>{if(!i&&state.ownClue===null){$('cards').setAttribute('role','alert');if(!$('chooseOne'))$('cards').insertAdjacentHTML('beforebegin','<p id="chooseOne" role="alert">Kies eerst de aanwijzing die je wilt delen.</p>');return}if(i===3&&!enough(t.value)){t.setCustomValidity('Schrijf op welke aanwijzing een klasgenoot heeft en wat die toevoegt.');t.reportValidity();return}if(i<4)return group(i+1);modal('Ons verhaal',prompts.slice(1).map((q,n)=>'<p><strong>'+escapeHtml(q)+'</strong><br>'+escapeHtml(state.team[n]||'Mondeling bespreken')+'</p>').join(''));$('modal').append(addButton('Aanpassen',()=>group(4)),addButton('Naar mijn logboek',()=>showLogbook(),true))},true));
+ const own=state.clues[state.ownClue]?.text||'';
+ const prompts=[END_TASKS[state.start], 'Wat gebeurde er eerst en wat volgde daarna?', 'Wie beleefde die dag anders? Beschrijf het verschil.', 'Wat ontdekte je klasgenoot op een andere route?', 'Wat kunnen jullie samen verklaren met deze twee aanwijzingen?', 'Wat blijft onzeker? Welke vraag zou je nog willen stellen?'];
+ const key=[-1,0,1,-2,2,3][i];
+ modal(i?'Samen reconstrueren · '+i+' van 5':'Mijn ontdekking','<p id="task"></p><div id="cards"></div><textarea maxlength="500" rows="2" id="entry" aria-labelledby="task"></textarea><div id="actions"></div>');
+ $('task').textContent=prompts[i];
+ const t=$('entry'),cards=$('cards'),actions=$('actions');
+ t.value=(key===-1?state.ownNote:key===-2?state.peer:state.team[key])||'';
+ t.placeholder=['Ik koos deze aanwijzing omdat …','Eerst … Daarna …','Voor de een … Voor de ander …','Mijn klasgenoot ontdekte …','Samen denken we … omdat …','We zouden nog willen weten …'][i];
+ t.oninput=()=>{t.setCustomValidity('');if(key===-1)state.ownNote=t.value;else if(key===-2)state.peer=t.value;else state.team[key]=t.value;save()};
+ function line(label,value){let p=document.createElement('p');p.textContent=label+' — '+value;cards.append(p)}
+ if(!i)state.clues.forEach((c,n)=>{const b=addButton(c.text,()=>{state.ownClue=n;save();group(0);$('entry').focus()},state.ownClue===n);b.setAttribute('aria-pressed',String(n===state.ownClue));cards.append(b)});
+ if(i===1)line('Vraag aan je groep',peerQuestion(state.clues));
+ if(i===2)line('Jouw route',ROLES[state.start].theme);
+ if(i===3||i===4)line('Jij',own);
+ if(i===4)line('Klasgenoot',state.peer);
+ if(i)actions.append(addButton('Terug',()=>group(i-1)));
+ actions.append(addButton(i===5?'Bekijk ons verhaal':'Verder',()=>{
+  if(!i&&!own){$('task').textContent='Kies eerst één van de drie aanwijzingen.';return}
+  if((i===3||i===4)&&!enough(t.value)){t.setCustomValidity('Gebruik minstens vier verschillende woorden.');t.reportValidity();return}
+  if(i<5)return group(i+1);
+  review(0)
+ },true));
+ function review(n){
+  const pages=[['Onze aanwijzingen',own,state.peer],['Onze reconstructie',state.team[0],state.team[1]],['Onze conclusie',state.team[2],state.team[3]]];
+  const labels=[['Jij','Klasgenoot'],['Volgorde','Verschil'],['Samen weten we','Nog open']][n];
+  modal(pages[n][0],'<div id="review"></div><div id="actions"></div>');
+  labels.forEach((l,j)=>{let p=document.createElement('p');p.textContent=l+' — '+(pages[n][j+1]||'Mondeling besproken');$('review').append(p)});
+  $('actions').append(addButton('Aanpassen',()=>group([3,1,4][n])));
+  if(n)$('actions').append(addButton('Terug',()=>review(n-1)));
+  $('actions').append(addButton(n===2?'Mijn logboek':'Verder',()=>n===2?showLogbook():review(n+1),true));
+ }
 }
 function teacher(){
  modal('Voor de leerkracht','<p>De grensoversteek tussen grenspaal 35 en 36 is beschreven door Stichting Eijsdens Verleden. De wandelpaden, de gebaren en de bewoonster zijn verbeeld. Bij station Maastricht werden op 12 september 1944 10,6 zonuren en 0 mm neerslag gemeten, met 5,6 °C als minimum en 18,6 °C als maximum. <a href="https://weerstatistieken.nl/maastricht/1944/september/12" target="_blank" rel="noopener">Bekijk de historische weermetingen (KNMI-gegevens).</a> De precieze lichtval in Mesch is gereconstrueerd. De platen bij de locaties zijn opnieuw geschilderd. Bij portretten en aanwijzingen is de kleurstelling aangepast tijdens het afspelen, met behoud van de oorspronkelijke afbeelding. De schilderingen gebruiken koel zonlicht, gedempte kleuren en droge wegen. Bespreek welke details leerlingen zagen en wat een bron bevestigt. De splitsing en het dilemma bepalen samen welke van vier plekken je later ziet. Laat ieder kind één reis maken. Vorm groepjes met alle vier de thema’s. Laat leerlingen in de dorpsstraat een verschillende bestemming kiezen. Bij het café is ook een terugblik naar de bezetting beschikbaar. Iedere reis telt 24 scènes, vijf onderzoekkeuzes en drie beeldkeuzes. Laat de leerling eerst een verwachting opschrijven en die aan het eind opnieuw beoordelen. Twee keer kiest de leerling de best onderbouwde uitleg en krijgt inhoudelijke feedback (geen cijfer). Laat leerlingen bij de groepsopdracht een eigen aanwijzing kiezen, hun uitleg mondeling of schriftelijk onderbouwen en minstens twee verschillende routes verbinden; de vierde keuze bepaalt de tweede ontmoeting en het verdere onderzoek. Leg de drie aanwijzingen per leerling bij elkaar en beantwoord de gezamenlijke hoofdvraag.</p><p><strong>Hoofdvraag:</strong> '+escapeHtml(MAIN_QUESTION)+'</p><p><strong>Bron:</strong> Stichting Eijsdens Verleden, <em>De bevrijding van Eijsden-Margraten in september 1944</em>, blz. 83–85. <a href="'+SOURCE+'" target="_blank" rel="noopener">Open de publicatie ↗</a></p><p>De schoolgevel is gebaseerd op foto EV 7097; de cafégevel op een latere foto. Alle spelplaten en dialogen zijn reconstructies. De datering van de schoolfoto is niet vastgesteld; de caféfoto is van later. De precieze gevels uit 1944 zijn dus nog niet bewezen. James en het Duitse personage zijn bedacht of samengesteld. Exacte inrichting, looproutes, gevoelens en individuele identiteit zijn niet bewezen. De gesprekken zijn verbeeld; klikbare details dienen als onderzoeksvragen, niet als authentieke bewijsstukken.</p><p class="warning">Alleen voor een volgende lessessie: reset wist de huidige reis en de gezamenlijke notitie op dit apparaat.</p>');

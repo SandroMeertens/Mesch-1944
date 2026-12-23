@@ -12,3 +12,4 @@ Open index.html om te spelen of beeldatelier.html om alle 53 platen te bekijken.
 V64 — James tussen vogelvlucht en titel, eigen uitleg vóór de antwoordkeuze, vier groepsvragen, nieuwe uitsneden en terugblikken. Gebruik Bekijk plaat voor het volledige beeld.
 V64 — Vier nieuwe portretten. Open na afloop Mijn logboek om de antwoorden en de eigen bijdrage terug te lezen. Kies bij de groepsopdracht een aanwijzing.
 V64 — Zoek zelf een detail of vraag een hint. De aanloop en het dilemma bepalen de tussenplaat. Bij de slotvraag kies je één aanwijzing. In groepsstap 3 noteer je wat iemand anders toevoegt.
+De groepsopdracht heeft vijf stappen. Bij stap 3 noteer je de aanwijzing van een klasgenoot, bij stap 4 schrijf je de gezamenlijke conclusie. Beide blijven in Mijn bijdrage staan.
