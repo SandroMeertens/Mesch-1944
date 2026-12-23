@@ -1,0 +1,5 @@
+# Mesch 1944 — beeldronde V50
+
+Deze ronde vernieuwt vijf oudere caféplaten: een gewoon dorpscafé, tijdelijke verzorging, een detail van de verzorgingsvoorwerpen, een overzicht van de tijdelijke zorgzaal, en het herstel van de ruimte. Het café wordt als één herkenbare ruimte verbeeld, met vergelijkbare bar, ramen, houten lambrisering en vloer. Verschillende camerastandpunten en lichaamshoudingen helpen de leerlingen vergelijken. Handen liggen op tafel, houden een kopje of ondersteunen daadwerkelijk een voorwerp; geen herhaalde theatrale gebaren. Het gebruik als tijdelijk ziekenhuis is historisch beschreven, de exacte inrichting, personen, handelingen en zorgvoorwerpen zijn artistieke reconstructies. Geen archiefbeeld wordt gepubliceerd als onbewezen feit.
+
+29 beelden in het atelier, waarvan 26 gekoppeld aan bestaande spelscènes. De vijf nieuwe illustraties vervangen oudere schilderingen in 13 scènes. Vier perspectieven, 92 scènes en 64 speelroutes blijven intact. V49 blijft afzonderlijk beschikbaar.
