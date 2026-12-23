@@ -1,0 +1,60 @@
+/* V60: twee redeneermomenten per reis. De navigatiekeuzes blijven vrij.
+   Iedere vraag heeft drie mogelijke verklaringen, met inhoudelijke feedback.
+   Vragen sluiten aan bij het daadwerkelijk gekozen spoor. */
+const THINK={
+ 'a-verbind-1':[
+  {q:'Je hoorde stappen bij de trap. Een klasgenoot zegt: “Dat moet een soldaat zijn geweest.” Wat kun je op basis van jouw aanwijzing zeggen?',a:['Het geluid past bij iemand die loopt, maar je weet niet wie.','Het geluid bewijst dat er gevaar was.','Omdat je niets zag, heb je helemaal geen aanwijzing.'],best:0,f:['Precies. Je onderscheidt wat je waarneemt van wie je denkt dat er liep.','Stappen kunnen veel oorzaken hebben. Je kunt niet uit het geluid alleen afleiden of het gevaarlijk was.','Ook geluid geeft informatie. Het vertelt alleen niet alles.']},
+  {q:'Je zag een stukje straat vanuit het raam. Een klasgenoot keek ergens anders en vertelt iets anders. Hoe kunnen jullie allebei gelijk hebben?',a:['Dat kan alleen als een van jullie zich vergist in het tijdstip.','Jullie zien vanuit verschillende plekken elk een ander deel van het dorp.','Wie het dichtst bij het raam staat, weet het hele verhaal.'],best:1,f:['Dat is mogelijk, maar een ander gezichtspunt is ook een verklaring.','Goed. Je combineert twee gezichtspunten zonder te doen alsof één persoon alles kon zien.','Dichtbij staan helpt soms, maar ook dan blijft een deel buiten beeld.']}
+ ],
+ 'a-verbind-3':[
+  {q:'Het gezin bracht de nacht opnieuw in de kelder door. Hoe helpt dit gegeven je begrijpen wat bevrijding voor bewoners betekende?',a:['Voor dit gezin was de bevrijding pas de volgende dag.','De nacht bewijst dat ieder gezin in Mesch dezelfde keuze maakte.','De bevrijding betekende niet automatisch dat iedereen meteen veilig naar bed ging.'],best:2,f:['Het gegeven vertelt waar het gezin sliep; niet wanneer het dorp bevrijd was.','Een bron over één gezin vertelt niet vanzelf wat alle gezinnen deden.','Goed. Je houdt de gebeurtenis en de ervaring van een gezin uit elkaar.']},
+  {q:'Het verslag zegt waar het gezin die nacht bleef. Een schildering toont een donker huis. Welke uitleg is het sterkst?',a:['We weten waar het gezin sliep; over hun precieze gevoelens moeten we voorzichtig zijn.','De donkere kleuren bewijzen dat alle gezinsleden bang waren.','Zonder een foto uit die nacht kunnen we helemaal niets over die nacht weten.'],best:0,f:['Goed. Je gebruikt het beschreven feit en houdt gevoelens die niet beschreven zijn open.','Een donkere schildering kan een sfeer oproepen, maar bewijst geen gevoel.','Een geschreven verslag kan ook een historische bron zijn.']}
+ ],
+ 'b-verbind-1':[
+  {q:'Een schaar kan ook gewoon bij een café horen. Waarom helpt de combinatie met verband én het verslag je verder?',a:['Alleen het voorwerp dat het meest opvalt is belangrijk.','Verschillende aanwijzingen samen ondersteunen een verklaring beter dan één los voorwerp.','Het verslag bewijst waar de schaar precies op tafel lag.'],best:1,f:['Een opvallend voorwerp kan helpen, maar kijk ook naar andere sporen.','Juist. Je legt verband tussen de spullen en de informatie in het verslag.','Het verslag noemt voorwerpen; hun precieze plaats volgt daar niet uit.']},
+  {q:'Je vindt bij het verband ook een schaar. Welke onderzoeksvraag helpt je het meest om te begrijpen waarom beide in het café lagen?',a:['Welke kleur had het verband precies?','Hoeveel mensen hadden een schaar thuis?','Waarvoor werd de zaal eerder gebruikt, en wat vertelt het verslag daarover?'],best:2,f:['Kleur kan een detail zijn, maar verklaart het gebruik van de zaal niet.','Dat kan achtergrondinformatie geven, maar verklaart deze specifieke combinatie niet.','Goed. Je zoekt een verklaring voor de combinatie en gebruikt de bron.']}
+ ],
+ 'b-verbind-3':[
+  {q:'De zaal wordt weer gebruikt als café. Een klasgenoot zegt: “Dan is alles weer zoals vroeger.” Welke reactie past het best bij jouw onderzoek?',a:['Er verandert meer dan de inrichting: mensen moeten ook weer kunnen samenkomen.','Een open deur is genoeg bewijs dat iedereen zich weer vrij voelde.','Het café kan alleen hersteld zijn als alle spullen van vroeger terug zijn.'],best:0,f:['Juist. Je verbindt het herstel van de ruimte met het dagelijks leven van bewoners.','Een open deur kan herstel verbeelden; hoe iedereen zich voelde weet je daarmee niet.','Een ruimte kan weer gebruikt worden, ook als niet elk voorwerp terug is.']},
+  {q:'Je vergelijkt het verslag met een schildering van het café. Welke conclusie kun je het best verdedigen?',a:['De schildering is de betrouwbaarste bron omdat je meer details ziet.','Het verslag helpt het gebruik van de zaal te verklaren; de schildering helpt je voorstellen hoe het eruit kan hebben gezien.','Omdat de schildering verbeeld is, kun je niets over de verandering van de zaal leren.'],best:1,f:['Veel details zijn niet hetzelfde als historische onderbouwing.','Goed. Je legt uit wat elk soort informatie kan bijdragen.','Een reconstructie kan helpen bij het begrijpen, ook als ze geen bewijs van ieder detail is.']}
+ ],
+ 'c-verbind-1':[
+  {q:'James en een inwoner spreken niet dezelfde taal. Wat laat zien dat contact toch mogelijk is?',a:['Ze herhalen een paar woorden totdat de ander knikt.','Ze wijzen naar iets in de omgeving, maar controleren niet of de ander het begrijpt.','Ze gebruiken herkenbare woorden, voorwerpen en gebaren en kijken hoe de ander reageert.'],best:2,f:['Een knik kan een teken zijn van begrip, maar kan ook gewoon beleefdheid betekenen.','Aanwijzen helpt. Door een reactie te vragen kun je controleren of jullie hetzelfde bedoelen.','Goed. Je redeneert welke middelen mensen kunnen gebruiken om elkaar te begrijpen.']},
+  {q:'Je hebt een tekening gebruikt om iets uit te leggen. Waarom kan dat helpen, ook als jullie elkaars woorden niet begrijpen?',a:['Jullie kunnen allebei naar hetzelfde ding wijzen en controleren of je elkaar begrijpt.','Een tekening betekent voor iedereen altijd hetzelfde.','Met een tekening is praten of gebaren helemaal niet meer nodig.'],best:0,f:['Goed. Een gedeeld beeld én de reactie van de ander helpen de betekenis duidelijk maken.','Een tekening kan verschillend begrepen worden. Controleer daarom wat de ander bedoelt.','Tekenen is een hulpmiddel. Woorden en gebaren kunnen nog steeds helpen.']}
+ ],
+ 'c-verbind-3':[
+  {q:'Het verslag noemt de ruil van sigaretten en inkt. Wat leert die ruil je dat je uit alleen een afbeelding van een soldaat niet kunt afleiden?',a:['Dat alle Amerikanen dezelfde spullen nodig hadden.','Dat er ook een alledaagse uitwisseling tussen een inwoner en een Amerikaan plaatsvond.','Dat de soldaat daardoor de hele school kende.'],best:1,f:['Een ruil tussen twee mensen zegt niet wat alle soldaten nodig hadden.','Juist. Je verbindt een concreet beschreven voorbeeld met contact tussen mensen.','De ruil zegt niet welke mensen of plaatsen de soldaat verder kende.']},
+  {q:'De naam van de Amerikaan uit het verslag is niet bekend. Welke uitleg is het sterkst?',a:['Zonder naam kan de ruil niet hebben plaatsgevonden.','Een portret van James bewijst dat hij die Amerikaan was.','We kunnen de beschreven ruil gebruiken zonder te weten wie de Amerikaan precies was.'],best:2,f:['Een gebeurtenis kan beschreven zijn zonder dat de naam van iedere persoon bekend is.','James is een verbeeld personage; zijn portret identificeert de Amerikaan niet.','Goed. Je houdt wat we over de gebeurtenis weten apart van wie de persoon was.']}
+ ],
+ 'd-verbind-1':[
+  {q:'Een zaal waar mensen eerder aan tafels zaten, krijgt een andere functie. Wat verandert daardoor voor de cafébewoners?',a:['Hun gewone manier van werken en bezoekers ontvangen wordt onderbroken.','De bewoners veranderen alleen het uiterlijk van de zaal.','De zaal heeft vanaf dat moment helemaal geen betekenis meer voor het dorp.'],best:0,f:['Goed. Je kijkt naar wat het andere gebruik betekende in het dagelijks leven.','De verandering gaat niet alleen over hoe de zaal eruitziet, maar ook waarvoor hij wordt gebruikt.','Een ruimte kan ook met een andere functie betekenis hebben.']},
+  {q:'Je bekeek bar en servies. Welke vergelijking helpt je het verschil tussen een café en een zorgzaal het best uitleggen?',a:['Welk vertrek het grootste is.','Voor welk doel mensen de ruimte en de voorwerpen gebruiken.','Welke ruimte op de mooiste schildering staat.'],best:1,f:['De grootte kan iets uitmaken, maar verklaart niet het verschil in functie.','Goed. Je onderzoekt het doel van gebruik in beide situaties.','De schoonheid van de plaat vertelt niet waarvoor de ruimte diende.']}
+ ],
+ 'd-verbind-3':[
+  {q:'Het verslag vertelt dat het café tijdelijk als ziekenhuis werd gebruikt. Een leerling zag een plaat waarop de cafézaal weer is opgeruimd. Hoe verbind je beide aanwijzingen?',a:['De plaat met de opgeruimde zaal bewijst dat het verslag niet klopt.','Beide afbeeldingen moeten hetzelfde moment laten zien.','Ze kunnen verschillende momenten in de geschiedenis van hetzelfde gebouw laten zien.'],best:2,f:['Een gebouw kan na verloop van tijd een andere functie krijgen.','Het gaat om verschillende fasen van gebruik en herstel.','Goed. Je zet de gebeurtenissen in een volgorde en verbindt twee perspectieven.']},
+  {q:'Van de tijdelijke ziekenhuisfunctie is een beschrijving bekend, maar van de inrichting niet. Wat is een passende conclusie?',a:['De functie kunnen we verklaren; over de exacte inrichting houden we nog vragen.','Zonder de plattegrond kunnen we niet zeggen welke functie het café had.','De details op de plaat zijn hetzelfde als een inventarislijst.'],best:0,f:['Goed. Je laat zien wat de bron vertelt en welke details nog onzeker zijn.','De beschreven functie is informatie die niet afhangt van een exacte plattegrond.','De schildering is een reconstructie, geen opsomming van alle echte voorwerpen.']}
+ ]
+};
+function thinkQuestion(s,choices){
+ const list=THINK[s.id];if(!list)return null;
+ const n=rememberedChoice(s.id[0]+'-keuze-'+s.id.at(-1),choices);
+ return list[n]||null;
+}
+// The spoken script is separate from the Dutch subtitle; add the eventual Higgsfield MP4 here.
+const JAMES_INTRO={
+ english:"Hey there. My name's James. I'm an American soldier. It's been a long road getting here. But we're here now, in Mesch. Tell me... what have you seen today?",
+ dutch:"Hé, hallo. Ik heet James. Ik ben een Amerikaanse soldaat. Het was een lange weg hiernaartoe. Maar nu zijn we hier, in Mesch. Vertel eens… wat heb jij vandaag gezien?",
+ video:null
+};
+const JAMES_STORIES={
+ 'c-welcome':'‘Hello! Ik spreek jullie taal nog niet zo goed. Maar we kunnen beginnen met een woord of een gebaar. Wijs me eens aan wat belangrijk is in jullie dorp. Dan kunnen we elkaar misschien een beetje beter begrijpen.’',
+ 'c-verbind-2':'‘Kijk naar die kleine dingen op tafel. In het ene gesprek gebruik je woorden; in het andere helpt iets wat je elkaar geeft. Wat kun jij uit die ruil opmaken over het contact tussen de mensen?’',
+ 'a-4-1-onderzoek':'‘Ik sta hier buiten. Jij hebt juist binnen gekeken. Vertel me wat jij ontdekte. Misschien weten we samen meer dan ieder voor zich.’',
+ 'b-4-1-onderzoek':'‘Ik zie de deur en ik zie de zaal. Maar ik kan niet aan de buitenkant zien wat hier eerder gebeurde. Jij hebt de spullen onderzocht. Wat vertellen die je over deze plek?’'
+};
+const END_TASKS=[
+ 'Leg met één aanwijzing uit waarom de bevrijding voor het gezin niet meteen hetzelfde was als veiligheid.',
+ 'Leg met één aanwijzing uit waarom de verandering van het café meer betekende dan het verplaatsen van spullen.',
+ 'Leg met één aanwijzing uit hoe inwoners en Amerikanen ook zonder veel woorden contact met elkaar konden krijgen.',
+ 'Leg met één aanwijzing uit hoe een andere functie van een gebouw gevolgen heeft voor het dagelijks leven.'
+];
