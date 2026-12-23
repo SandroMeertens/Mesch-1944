@@ -1,0 +1,68 @@
+/* V58 – vaste, geschreven reacties op eerder daadwerkelijk gekozen sporen.
+   Geen nieuwe historische feiten; geen gegenereerde gesprekken of vrije tekst. */
+const REACTIONS={
+ 'a-verbind-1':['‘Je hoorde iets bij de trap? Ik hoor ook wel eens wat, maar ik weet dan niet wie het is. Kom, we gaan naar beneden.’','‘Dus je zag maar een stukje van de straat? Hier beneden kunnen we nog minder zien. Kom maar mee.’'],
+ 'a-verbind-2':['‘Je hebt gezien waar we bij elkaar kunnen zitten. Zullen we kijken wat er over die nacht is opgeschreven?’','‘Je hebt de trap bekeken. Aan een foto van buiten kun je niet zien hoe het hier binnen was. Zullen we het verslag erbij pakken?’'],
+ 'a-verbind-3':['‘Jij volgde ons naar de nacht. Misschien weet iemand buiten het huis meer over de dag.’','‘Je wilde weten waarom we beneden bleven. Misschien kan iemand anders vertellen wat er buiten gebeurde.’'],
+ 'b-verbind-1':['‘Je begon bij de schaar. Kijk, er ligt ook verband. Samen vertellen die spullen meer dan elk apart.’','‘Je begon bij het verband. De scharen horen bij hetzelfde spoor. Zullen we eens zien hoe de zaal weer gebruikt kan worden?’'],
+ 'b-verbind-2':['‘Goed, je hebt gekeken waar de tafels weer kunnen komen. Dan kunnen er ook weer mensen aan zitten.’','‘Je hebt bekeken wat nog bruikbaar is. Maar een café is meer dan spullen. Denk ook aan de mensen die er komen.’'],
+ 'b-verbind-3':['‘Je keek vooral naar de bezoekers. Vraag buiten eens wat anderen van het dorp weten.’','‘Je vroeg je af wat we over de spullen weten. Misschien helpt een gesprek buiten de zaal ons verder.’'],
+ 'c-verbind-1':['‘School. Teacher.’ James herhaalt de woorden. Je kunt verder onderzoeken wat er bij de school gebeurde.','James kijkt naar je tekening en wijst naar de school. Je kunt verder onderzoeken wat er daar gebeurde.'],
+ 'c-verbind-2':['‘Ink!’ James wijst naar het inktpotje. Je begon bij wat de meester gaf. Wat wil je over de ruil noteren?','‘Cigarettes,’ zegt James. Je begon bij wat de Amerikaan gaf. Wat wil je over de ruil noteren?'],
+ 'c-verbind-3':['Je hebt de voorwerpen uit de ruil genoteerd. Verderop kun je ontdekken hoe mensen ook op andere manieren contact hadden.','Je hebt onderzocht of de Amerikaan een naam had. Verderop kun je meer over contact ontdekken zonder aan te nemen wie iemand was.'],
+ 'd-verbind-1':['Je volgde de plekken waar bezoekers zaten. Vergelijk nu hoe de zaal voor een andere functie wordt afgebeeld.','Je bekeek de bar en het servies. Vergelijk die gewone gebruiksvoorwerpen nu met de zorgzaal.'],
+ 'd-verbind-2':['Je bekeek de ruimte als geheel. Leg die indruk nu naast wat over de functie in het verslag staat.','Je bekeek eerst kleine verzorgingsvoorwerpen. Het verslag helpt je hun mogelijke functie te begrijpen.'],
+ 'd-verbind-3':['Je hebt de ziekenhuisfunctie genoteerd. Laat de terugblik achter je en vergelijk wat die verandering voor bewoners betekende.','Je hield functie en inrichting uit elkaar. Laat de terugblik achter je en bekijk de gevolgen voor bewoners.']
+};
+const SPEAKING={
+ 'a-keuze-1':['‘Waar zullen we beginnen? Bij de trap kan ik geluid horen. Bij het raam kunnen we naar buiten kijken.’',['Ik wil bij de trap luisteren.','Ik kijk liever door het raam.']],
+ 'a-keuze-2':['‘Kom je mee naar beneden? Kijk je mee waar we zitten, of wil je eerst de trap onderzoeken?’',['Laat me zien waar jullie zitten.','Ik wil de trap onderzoeken.']],
+ 'b-keuze-1':['‘Kijk eens naar wat er op tafel ligt. Wat valt jou het eerst op?’',['Die schaar daar.','Dat verband.']],
+ 'b-keuze-2':['‘Hoe zou jij beginnen, als hier weer gasten moeten kunnen komen?’',['Ik maak ruimte voor de tafels.','Ik kijk wat we nog kunnen gebruiken.']],
+ 'b-keuze-3':['‘Als de zaal weer open is, wat wil je dan weten?’',['Wat verandert er voor de bezoekers?','Wat weten we niet over de inrichting?']],
+ 'c-keuze-1':['‘Hello! School?’ James wijst naar de school. Hoe maak je duidelijk wat je bedoelt?',['Ik probeer het met woorden.','Ik teken wat ik bedoel.']],
+ 'c-keuze-2':['‘Look!’ James wijst naar de tafel. Aan welke kant wil je beginnen?',['Wat geeft de meester?','Wat heeft de soldaat bij zich?']],
+ 'a-keuze-5':['‘Je hebt al veel gezien. Wat wil je straks aan de anderen vertellen?’',['Dat bevrijding niet meteen alle onzekerheid wegneemt.','Dat een bron en een schildering iets anders vertellen.']],
+ 'b-keuze-5':['‘What did you find?’ Wat wil jij over het café vertellen?',['Dat spullen iets kunnen vertellen over vroeger.','Dat gewone spullen laten zien wat er veranderde.']],
+ 'c-keuze-5':['‘Wat wil je over de gast aan je groep vertellen?’',['Dat een Amerikaan bij de familie overnachtte.','Dat het gesprek bij kaarslicht beschreven is.']],
+ 'd-keuze-5':['‘Als je straks over onze zaal vertelt, wat wil je dan vooral duidelijk maken?’',['Dat de andere functie gevolgen had voor bewoners.','Dat het ziekenhuis en het opruimen twee verschillende momenten zijn.']]
+};
+// The second meeting refers back to a real earlier choice, even after the player changes location.
+const CALLBACKS={
+ a:['Je luisterde bij de trap. Geluid geeft je niet overal hetzelfde verhaal.','Je koos het raam. Wat je van daaruit zag, was maar een deel van het dorp.'],
+ b:['Je onderzocht de schaar. Eenzelfde voorwerp kan in verschillende situaties iets anders betekenen.','Je onderzocht het verband. Kun je het nu verbinden met het gebruik van de zaal?'],
+ c:['Je probeerde woorden. Een ander gesprek kan weer nieuwe informatie geven.','Je gebruikte een tekening. Met een ander beeld kun je soms iets anders duidelijk maken.'],
+ d:['Je vergeleek de zitplaatsen met de zorgzaal. In een ander huis hebben de ruimtes weer een andere betekenis.','Je onderzocht bar en servies. Vergelijk ook eens wat andere bewoners van hun gebouw nodig hadden.']
+};
+const PEER_QUESTIONS={
+ 'a-beleving':'Wie onderzocht wat er buiten het huis veranderde, terwijl het gezin nog onzeker was?',
+ 'a-bron':'Wie vond een bron die vertelt wat er ergens anders gebeurde?',
+ 'a-bron-schoolfoto':'Wie onderzocht wat er in een ander gebouw gebeurde, voorbij de buitenkant?',
+ 'a-bron-cafefoto':'Wie kan vertellen wat de cafézaal van binnen voor bewoners betekende?',
+ 'b-sporen':'Wie onderzocht waarom er verband en scharen in het café achterbleven?',
+ 'b-herstel':'Wie ontdekte hoe de bezetting het gewone gebruik van de zaal veranderde?',
+ 'b-contextspoor':'Wie kan de sporen in de zaal verbinden met het eerdere gebruik?',
+ 'b-gevelspoor':'Wie onderzocht een andere bron over het gebruik van het café?',
+ 'c-gast':'Wie weet hoe het gezin de dag en de nacht beleefde?',
+ 'c-kaars':'Wie ontdekte nog een andere manier waarop bewoners en Amerikanen contact hadden?',
+ 'c-briefgrens':'Wie kan een ander concreet voorbeeld van contact tussen inwoners en Amerikanen geven?',
+ 'c-ander-kaars':'Wie kan een andere ontmoeting uit het verslag aanvullen?',
+ 'd-gevolg':'Wie vertelt wat de cafébewoners na het vertrek moesten herstellen?',
+ 'd-tijd':'Wie onderzocht wat in de vrijgekomen zaal aangetroffen werd?',
+ 'd-schoolvergelijking':'Wie onderzocht wat de familie binnen de schoolwoning meemaakte?',
+ 'd-bronfunctie':'Wie vond de sporen van het eerdere ziekenhuisgebruik?'
+};
+function rememberedChoice(id,choices){return choices.find(c=>c.scene===id)?.option}
+function reactiveLine(s,choices){
+ const match=s.id.match(/^([abcd])-verbind-([123])$/);
+ if(!match)return '';
+ const n=rememberedChoice(match[1]+'-keuze-'+match[2],choices);
+ return REACTIONS[s.id]?.[n]||'';
+}
+function laterCallback(s,choices){
+ if(!/^[abcd]-(?:ander-)?verbind-4$/.test(s.id))return '';
+ const root=s.id[0],n=rememberedChoice(root+'-keuze-1',choices);
+ return CALLBACKS[root]?.[n]||'';
+}
+function peerQuestion(clues){return PEER_QUESTIONS[clues.at(-1)?.id]||''}
+function choiceLabel(s,n){return SPEAKING[s.id]?.[1][n]||s.options[n].label}
