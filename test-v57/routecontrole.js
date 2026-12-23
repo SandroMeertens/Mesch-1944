@@ -1,0 +1,70 @@
+/* Run: node routecontrole.js */
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
+const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,'story.js'),'utf8')+';globalThis.s=SCENES;globalThis.h=HANDOFF;globalThis.a=APPROACHES',c);
+let union=new Set(), totals=[];
+for(const root of ['a-intro','b-intro','c-intro','d-intro']){
+ const seen=new Set(), paths=[];
+ function walk(id,ids=[],clues=[],choices=0,roles=new Set()){
+  if(id==='finish'){paths.push({ids,clues,choices,roles:[...roles]});return;}
+  assert(!ids.includes(id),'Cycle '+id);const s=c.s[id];assert(s,'Unknown scene '+id);
+  seen.add(id);assert(s.id===id);assert(s.options.length===1||s.options.length===2);assert(/^beelden\/[a-zA-Z0-9_-]+\.webp$/.test(s.image));assert(fs.existsSync(path.join(__dirname,s.image)),s.image);
+  if(s.body.includes('{handoff}'))assert(clues.some(k=>c.h[id]?.[k]),'Missing earlier clue '+id);
+  for(const h of s.hotspots||[])assert(s.options[h.option],id+' hotspot');
+  for(const o of s.options)walk(o.to,[...ids,id],o.clue?[...clues,o.clue.id]:clues,choices+Number(s.options.length===2),new Set([...roles,s.role]));
+ }
+ walk(root);for(const id of seen){assert(!union.has(id),'Shared scene '+id);union.add(id);}
+ assert.equal(paths.length,32);assert.equal(seen.size,43);
+ for(const p of paths){assert.equal(p.ids.length,24);assert.equal(p.clues.length,3);assert.equal(new Set(p.clues).size,3);assert.equal(p.choices,5);assert.equal(p.roles.length,2);}
+ assert.equal(new Set(paths.map(p=>p.ids.join('|'))).size,32);
+ const split=paths[0].ids.indexOf(root[0]+'-keuze-4');
+ assert(split>0);const left=paths.filter(p=>p.ids[split+1].endsWith('4-1-onderzoek')),right=paths.filter(p=>p.ids[split+1].endsWith('4-2-onderzoek'));
+ assert.equal(left.length,16);assert.equal(right.length,16);
+ const l=new Set(left.flatMap(p=>p.ids.slice(split+1))),r=new Set(right.flatMap(p=>p.ids.slice(split+1)));
+ for(const id of l)assert(!r.has(id),'Later routes reconverge: '+id);
+ assert.equal(new Set(paths.map(p=>p.roles[1])).size,2,'Second person must depend on choice');
+ for(const p of paths)assert(p.ids.some(id=>c.s[id].source),'Path lacks source card: '+root);
+ assert(left.every(p=>!p.clues.at(-1).includes('ander'))); 
+
+ totals.push({root,scenes:seen.size,variants:paths.length,steps:24,choices:5,clues:3,clueVariants:new Set(paths.flatMap(p=>p.clues)).size});
+}
+assert.equal(union.size,Object.keys(c.s).length);
+console.table(totals);console.log('PASS: 172 bereikbare scènes, 128 unieke routes, acht blijvend onderscheidende personagevervolgen; alle eindes en aanwijzingen geldig.');
+
+const starts=new Set();for(const [id,a] of Object.entries(c.a)){assert(/^beelden\/[a-zA-Z0-9_-]+\.webp$/.test(a.image));assert(fs.existsSync(path.join(__dirname,a.image)),a.image);for(const o of a.choices){if(o.approach)assert(c.a[o.approach]);else starts.add(o.role);}}assert.deepEqual([...starts].sort(),[0,1,2,3]);console.log('PASS: alle vier perspectieven bereikbaar vanuit drie bestemmingen en een terugblik.');
+const forks=Object.values(c.s).filter(s=>s.options.length===2);
+for(const s of forks){
+ const [a,b]=s.options.map(o=>c.s[o.to]);
+ assert.notEqual(a.image,b.image,'Dubbele vervolgplaat bij '+s.id);
+}
+console.log(forks.length+' keuzescènes met elk twee verschillende vervolgplaten.');
+// Speel elke mogelijke combinatie met de echte voortgangsfuncties, zonder browser.
+const memory=new Map();
+c.localStorage={setItem:(k,v)=>memory.set(k,v),getItem:k=>memory.get(k),removeItem:k=>memory.delete(k)};
+c.assert=assert;
+const game=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
+vm.runInContext(game.slice(0,game.indexOf("$('wind').onclick"))+`
+render=()=>{};
+for(const via of [3,5])for(let n=0;n<4;n++)for(let pattern=0;pattern<32;pattern++){
+ state=fresh();
+ state.phase='arrival';
+ for(const id of [1,2,8-via,9-via,7,-1,-1,-1,via,via+1,7,8]){
+  walkTo(id);const expected=JSON.stringify(state);state=fresh();load();assert.equal(JSON.stringify(state),expected);
+ }
+ assert.equal(state.step,8);assert.equal(state.path,via===3?'heg':'wei');
+ assert(memoryLine(SCENES['abcd'[n]+'-welcome']));
+ state.phase='approach';
+ state.approach=Object.keys(APPROACHES).find(k=>APPROACHES[k].choices.some(o=>o.role===n));
+ chooseRole(n);
+ let bit=0;
+ for(let step=0;step<24;step++){
+  const s=SCENES[state.scene];
+  advance(s.options.length===1?0:(pattern>>bit++)&1);
+  const expected=JSON.stringify(state);
+  state=fresh(); load();
+  assert.equal(JSON.stringify(state),expected);
+ }
+ assert(state.finished && state.phase==='end');
+ const done=JSON.stringify(state);
+ advance(0);chooseRole(n);assert.equal(JSON.stringify(state),done);
+}`,c);
+console.log('PASS: voortgang na 6144 stappen teruggelezen, beide aanlopen en alle 128 eindes blijven gesloten.');
