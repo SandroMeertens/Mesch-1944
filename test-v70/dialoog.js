@@ -1,0 +1,339 @@
+/* V58 – vaste, geschreven reacties op eerder daadwerkelijk gekozen sporen.
+   Geen nieuwe historische feiten; geen gegenereerde gesprekken of vrije tekst. */
+const REACTIONS={
+ 'a-verbind-1':['‘Je hoorde iets bij de trap? Ik hoor ook wel eens wat, maar ik weet dan niet wie het is. Kom, we gaan naar beneden.’','‘Dus je zag maar een stukje van de straat? Hier beneden kunnen we nog minder zien. Kom maar mee.’'],
+ 'a-verbind-2':['‘Je hebt gezien waar we bij elkaar kunnen zitten. Zullen we kijken wat er over die nacht is opgeschreven?’','‘Je hebt de trap bekeken. Aan een foto van buiten kun je niet zien hoe het hier binnen was. Zullen we het verslag erbij pakken?’'],
+ 'a-verbind-3':['‘Jij volgde ons naar de nacht. Misschien weet iemand buiten het huis meer over de dag.’','‘Je wilde weten waarom we beneden bleven. Misschien kan iemand anders vertellen wat er buiten gebeurde.’'],
+ 'b-verbind-1':['‘Je begon bij de schaar. Kijk, er ligt ook verband. Samen vertellen die spullen meer dan elk apart.’','‘Je begon bij het verband. De scharen horen bij hetzelfde spoor. Zullen we eens zien hoe de zaal weer gebruikt kan worden?’'],
+ 'b-verbind-2':['‘Goed, je hebt gekeken waar de tafels weer kunnen komen. Dan kunnen er ook weer mensen aan zitten.’','‘Je hebt bekeken wat nog bruikbaar is. Maar een café is meer dan spullen. Denk ook aan de mensen die er komen.’'],
+ 'b-verbind-3':['‘Je keek vooral naar de bezoekers. Vraag buiten eens wat anderen van het dorp weten.’','‘Je vroeg je af wat we over de spullen weten. Misschien helpt een gesprek buiten de zaal ons verder.’'],
+ 'c-verbind-1':['‘School. Teacher.’ James herhaalt de woorden. Je kunt verder onderzoeken wat er bij de school gebeurde.','James kijkt naar je tekening en wijst naar de school. Je kunt verder onderzoeken wat er daar gebeurde.'],
+ 'c-verbind-2':['‘Ink!’ James wijst naar het inktpotje. Je begon bij wat de meester gaf. Wat wil je over de ruil noteren?','‘Cigarettes,’ zegt James. Je begon bij wat de Amerikaan gaf. Wat wil je over de ruil noteren?'],
+ 'c-verbind-3':['Je hebt de voorwerpen uit de ruil genoteerd. Verderop kun je ontdekken hoe mensen ook op andere manieren contact hadden.','Je hebt onderzocht of de Amerikaan een naam had. Verderop kun je meer over contact ontdekken zonder aan te nemen wie iemand was.'],
+ 'd-verbind-1':['Je volgde de plekken waar bezoekers zaten. Vergelijk nu hoe de zaal voor een andere functie wordt afgebeeld.','Je bekeek de bar en het servies. Vergelijk die gewone gebruiksvoorwerpen nu met de zorgzaal.'],
+ 'd-verbind-2':['Je bekeek de ruimte als geheel. Leg die indruk nu naast wat over de functie in het verslag staat.','Je bekeek eerst kleine verzorgingsvoorwerpen. Het verslag helpt je hun mogelijke functie te begrijpen.'],
+ 'd-verbind-3':['Je hebt de ziekenhuisfunctie genoteerd. Laat de terugblik achter je en vergelijk wat die verandering voor bewoners betekende.','Je hield functie en inrichting uit elkaar. Laat de terugblik achter je en bekijk de gevolgen voor bewoners.']
+};
+const SPEAKING={
+ 'a-keuze-1':['‘Waar zullen we beginnen? Bij de trap kan ik geluid horen. Bij het raam kunnen we naar buiten kijken.’',['Ik wil bij de trap luisteren.','Ik kijk liever door het raam.']],
+ 'a-keuze-2':['‘Kom je mee naar beneden? Kijk je mee waar we zitten, of wil je eerst de trap onderzoeken?’',['Laat me zien waar jullie zitten.','Ik wil de trap onderzoeken.']],
+ 'b-keuze-1':['‘Kijk eens naar wat er op tafel ligt. Wat valt jou het eerst op?’',['Die schaar daar.','Dat verband.']],
+ 'b-keuze-2':['‘Hoe zou jij beginnen, als hier weer gasten moeten kunnen komen?’',['Ik maak ruimte voor de tafels.','Ik kijk wat we nog kunnen gebruiken.']],
+ 'b-keuze-3':['‘Als de zaal weer open is, wat wil je dan weten?’',['Wat verandert er voor de bezoekers?','Wat weten we niet over de inrichting?']],
+ 'c-keuze-1':['‘Hello! School?’ James wijst naar de school. Hoe maak je duidelijk wat je bedoelt?',['Ik probeer het met woorden.','Ik teken wat ik bedoel.']],
+ 'c-keuze-2':['‘Look!’ James wijst naar de tafel. Aan welke kant wil je beginnen?',['Wat geeft de meester?','Wat heeft de soldaat bij zich?']],
+ 'a-keuze-5':['‘Je hebt al veel gezien. Wat wil je straks aan de anderen vertellen?’',['Dat bevrijding niet meteen alle onzekerheid wegneemt.','Dat een bron en een schildering iets anders vertellen.']],
+ 'b-keuze-5':['‘What did you find?’ Wat wil jij over het café vertellen?',['Dat spullen iets kunnen vertellen over vroeger.','Dat gewone spullen laten zien wat er veranderde.']],
+ 'c-keuze-5':['‘Wat wil je over de gast aan je groep vertellen?’',['Dat een Amerikaan bij de familie overnachtte.','Dat het gesprek bij kaarslicht beschreven is.']],
+ 'd-keuze-5':['‘Als je straks over onze zaal vertelt, wat wil je dan vooral duidelijk maken?’',['Dat de andere functie gevolgen had voor bewoners.','Dat het ziekenhuis en het opruimen twee verschillende momenten zijn.']]
+};
+// The second meeting refers back to a real earlier choice, even after the player changes location.
+const CALLBACKS={
+ a:['Je luisterde bij de trap. Geluid geeft je niet overal hetzelfde verhaal.','Je koos het raam. Wat je van daaruit zag, was maar een deel van het dorp.'],
+ b:['Je onderzocht de schaar. Eenzelfde voorwerp kan in verschillende situaties iets anders betekenen.','Je onderzocht het verband. Kun je het nu verbinden met het gebruik van de zaal?'],
+ c:['Je probeerde woorden. Een ander gesprek kan weer nieuwe informatie geven.','Je gebruikte een tekening. Met een ander beeld kun je soms iets anders duidelijk maken.'],
+ d:['Je vergeleek de zitplaatsen met de zorgzaal. In een ander huis hebben de ruimtes weer een andere betekenis.','Je onderzocht bar en servies. Vergelijk ook eens wat andere bewoners van hun gebouw nodig hadden.']
+};
+const PEER_QUESTIONS={
+ 'a-beleving':'Wie onderzocht wat er buiten het huis veranderde, terwijl het gezin nog onzeker was?',
+ 'a-bron':'Wie vond een bron die vertelt wat er ergens anders gebeurde?',
+ 'a-bron-schoolfoto':'Wie onderzocht wat er in een ander gebouw gebeurde, voorbij de buitenkant?',
+ 'a-bron-cafefoto':'Wie kan vertellen wat de cafézaal van binnen voor bewoners betekende?',
+ 'b-sporen':'Wie onderzocht waarom er verband en scharen in het café achterbleven?',
+ 'b-herstel':'Wie ontdekte hoe de bezetting het gewone gebruik van de zaal veranderde?',
+ 'b-contextspoor':'Wie kan de sporen in de zaal verbinden met het eerdere gebruik?',
+ 'b-gevelspoor':'Wie onderzocht een andere bron over het gebruik van het café?',
+ 'c-gast':'Wie weet hoe het gezin de dag en de nacht beleefde?',
+ 'c-kaars':'Wie ontdekte nog een andere manier waarop bewoners en Amerikanen contact hadden?',
+ 'c-briefgrens':'Wie kan een ander concreet voorbeeld van contact tussen inwoners en Amerikanen geven?',
+ 'c-ander-kaars':'Wie kan een andere ontmoeting uit het verslag aanvullen?',
+ 'd-gevolg':'Wie vertelt wat de cafébewoners na het vertrek moesten herstellen?',
+ 'd-tijd':'Wie onderzocht wat in de vrijgekomen zaal aangetroffen werd?',
+ 'd-schoolvergelijking':'Wie onderzocht wat de familie binnen de schoolwoning meemaakte?',
+ 'd-bronfunctie':'Wie vond de sporen van het eerdere ziekenhuisgebruik?'
+};
+function rememberedChoice(id,choices){return choices.find(c=>c.scene===id)?.option}
+function reactiveLine(s,choices){
+ const match=s.id.match(/^([abcd])-verbind-([123])$/);
+ if(!match)return '';
+ const n=rememberedChoice(match[1]+'-keuze-'+match[2],choices);
+ return REACTIONS[s.id]?.[n]||'';
+}
+function laterCallback(s,choices){
+ if(!/^[abcd]-(?:ander-)?verbind-4$/.test(s.id))return '';
+ const root=s.id[0],n=rememberedChoice(root+'-keuze-1',choices);
+ return CALLBACKS[root]?.[n]||'';
+}
+function peerQuestion(clues){return PEER_QUESTIONS[clues.at(-1)?.id]||''}
+function choiceLabel(s,n){return SPEAKING[s.id]?.[1][n]||s.options[n].label}
+REACTIONS['a-verbind-1']=['‘Was het op de trap? Ik durfde niet te kijken. Wie denk jij dat het was?’','‘Vanaf hier zie ik alleen dat kleine stukje straat. Zag jij meer?’'];
+REACTIONS['b-verbind-1']=['‘Die schaar? Zo een had ik zelf ook. Maar kijk eens wat ernaast ligt.’','‘Dat verband lag er nog. Heb je ook gezien wat ernaast lag?’'];
+REACTIONS['c-verbind-1']=['‘School? Teacher? Wacht even. Zoek je het gebouw of iemand die er werkt?’','‘Ah, een school! En dat daar, bij de deur… wie heb je daar getekend?’'];
+REACTIONS['d-verbind-1']=['‘Jij zoekt de stoelen. Waar zouden we ze nog kwijt kunnen met al die bedden?’','‘De kopjes staan er nog. Denk je dat hier vandaag gasten komen?’'];
+
+const afscheid62={
+ 'a-afscheid':'‘Ik zag mensen op straat. Nu jij over die kelder vertelt, denk ik aan de mensen die ik nergens zag.’',
+ 'a-ander-afscheid':'‘Vanuit mijn deuropening leek het rustig bij de school. Binnen was het dus een ander verhaal.’',
+ 'b-afscheid':'‘Ik was er zo voorbijgelopen. Goed dat jij even bij die tafel bent blijven staan.’',
+ 'b-ander-afscheid':'‘Ik ken dat café. Toch had ik nooit geraden dat je er zulke spullen zou vinden.’',
+ 'c-afscheid':'‘Wat ik me afvraag… als jij James iets vertelt en hij knikt, weet je dan zeker dat hij je begrijpt?’',
+ 'c-ander-afscheid':'‘Zo’n klein potje inkt. Wie had gedacht dat je daarmee een gesprek kon beginnen?’',
+ 'd-afscheid':'‘Ik ken iedere hoek van die zaal. Toch moest ik die dag eerst eens goed kijken waar ik zou beginnen.’',
+ 'd-ander-afscheid':'‘Ik dacht dat je in een café gewoon iets kon drinken. Waar moesten de mensen dan naartoe?’'
+};
+for(const [id,line] of Object.entries(afscheid62)) SCENES[id].body=line;
+REACTIONS['a-verbind-2']=['‘Als we hier bij elkaar zitten, kan ik iedereen zien. Buiten kan ik alleen maar raden. Blijf je nog even?’','‘Vanaf die trap lijkt de straat zo dichtbij. Toch zie ik hier beneden haast niets.’'];
+REACTIONS['b-verbind-2']=['‘Daar stond vroeger onze grote tafel. Wie zou er straks weer op zijn vaste plek gaan zitten?’','‘Dat kopje wil ik houden. Ik zie de mensen er al bijna weer zitten.’'];
+REACTIONS['c-verbind-2']=['‘Ink! Zie je dat potje bij de meester? Nu snap ik wat hij bedoelt.’','‘Cigarettes. Dat woord ken ik. Maar wat zou hij ervoor terugkrijgen?’'];
+
+const SPOT={
+ heg:['pad4','Een soldaat houdt zijn hand op.',['Zijn blik','Het pad achter hem']],
+ wei:['pad6','Een bewoonster waarschuwt je bij het hek.',['Haar hand','De weg langs de muur']],
+ a:['school-eerste-contact','Het meisje wil weten wat er buiten gebeurt.',['De mensen bij de ingang','De soldaten op straat']],
+ b:['cafe-opruimen','De zaal moet weer open.',['De spullen bij de bar','Het werk bij de emmer']],
+ c:['meester-ontmoeting','James zoekt contact met de mensen bij de school.',['De mensen bij de muur','De Amerikaan bij de weg']],
+ d:['cafe-bedden','De zaal heeft een andere bestemming gekregen.',['De cafétafel','De bedden']],
+ feest:['cafe-bevrijding','Buiten begroeten inwoners de Amerikanen.',['De mensen bij de deur','De omhelzing op straat']],
+ stil:['school-kelder','Een gezin bracht de nacht nog in de kelder door.',['Het meisje','De vrouw naast haar']]
+};
+function checkpoint(id){return id.endsWith('-welcome')?0:id.endsWith('-verbind-2')?1:id.endsWith('-afscheid')?2:-1}
+function spotKey(k){return k===0?state.path:k===1?'abcd'[state.start]:state.field[1].choice?'stil':'feest'}
+function fieldwork(k,index){
+ const key=spotKey(k),[pic,line,details]=SPOT[key],old=state.field[k]||{},first=state.field[0];
+ const titles=['Je eerste indruk','Wat zou jij doen?','Kijk nog eens terug'];
+ const prompt=k===0?'Wat verwacht je in het dorp? Leg uit welk detail je dat idee geeft.':k===1?'Je hebt tijd voor één gesprek. Bij wie blijf je staan?':'Welke ontdekking bevestigt of verandert je eerste indruk? Gebruik ook een aanwijzing uit je reis.';
+ modal(titles[k],'<p>'+escapeHtml(line)+'</p><div id="look"><img alt="'+escapeHtml(line)+'" src="beelden/'+pic+'.webp"></div><p id="found" aria-live="polite">Tik op iets dat je opvalt.</p><div id="decision"></div>');
+ const box=$('decision'),found=$('found'),look=$('look');
+ const choices=[['Ik verwacht dat mensen naar buiten komen.','Ik verwacht dat mensen binnen blijven.'],['Ik zoek iemand op straat die me meer kan vertellen.','Ik blijf bij iemand die nog twijfelt of het veilig is.'],['Ik blijf bij mijn eerste indruk.','Ik zie het nu anders.']][k];
+ const record=state.field[k]=old;
+ function select(side){
+  record.side=side;record.detail=details[side];record.question=onderweg64[key][side];save();found.textContent=record.detail+' · '+record.question;
+  [...look.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===side)));
+  box.replaceChildren();let p=document.createElement('p');p.textContent=prompt;box.append(p);
+  for(const [i,label] of choices.entries())box.append(addButton(label,()=>{
+   record.choice=i;record.label=label;save();explain()
+  },false));
+ }
+ function explain(){
+  modal(titles[k],'<p>'+escapeHtml(record.label)+'</p><p>'+escapeHtml(record.detail)+'</p><div id="explain"></div>');
+  const m=$('explain');
+  if(k===2){
+   const select=document.createElement('select');select.id='proof';select.setAttribute('aria-label','Kies een aanwijzing');select.add(new Option('Welke aanwijzing gebruik je?',''));
+   state.clues.forEach((c,n)=>select.add(new Option(c.text,String(n))));
+   select.value=record.proof??'';select.onchange=()=>{record.proof=select.value;select.setCustomValidity('');save()};m.append(select)
+  }
+  if(k===1){
+   const response=document.createElement('p');response.textContent=record.choice?'‘Blijf even bij me. Vanaf hier kan ik niet zien wat ze buiten vieren.’':'‘Kijk bij het café. De mensen daar kunnen je vertellen wie ze net begroetten.’';m.append(response);
+  }else{
+   const hint=document.createElement('p');hint.textContent=k===2?'Eerder dacht je “'+first.label+'” Je schreef “'+first.note+'”':line;m.append(hint);
+   const question=document.createElement('label');question.htmlFor='why';question.textContent=prompt;m.append(question);
+   const t=document.createElement('textarea');t.id='why';t.rows=2;t.maxLength=220;t.value=record.note||'';t.oninput=()=>{record.note=t.value;save()};m.append(t);
+  }
+  m.append(addButton('Andere keuze',()=>fieldwork(k,index)),addButton('Bewaar in mijn logboek',()=>{
+   if(k===2&&!record.proof){$('proof').setCustomValidity('Kies een aanwijzing voor je uitleg.');$('proof').reportValidity();return}
+   if(k!==1&&!enough(record.note)){const t=$('why');t.setCustomValidity('Schrijf minstens vier verschillende woorden over je detail.');t.reportValidity();t.oninput=()=>{t.setCustomValidity('');record.note=t.value;save()};return}
+   if(k===1)record.note=vervolg64(state.start,state.path,record.choice).title;record.done=true;save();closeModal();advance(index);
+  },true));
+ }
+ details.forEach((v,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',v);const [x,y]=details64[key][i];b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>select(i);look.append(b)});
+ const help=addButton('Geef een hint',()=>{look.classList.add('hint');found.textContent='Zoek naar '+details.join(' of ').toLowerCase()+'.';help.hidden=true});help.className='tool';found.after(help);
+ look.querySelector('img').onclick=()=>{found.textContent='Kijk nog eens naar de mensen of voorwerpen. Je kunt ook een hint vragen.'};
+ if(details.includes(old.detail))select(details.indexOf(old.detail))
+}
+function enough(v){return new Set((v||'').toLowerCase().match(/[a-zà-ÿ]+/g)||[]).size>=4}
+
+const details64={
+ heg:[[36,38],[77,68]],wei:[[20,49],[69,69]],a:[[26,56],[55,60]],b:[[18,48],[55,73]],c:[[26,44],[53,44]],d:[[20,76],[58,54]],feest:[[26,45],[68,47]],stil:[[20,44],[49,34]]
+};
+const onderweg64={
+ heg:['De soldaat kijkt opzij. Wie kan hij daar zien?','Het pad lijkt leeg. Wat verdwijnt er achter de heg?'],
+ wei:['Ze steekt haar hand op. Voor wie is dat gebaar bedoeld?','De muur ontneemt je een deel van het uitzicht. Wat zou daar zijn?'],
+ a:['Wie staat nog dicht bij het huis?','Welke kant kijkt de soldaat op?'],
+ b:['Wat zou je als eerste terugzetten?','Wat moet er nog gebeuren voordat hier gasten kunnen zitten?'],
+ c:['Wie luistert naar wie?','Hoe zou jij duidelijk maken wie je zoekt?'],
+ d:['Waarvoor zou iemand het kopje nu gebruiken?','Wat moest er wijken om de bedden neer te zetten?'],
+ feest:['Wie kijkt toe vanaf de deur?','Wat kun je uit die omhelzing afleiden?'],
+ stil:['Waar kijkt het meisje naar?','Wat zou je haar willen vragen?']
+};
+function vervolg64(start,path,inside){
+ const a=path==='heg';
+ const views=[
+ ['dorpshart','Een hand op straat','Een man pakt de hand van een soldaat. Wie kijkt er op afstand toe?'],
+ ['opmars-straat','Aan de kant van de weg','De soldaten trekken verder. Welke bewoner zou jij aanspreken?'],
+ ['kopje','Een plek aan tafel','Een kopje staat al klaar. Wat moet er nog gebeuren voor er iemand kan aanschuiven?'],
+ ['venster','Achter het glas','Van hier zie je maar een smal stuk van de straat. Wie kan jou vanaf buiten zien?']
+ ];
+ const [pic,title,body]=views[Number(inside)*2+Number(!a)];
+ return {image:'beelden/'+pic+'.webp',title,body,lead:['Wie zag het gezin vanuit huis?','Wie zou er weer naar het café komen?','Hoe zou je met een onbekende contact maken?','Wie kreeg de zaal weer terug?'][start]};
+}
+SPEAKING['d-keuze-2']=['‘Waar eerst stoelen stonden, staan nu bedden. Wat valt je op?’',['Ik kijk waar er nog ruimte is.','Ik kijk wat er bij het bed ligt.']];
+REACTIONS['d-verbind-2']=['‘Probeer hier maar eens met een dienblad tussendoor te komen. Zie je hoe weinig plaats er over is?’','‘Je keek naar de spullen naast het bed. Waar zouden die voor dienen?’'];
+REACTIONS['b-verbind-3']=['‘Ik heb de deur opengezet. Nu ben ik benieuwd wie er als eerste binnenkomt.’','‘Ik weet nog waar alles stond. Hoe zou jij dat te weten komen als ik er niet was?’'];
+REACTIONS['a-verbind-3']=['‘Ik zag de mensen buiten. Toch sliepen we die nacht weer beneden.’','‘Hoe het voelde? Dat kun je me toch gewoon vragen?’'];
+REACTIONS['c-verbind-3']=['‘Inkt voor sigaretten. Dat had ik vanmorgen niet kunnen bedenken.’','‘Je zoekt een naam? Er kwamen hier zoveel mannen voorbij.’'];
+const kort64={
+ 'd-1-1-onderzoek':'Hoeveel ruimte blijft er tussen de tafels? Waar zou jij een bed kwijt kunnen?',
+ 'd-1-2-onderzoek':'Kijk naar het servies. Wie zou er straks uit die kopjes drinken?',
+ 'd-2-1-onderzoek':'Zoek een plek waar vroeger een tafel had kunnen staan. Wat zie je daar nu?',
+ 'd-2-2-onderzoek':'Welke twee spullen zou je samen gebruiken? Waarvoor?',
+ 'd-2-2-ontdekking':'Je hebt de spullen gezien. Welk verhaal zou de cafébewoonster erbij vertellen?',
+ 'b-2-1-ontdekking':'Stel dat de eerste gast binnenkomt. Wat heb je nog nodig?',
+ 'b-2-2-ontdekking':'Wat kun je weer gebruiken? Wat zou je eerst schoonmaken?',
+ 'c-1-2-ontdekking':'James wijst naar de school. Hoe laat je hem weten dat je de meester zoekt?',
+ 'c-4-2-ontdekking':'‘Wat zou jij iemand aanbieden als je zijn taal niet spreekt?’',
+ 'a-4-2-ontdekking':'‘Ik zag je bij het raam. Kon jij mij ook zien?’',
+ 'b-4-2-ontdekking':'‘Een schaar? Die hebben wij thuis ook. Wat lag er nog meer?’',
+ 'd-4-2-ontdekking':'‘Van de straat kon je ons toch niet zien? We zaten beneden.’',
+ 'a-1-2-ontdekking':'Welke kant van de straat kun je vanaf hier niet zien?',
+ 'a-2-1-ontdekking':'Boven is de straat. Beneden zit je familie. Wat zou jij willen weten?',
+ 'a-2-2-ontdekking':'Kun je van hieruit zien waar de trap uitkomt?'
+};
+for(const [id,body] of Object.entries(kort64))SCENES[id].body=body;
+
+const words66='APPEL BOOM CITROEN DUIF EIK FIETS GRAS HEK INKT JAS KAT LAMP MAAN NEST OOG PAARD RAAM STOEL TAFEL UIL VIS WOLK ZON BROOD DEUR GEIT HUIS KLOK MOLEN PEER ROOS STER'.split(' ');
+const keys66='a-geluid a-uitzicht a-nacht a-nacht-onzeker a-beleving a-bron b-schaar b-verband b-ontmoeten b-inventaris b-sporen b-herstel c-woorden c-gebaar c-ruil c-identiteit c-gast c-kaars d-meubels d-doel d-ziekenhuis d-onzeker d-gevolg d-tijd a-bron-schoolfoto a-bron-cafefoto b-contextspoor b-gevelspoor c-briefgrens c-ander-kaars d-schoolvergelijking d-bronfunctie'.split(' ');
+const shared66=keys66.map((id,i)=>{
+ const scene=Object.values(SCENES).find(s=>s.options.some(o=>o.clue?.id===id));
+ return {code:words66[i]+'-'+(10+(i*37+13)%89),scene,clue:scene.options.find(o=>o.clue?.id===id).clue}
+});
+function code66(c){return shared66.find(r=>r.clue.id===c.id).code}
+function read66(raw,own){
+ const clean=s=>String(s).toUpperCase().replace(/[\s-]/g,'');
+ const found=shared66.find(r=>clean(r.code)===clean(raw));
+ if(!found)return {error:'Die code herken ik niet. Controleer het woord en de twee cijfers.'};
+ if(own.some(c=>c.id===found.clue.id))return {error:'Deze aanwijzing heb je al. Vraag je klasgenoot om een andere vondst.'};
+ return found
+}
+function exchange66(){
+ const own=state.clues[state.ownClue],previous=state.otherCode||'';
+ modal('Wissel een aanwijzing uit','<div id="exchange"><p>Geef deze code aan je klasgenoot.</p><strong>'+code66(own)+'</strong><p>'+escapeHtml(own.text)+'</p><label for="otherCode">Code van je klasgenoot</label><input id="otherCode" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Woord en twee cijfers"><p role="alert" id="codeError"></p><div id="actions"></div></div>');
+ const input=$('otherCode');input.value=previous;
+ function check(){
+  const item=read66(input.value,state.clues);
+  if(item.error){$('codeError').textContent=item.error;input.focus();return}
+  compare66(item,true)
+ }
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
+ $('actions').append(addButton('Terug',()=>group(3)),addButton('Vergelijk platen',check,true));input.focus()
+}
+function compare66(item,preview=false){
+ const mine=state.clues[state.ownClue];
+ const parts=[['Jouw vondst',clueScene(mine),mine],['Van je klasgenoot',item.scene,item.clue]];
+ const body=parts.map(([label,scene,c])=>'<section><small>'+label+' · '+code66(c)+'</small><img alt="'+escapeHtml(scene.title)+'" src="'+scene.image+'"><p>'+escapeHtml(c.text)+'</p></section>').join('');
+ modal('Wat voegt de ander toe?','<div id="pair">'+body+'</div><div id="actions"></div>');
+ $('actions').append(addButton(preview?'Andere code':'Terug',()=>preview?exchange66():group(4)));
+ if(preview)$('actions').append(addButton('Gebruik deze vondst',()=>{changePair68(state.ownClue,item.code);save();group(3)},true))
+}
+
+function feedback67(step,value,sources,previous){
+ const words=s=>(s||'').toLowerCase().match(/[a-zà-ÿ0-9]+/g)||[];
+ const clean=s=>words(s).join(' ');
+ const hints=[
+ 'Welk detail maakt deze aanwijzing belangrijk voor jou?',
+ 'Noem twee gebeurtenissen. Welke kwam eerst?',
+ 'Noem twee mensen. Wat deed of voelde ieder van hen?',
+ 'Vertel de ontdekking van je klasgenoot na alsof je die thuis uitlegt.',
+ 'Leg uit wat de tweede vondst toevoegt aan de eerste.',
+ 'Wat kun je nog niet weten? Stel daar een vraag over.'
+ ];
+ if(!enough(value))return hints[step]+' Gebruik minstens vier verschillende woorden.';
+ if(sources.some(s=>clean(s)===clean(value)))return 'Dat staat al op de kaart. '+hints[step];
+ if(previous.some(s=>clean(s)===clean(value)))return 'Dit schreef je eerder al. '+hints[step];
+ return ''
+}
+
+function changePair68(index,code){
+ const oldCode=state.otherCode||'',next=code||'';
+ if(state.ownClue===index&&oldCode===next)return;
+ const drafts=state.pairNotes??={};
+ const peers=state.peerNotes??={};
+ peers[oldCode]=state.peer||'';
+ drafts[state.ownClue+'|'+oldCode]=state.team.slice(2,4);
+ state.otherCode=next;
+ state.ownClue=index;
+ state.peer=peers[next]||'';
+ const saved=drafts[index+'|'+next]||[];
+ state.team[2]=saved[0]||'';
+ state.team[3]=saved[1]||'';
+}
+
+const questions69={
+ 'a-geluid':'Welke woorden zou je veranderen als het geluid van iemand anders kwam?',
+ 'a-uitzicht':'Wat kon iemand vanuit dit raam missen dat iemand op straat wel zag?',
+ 'a-nacht':'Wat zegt de plek waar het gezin sliep over de nacht? Wat weet je nog niet over hun gevoel?',
+ 'a-nacht-onzeker':'Welke twee redenen kun je bedenken om in de kelder te blijven? Hoe kun je ze uit elkaar houden?',
+ 'a-beleving':'Hoe kan iemand opgelucht zijn en toch binnen willen blijven?',
+ 'a-bron':'Welke zin in jullie uitleg zou je aan het gezin zelf willen voorleggen?',
+ 'b-schaar':'Wat maakt de vondst van verband naast de scharen belangrijk voor jullie uitleg?',
+ 'b-verband':'Wat zou je bij die voorwerpen denken als je het verslag nooit had gelezen?',
+ 'b-ontmoeten':'Wie kon er na het herstel weer iets doen wat eerder niet kon?',
+ 'b-inventaris':'Welk detail van het opruimen ken je alleen uit de schildering?',
+ 'b-sporen':'Wat zou je nog willen weten voordat je uit deze spullen afleidt hoe de zaal werd gebruikt?',
+ 'b-herstel':'Waarom kon het voor de familie langer duren voor het gewone leven terugkwam?',
+ 'c-woorden':'Hoe vertel je dat mensen elkaar begrepen zonder hun precieze woorden te verzinnen?',
+ 'c-gebaar':'Welk ander gebaar had hetzelfde kunnen betekenen? Wat zegt dat over jullie uitleg?',
+ 'c-ruil':'Wat vertelt de ruil over het contact? Weet je ook waarvoor de inkt bedoeld was?',
+ 'c-identiteit':'Hoe beschrijf je de ruil als je de naam van de Amerikaan weglaat?',
+ 'c-gast':'Wat weet je over de gast? Wat zou je het gezin nog willen vragen?',
+ 'c-kaars':'Waardoor zou je twee Amerikanen in dit verhaal voor dezelfde persoon kunnen houden?',
+ 'd-meubels':'Wat veranderde er voor de vaste bezoekers toen de zaal een ander doel kreeg?',
+ 'd-doel':'Wie kon het gebouw nog gebruiken en wie moest een andere plek zoeken?',
+ 'd-ziekenhuis':'Hoe zou een gewonde de zaal beschrijven? En hoe zou de caféhouder dat doen?',
+ 'd-onzeker':'Als de bedden anders stonden, welk deel van jullie uitleg blijft dan overeind?',
+ 'd-gevolg':'Welke dagelijkse gewoonte kon door het andere gebruik van het gebouw veranderen?',
+ 'd-tijd':'Waarom maakt de volgorde van vertrek en opruimen uit voor jullie uitleg?',
+ 'a-bron-schoolfoto':'Welke uitspraak over de school kun je controleren met alleen de buitenkant?',
+ 'a-bron-cafefoto':'Wat kan er tussen die dag en het maken van de foto aan het uitzicht veranderd zijn?',
+ 'b-contextspoor':'Zou jullie uitleg veranderen als de scharen in een andere hoek lagen? Waarom?',
+ 'b-gevelspoor':'Welke tweede bron zou je naast de foto leggen om te weten wat er binnen gebeurde?',
+ 'c-briefgrens':'Wat blijft er van jullie uitleg over als er met de inkt geen brief is geschreven?',
+ 'c-ander-kaars':'Hoe zou je het gesprek beschrijven zonder iemand woorden in de mond te leggen?',
+ 'd-schoolvergelijking':'Kunnen twee kamers achter dezelfde gevel heel anders gebruikt zijn? Geef een voorbeeld.',
+ 'd-bronfunctie':'Wat zou je aan een ooggetuige vragen om de geschilderde zaal te controleren?'
+};
+
+function checkStory69(side=0){
+ const partner=read66(state.otherCode,state.clues).clue;
+ const clue=side?partner:state.clues[state.ownClue];
+ const question=clue?questions69[clue.id]:'Wat hoorde je van je klasgenoot en wat hebben jullie er zelf uit afgeleid?';
+ modal(side?'2 van 2 · De andere vondst':'1 van 2 · Jouw vondst',
+ '<section id="test69"><small>Aanwijzing</small><p id="fact69"></p><small>Jullie uitleg</small><p id="claim69" tabindex="0"></p><strong id="ask69"></strong></section><div id="actions"></div>');
+ excerpt($('fact69'),clue?.text||state.peer);
+ excerpt($('claim69'),state.team[2]);
+ $('ask69').textContent=question;
+ const edit=addButton('Uitleg aanpassen',()=>{group(4);$('task').textContent=question;$('entry').focus()});
+ if(side)$('actions').append(addButton('Terug',()=>checkStory69(0)));
+ $('actions').append(edit,addButton(side?'Naar slotvraag':'Andere vondst',()=>side?group(5):checkStory69(1),true));
+}
+
+ function excerpt(el,text){
+  const parts=text.trim().replace(/\s+/g,' ').match(/.{1,110}(?:\s+|$)|.{1,110}/g)||[''];
+  let index=0;
+  el.textContent=parts[0];
+  if(parts.length<2)return;
+  const next=addButton('',()=>{index=(index+1)%parts.length;render()});
+  next.className='tool';
+  function render(){el.textContent=parts[index];next.textContent=(index===parts.length-1?'Terug naar begin':'Lees verder')+' · '+(index+1)+'/'+parts.length}
+  render();el.after(next)
+ }
+
+function key70(){return state.ownClue+'|'+(state.otherCode||'')}
+function first70(){return state.firstClaims?.[key70()]}
+function remember70(){
+ state.firstClaims??={};
+ state.firstClaims[key70()]??=state.team[2];
+ save()
+}
+function compare70(back){
+ const clean=s=>(s||'').trim().replace(/\s+/g,' ');
+ const first=clean(first70()),now=clean(state.team[2]);
+ const changed=now&&now!==first;
+ modal(changed?'Wat is er veranderd?':now?'Jullie uitleg bleef gelijk':'Jullie eerste uitleg',
+ '<section id="test69"><small>Voor de tegenvragen</small><p id="before70"></p>'+
+ (changed?'<small>Nu</small><p id="now70"></p>':'')+
+ '<strong id="prompt70"></strong></section><div id="actions"></div>');
+ excerpt($('before70'),first);
+ if(changed)excerpt($('now70'),now);
+ $('prompt70').textContent=changed?'Welke woorden hebben jullie aangepast? Welke aanwijzing gaf de doorslag?':now?'Welk detail uit elke vondst ondersteunt jullie uitleg? Wat zou jullie van gedachten doen veranderen?':'Welke twee details willen jullie in de nieuwe uitleg gebruiken?';
+ $('actions').append(addButton('Terug',back),addButton('Uitleg aanpassen',()=>{group(4);$('entry').focus()},true))
+}
