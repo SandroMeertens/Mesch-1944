@@ -454,7 +454,6 @@ function meeting74(){
 }
 
 Object.assign(SCENES['a-2-1-onderzoek'],{title:'Onder één deken',body:'Kijk naar de schoenen. Wie zou er naast het meisje kunnen zitten? Bedenk twee mogelijkheden. Welk detail mis je om te kunnen kiezen?'});
-Object.assign(SCENES['a-4-1-ontdekking'],{title:'Aan tafel met James',body:'‘Ga eens tegenover me zitten. Nu zie ik je goed. Op straat keek ik naar de ramen en liep ik je misschien zomaar voorbij.’'});
 Object.assign(SCENES['b-5-2-ontdekking'],{title:'Een pet aan de haak',body:'De pet hangt er nog. Is de eigenaar net weg of komt hij zo terug? Bedenk wat je aan de vrouw zou vragen om daarachter te komen.'});
 Object.assign(SCENES['c-ander-5-1-onderzoek'],{title:'Een vel papier',body:'De soldaat vouwt het papier dicht. Welke zin over de ruil zou jij thuis durven voorlezen? Het verslag noemt inkt en sigaretten. Wat er in een brief stond, weten we niet.'});
 Object.assign(SCENES['d-5-1-ontdekking'],{title:'Een lege bank',body:'Een voorbijganger ziet een lege bank en denkt dat het café dicht is. Wat zou jij hem vertellen over het gebruik van de zaal?'});

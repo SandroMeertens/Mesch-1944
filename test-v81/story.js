@@ -2843,7 +2843,7 @@ const APPROACHES = {
 // Verbeelde gesprekken. De leerling kiest wat de tweede persoon te horen krijgt.
 const talks73={
  'a-4-1':['Je haalt James in','‘Hé, je komt me achterna! Ik zag alleen de buitenkant van dat huis. Wat viel jou op?’',
- ['De ramen. Kon je ons zien?','schoolwoning','Aan de overkant','‘Ik zag de ramen wel. Maar als jij daarachter stond, heb ik je gemist. Zag jij mij wel?’'],
+ ['De ramen. Kon je ons zien?','james-tafel','Aan tafel met James','‘Vanaf de weg zag ik de ramen wel. Jou zag ik pas hier aan tafel. Kon jij mij van binnenuit herkennen?’'],
  ['De trap. We hoorden iemand lopen.','school-trap','Voetstappen','‘Ik was buiten. Ik kan je niet vertellen van wie die stappen waren. Kon je horen of ze dichterbij kwamen?’']],
  'a-4-2':['Bij de cafédeur','‘Je bleef bij mij. Die soldaat is de hoek al om. Wat wil je nog weten?’',
  ['Ik wil weten wat jij vanaf hier zag.','portret-cafebewoonster','Een stukje straat','‘De mensen vlak voor mijn deur. Van wie er binnen bij de school zat, wist ik niks. Jij wel?’'],
