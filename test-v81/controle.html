@@ -1,0 +1,19 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><title>Mesch 1944 · Schermcontrole</title>
+<style>body{background:#122421;color:#faf3e3;font:17px/1.6 system-ui;margin:4vw}button,a{color:#f5d490;font:inherit}button{background:#28443e;border:1px solid;padding:.4em 1em}iframe{position:fixed;left:-3000px;top:0;border:none}li{margin:1em 0}</style>
+<h1>Schermcontrole · V81</h1><p>Meet de ruimte voor de verhaaltekst, gesprekken en groepsopdrachten. De proef gebruikt voorbeeldantwoorden en slaat niets op. De platen zelf worden tijdens de meting overgeslagen.</p>
+<button id="go">Start controle</button> <a href="index.html">Naar het spel</a><ol id="results" aria-live="polite"></ol>
+<script>
+const sizes=[[390,844],[844,390],[1024,768],[360,740],[1280,720],[1366,768]];
+let frame,html,i;
+function run(){
+ frame?.remove();if(i===sizes.length){go.disabled=false;go.textContent='Opnieuw meten';return}
+ const [w,h]=sizes[i];frame=document.createElement('iframe');frame.title='Proef';frame.setAttribute('sandbox','allow-scripts');frame.width=w;frame.height=h;
+ frame.srcdoc=html.replace('</body>','<script src="meting.js"><\/script></body>');
+ document.body.append(frame)
+}
+window.onmessage=e=>{
+ if(!frame||e.source!==frame.contentWindow||typeof e.data!=='string')return;
+ const li=document.createElement('li');li.textContent=sizes[i].join(' × ')+' — '+e.data;results.append(li);i++;run()
+};
+go.onclick=async()=>{go.disabled=true;go.textContent='Bezig met meten…';results.replaceChildren();i=0;html=await (await fetch('index.html')).text();run()}
+</script></html>
