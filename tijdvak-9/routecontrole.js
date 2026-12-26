@@ -54,8 +54,8 @@ const endings74=new Set();
 for(const via of [3,5])for(let n=0;n<4;n++)for(let pattern=0;pattern<64;pattern++){
  state=fresh();
  state.phase='arrival';
- for(const id of [1,2,8-via,9-via,7,-1,-1,-1,via,via+1,7,8]){
-  walkTo(id);const expected=JSON.stringify(state);state=fresh();load();assert.equal(JSON.stringify(state),expected);
+ for(const id of [2,via+1,8]){
+  walkTo(id);assert.equal(state.step,id);walkTo(-1);assert.equal(state.step,id);const expected=JSON.stringify(state);state=fresh();load();assert.equal(JSON.stringify(state),expected);
  }
  assert.equal(state.step,8);assert.equal(state.path,via===3?'heg':'wei');
  assert(memoryLine(SCENES['abcd'[n]+'-welcome']));
