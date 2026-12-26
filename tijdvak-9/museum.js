@@ -31,8 +31,12 @@ const error=t=>el('err').textContent=t;
 function view(label,title,body,actions=''){error('');el('page').innerHTML='<small>'+label+'</small><h2 tabindex="-1">'+esc(title)+'</h2>'+body+'<footer>'+actions+'</footer>';el('page').querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)}
 const game=()=>JSON.parse(localStorage.getItem(gameKey)||'null');
 const pages=[1,1,2,2,3,4],seat=()=>s?.seat?'B':'A';
+function atBorder(){
+ if(s)return home();
+ view('Aan de grens · 1916','De weg houdt hier op','<p>Een rij palen loopt dwars door het veld. Tussen de palen zitten draden. De vrouw wijst naar de overkant.</p><p>‘Daar woont mijn zus. Vroeger liep ik zo naar haar toe. Nu staat er stroom op de draad.’</p><p>Volg elk een ander spoor.</p><div class="grid">'+button('A · Volg de grens','start(0)',true)+button('B · Reis verder naar de vrede van 1918','start(1)',true)+'</div>',button('Leerkracht','teacher()'))
+}
 function home(){
- if(!s)return view('1914–1918 · De grens','Een draad door het landschap','<p>Een elektrische versperring snijdt de weg naar België af. Nederland is neutraal. Toch verandert het leven aan de grens.</p><p>Kies elk een ander spoor. Omcirkel je letter op papier.</p><div class="grid">'+button('A · Volg de grens','start(0)',true)+button('B · Ga naar de vrede van 1918','start(1)',true)+'</div>',button('Leerkracht','teacher()'));
+ if(!s)return view('1916 · Een verbeeld verhaal','‘Blijf staan!’','<p>Je loopt over een veldweg richting België. Een vrouw met een fiets haalt je in. Ze remt zo hard dat het grind onder haar wielen wegschiet.</p><p>‘Daar, achter de heg, staan palen.’ Ze stapt af. ‘Loop maar met me mee. Blijf wel aan deze kant.’</p>',button('Loop mee tot aan de heg','atBorder()',true)+button('Leerkracht','teacher()'));
  const i=s.i;
  if(i===5)return view('Les F · Blad 4','Jullie museum voor groep 6','<p>De reis zit erop. Leg jullie papieren logboeken naast elkaar. Maak samen de vijf museumzinnen en presenteer elk één voorbeeld.</p>',link(7,'Presentatieles')+button('Leerkracht','teacher()'));
  const [tag,title,n]=lessons[i],d=lessons[i][4+(s.seat+i)%2],j=s.picks[i];
