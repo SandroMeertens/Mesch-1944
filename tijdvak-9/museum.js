@@ -32,8 +32,19 @@ function view(label,title,body,actions=''){error('');el('page').innerHTML='<smal
 const game=()=>JSON.parse(localStorage.getItem(gameKey)||'null');
 function home(){
  if(!s)return view('De wereldoorlogen · Onderzoek voor twee','Het museum van twee stemmen','<p>Hoe veranderden twee oorlogen het leven van gewone mensen? Jullie bouwen samen een museum voor groep 6. Speel elk op een eigen apparaat. Gebruik dit spel verspreid over de lessen.</p><div class="grid">'+button('Ik maak een tweetal','join(0)',true)+button('Ik heb een startcode','join(1)')+'</div>',button('Voor de leerkracht','teacher()')+link(0,'De lessen'));
- const ready=s.notes.every(Boolean);
- view('Tweetal '+s.id+' · Speler '+'AB'[s.seat]+' · '+s.notes.filter(Boolean).length+' van 5','Jullie museum in opbouw','<p>Onderzoek elk een andere kant van de les. Bewaar je vondst voor je maatje.</p><div class="grid">'+lessons.map(([tag,title],i)=>button('<small>'+tag+(s.notes[i]?' · bewaard':'')+'</small><br>'+title,'chapter('+i+')')).join('')+button('Les F · Presentatie<br>'+(ready?'Voeg beide logboeken samen':'Bekijk de eindopdracht'),'finish()',true)+'</div>',button('Mijn logboek','book()')+button('Leerkracht','teacher()'))
+ const i=s.notes.findIndex(x=>!x),done=s.notes.filter(Boolean).length;
+ const title=i<0?'Les F · Samen presenteren':lessons[i][0]+' · '+lessons[i][1];
+ const label=i<0?(s.stage==='done'?'Bekijk jullie museum':s.partner?'Verder met de presentatie':'Voeg jullie kaarten samen'):s.sources?.[i]||s.picks[i]!=null?'Verder met deze les':'Start deze les';
+ view('Tweetal '+s.id+' · Speler '+'AB'[s.seat]+' · '+done+' van 5 vondsten',title,
+ '<p>'+lessons.map((l,j)=>(s.notes[j]?'✓ ':'')+l[0]).join(' &nbsp; → &nbsp; ')+' → Les F</p><p>'+(i<0?'Jullie gaan op één scherm verder. Houd het andere logboek erbij.':(done?'Je vondst is bewaard. Ga verder als de klas aan deze les begint.':'Speel één hoofdstuk per les. Je voortgang blijft in deze browser bewaard.'))+'</p>'+(i===4&&game()&&!game().finished?'<a class="gold" href="mesch.html">Verder in Mesch</a>':button(label,i<0?'resumeFinal()':'chapter('+i+')',true)),
+ button('Mijn logboek','book()')+button('Leerkracht','teacher()'))
+}
+function resumeFinal(){
+ if(!s.partner)return finish();
+ if(s.stage==='done')return showMuseum();
+ if(s.stage==='slot')return exhibit();
+ if(s.stage==='room')return present(s.last);
+ plan()
 }
 function join(seat){
  const id=seat?'':String(1000+Math.floor(Math.random()*9000));
@@ -47,29 +58,30 @@ function card(i,seat=s.seat,pick=s.picks[i]){
  const data=lessons[i][4+(seat+i)%2];return [data[0],data[1+2*pick],data[2+2*pick]]
 }
 function observe(i){
+ const d=lessons[i][4+(s.seat+i)%2];
  const l=lessons[i],a=(s.sources??=[])[i]??=['','','',''];
- view(l[0]+' · Kijkonderzoek',l[3],'<p>Bekijk de lesplaat en lees de tekst. Noteer drie dingen die je ziet. Bespreek daarna wat ze kunnen betekenen.</p><div class="grid">'+a.slice(0,3).map((v,j)=>'<label>Detail '+(j+1)+'<input id="d'+j+'" maxlength="90" value="'+esc(v)+'"></label>').join('')+'</div><p><label>Welke vraag wil je aan je maatje stellen?<input id="d3" maxlength="160" value="'+esc(a[3])+'"></label></p>',link(l[2],'Open de les')+button('Verder','observed('+i+')',true));
+ view(l[0]+' · Kijkonderzoek',l[3],'<p>Bekijk de lesplaat en lees de tekst. Noteer drie dingen die je ziet. Bespreek daarna wat ze kunnen betekenen.</p><div class="grid">'+a.slice(0,3).map((v,j)=>'<label>Detail '+(j+1)+'<input id="d'+j+'" maxlength="90" value="'+esc(v)+'"></label>').join('')+'</div><p><label>Welke vraag wil je aan je maatje stellen?<input id="d3" maxlength="160" value="'+esc(a[3])+'"></label></p>',link(l[2],'Open de les')+(s.picks[i]!=null?button('Terug naar mijn vondst','observed('+i+')',true):'<b>'+d[0]+' · Kies één spoor</b>'+[0,1].map(j=>button(d[1+j*2],'observed('+i+','+j+')')).join('')));
  a.forEach((v,j)=>el('d'+j).oninput=e=>{a[j]=e.target.value;save()})
 }
-function observed(i){
+function observed(i,j){
  const a=s.sources[i];
  if(new Set(a.slice(0,3).map(x=>x.trim().toLowerCase()).filter(Boolean)).size!==3||!valid(a[3]))return error('Noteer drie verschillende details en stel een vraag van minstens vier verschillende woorden.');
- (s.seen??=[])[i]=true;save();chapter(i)
+ (s.seen??=[])[i]=true;save();if(s.picks[i]!=null)return write(i);pick(i,j)
 }
 function details(i){
  const a=s.sources?.[i];return a?'<p><b>'+lessons[i][0]+' · Lesplaat</b> · '+a.slice(0,3).map(esc).join(' / ')+'<br>'+esc(a[3])+'</p>':''
 }
 function chapter(i){
  const [tag,title,n,q]=lessons[i],d=lessons[i][4+(s.seat+i)%2];
- if(s.notes[i])return write(i);if(s.picks[i]!=null)return challenge(i);
+ if(s.notes[i]||s.passed?.[i])return write(i);if(s.picks[i]!=null)return challenge(i);
  if(i===4&&!game()?.finished)return view(tag+' · Bevrijding en herinneren',title,'<img alt="Geschilderd Mesch van boven" src="beelden/vogelvlucht.webp"><p>Speel ieder de reis door Mesch. Volg je eigen route. Na drie aanwijzingen en het afscheid keer je terug om je vondst te verbinden met een Stolperstein uit les D.</p>','<a class="gold" href="mesch.html">'+(game()?'Verder in Mesch':'Ga naar Mesch')+'</a>'+link(n,'Open les D'));
- if(!s.seen?.[i])return observe(i);
- view(tag+' · '+title,q,details(i)+'<p><strong>'+d[0]+'</strong> · Kies één spoor. Je maatje onderzoekt iets anders.</p><div class="grid">'+[0,1].map(j=>button(d[1+j*2],'pick('+i+','+j+')')).join('')+'</div>',link(n,'Bekijk de lesplaat')+button('Terug','home()'))
+ observe(i)
 }
 function pick(i,j){s.picks[i]=j;save();challenge(i)}
 function write(i){
+ (s.passed??=[])[i]=true;save();
  const [tag,title,n,q]=lessons[i],c=card(i);
- view(tag+' · '+c[0],c[1],'<div class="paper"><small>Onderzoekskaart · samenvatting</small><p>'+c[2]+'</p></div>'+(i===4?'<p>'+game().clues.map(x=>esc(x.text)).join(' ')+'</p>':'')+'<label>'+q+' Gebruik een detail uit de les'+(i===4?' en je reis':'')+'.<textarea id="note" rows="3" maxlength="420">'+esc(s.drafts?.[i]??s.notes[i])+'</textarea></label>',button('Mijn lesplaat','observe('+i+')')+link(n,'Lesbron')+button('Bewaar mijn vondst','keep('+i+')',true));
+ view(tag+' · '+c[0],c[1],'<div class="paper"><small>Onderzoekskaart · samenvatting</small><p>'+c[2]+'</p></div>'+(i===4?'<p>'+game().clues.map(x=>esc(x.text)).join(' ')+'</p>':'')+(i===0?'<p>1914–1918 · Eerste Wereldoorlog &nbsp; 1939 · Oorlog in Europa &nbsp; 1940 · Inval in Nederland</p>':'')+'<label>'+q+' Gebruik een detail uit de les'+(i===4?' en je reis':'')+'.<textarea id="note" rows="3" maxlength="420">'+esc(s.drafts?.[i]??s.notes[i])+'</textarea></label>',button('Mijn lesplaat','observe('+i+')')+link(n,'Lesbron')+button('Bewaar mijn vondst','keep('+i+')',true));
  el('note').oninput=e=>{(s.drafts??=[])[i]=e.target.value;save()}
 }
 function valid(t){return new Set(t.toLowerCase().match(/[a-zà-ÿ]+/g)||[]).size>=4}
@@ -90,11 +102,13 @@ function merge(){
  s.partner=p;save();plan()
 }
 function plan(){
- view('Les F · Voorbereiding','Wat willen jullie bezoekers laten ontdekken?','<label>Onze eigen onderzoeksvraag<input id="q" maxlength="150" value="'+esc(s.q)+'" placeholder="Hoe veranderde …?"></label><p>Neem om de beurt het woord. De één vertelt, de ander vult aan met een detail uit het eigen logboek.</p>',link(7,'Presentatieles')+button('Maak de museumteksten','begin()',true)+(s.answers.filter(Boolean).length===5?button('Naar de slotvraag','exhibit()'):''));
+ s.stage='plan';s.last=0;save();
+ view('Les F · Voorbereiding','Wat willen jullie bezoekers laten ontdekken?','<label>Onze eigen onderzoeksvraag<input id="q" maxlength="150" value="'+esc(s.q)+'" placeholder="Hoe veranderde …?"></label><p>Neem om de beurt het woord. De één vertelt, de ander vult aan met een detail uit het eigen logboek.</p>',link(7,'Presentatieles')+button('Maak de museumteksten','begin()',true)+(s.answers.filter(x=>valid(x||'')).length===5?button('Naar de slotvraag','exhibit()'):''));
  el('q').oninput=e=>{s.q=e.target.value;save()}
 }
-function begin(){if(!valid(s.q))return error('Formuleer jullie eigen vraag in ten minste vier woorden.');present(s.last||0)}
+function begin(){if(!valid(s.q||''))return error('Formuleer jullie eigen vraag in ten minste vier woorden.');present(s.last||0)}
 function present(i){
+ s.stage='room';save();
  s.last=i;save();
  const l=lessons[i],pair=s.seat?[s.partner,s]:[s,s.partner];
  view('Zaal '+(i+1)+' van 5 · '+('AB'[i%2])+' begint',l[1],'<div class="grid">'+pair.map((p,j)=>{const c=card(i,j,p.picks[i]);return '<div class="paper"><small>'+('AB'[j])+' · '+c[1]+'</small><p>'+c[2]+'</p></div>'}).join('')+'</div><label>'+l[6]+' Verwerk beide kaarten en één detail dat je maatje voorleest. Schrijf voor groep 6.<textarea id="answer" rows="3" maxlength="550">'+esc(s.answers[i]||'')+'</textarea></label>',link(l[2],'Lesbron')+button('Terug',i?'present('+(i-1)+')':'plan()')+button(i===4?'Naar de slotvraag':'Volgende zaal','next('+i+')',true));
@@ -102,16 +116,19 @@ function present(i){
 }
 function next(i){if(!valid(s.answers[i]||''))return error('Vertel in je eigen woorden wat jullie samen ontdekten.');if(i===4)exhibit();else present(i+1)}
 function exhibit(){
+ if(!valid(s.q||''))return error('Vul eerst jullie onderzoeksvraag in.');
+ s.stage='slot';save();
  view('Les F · Slotvraag',s.q,'<p>Geef samen antwoord in taal die groep 6 begrijpt. Kies uit twee verschillende zalen een voorbeeld en leg uit hoe die voorbeelden jullie antwoord steunen.</p><details><summary>Lees de vijf zaalteksten terug</summary>'+lessons.map((l,i)=>'<p><b>'+l[0]+'</b> · '+esc(s.answers[i])+'</p>').join('')+'</details><label>Ons antwoord<textarea id="slot" rows="4" maxlength="650">'+esc(s.slot)+'</textarea></label><p>Kan ieder van jullie één voorbeeld uitleggen en de lesbron aanwijzen?</p>',button('Terug','present(4)')+button('Open ons museum','showMuseum()',true));
  el('slot').oninput=e=>{s.slot=e.target.value;save()}
 }
 function showMuseum(){
  if(!valid(s.slot||'')||s.slot.trim().split(/\s+/).length<12)return error('Geef een antwoord met voorbeelden in minstens twaalf woorden.');
 
- view('Groep 8 · Museum van twee stemmen',s.q,lessons.map((l,i)=>'<section><h3>'+l[1]+'</h3><p>'+esc(s.answers[i])+'</p></section>').join('')+'<section class="paper"><h3>Ons antwoord</h3><p>'+esc(s.slot)+'</p></section><p><b>Voor de bezoekers</b> · Welk verhaal wil jij blijven doorvertellen en waarom?</p>',button('Slotvraag','exhibit()')+button('Aanpassen','present(0)')+button('Afdrukken of opslaan als pdf','window.print()',true)+link(7,'Presentatietips'))
+ s.stage='done';save();
+ view('Groep 8 · Museum van twee stemmen',s.q,lessons.map((l,i)=>'<section><h3>'+l[1]+'</h3><p>'+esc(s.answers[i])+'</p></section>').join('')+'<section class="paper"><h3>Ons antwoord</h3><p>'+esc(s.slot)+'</p></section><p><b>Voor de bezoekers</b> · Welk verhaal wil jij blijven doorvertellen en waarom?</p>',button('Slotvraag','exhibit()')+button('Aanpassen','plan()')+button('Afdrukken of opslaan als pdf','window.print()',true)+link(7,'Presentatietips'))
 }
 function teacher(){
- view('Voor de leerkracht','Eén game voor tijdvak 9','<p>Gebruik twee apparaten per tweetal en steeds dezelfde browser. De opslag is lokaal. Codes delen kaartkeuzes, geen namen of teksten. Laat de kinderen de startcode meteen vergelijken.</p><p>Start elke les bij de oorspronkelijke praatplaat en leestekst. De korte spelopdrachten volgen de trigger en A, B en C. Bij D spelen leerlingen de interactieve reconstructie van Mesch. Gebruik een echte lesbron voor het levensverhaal bij een Stolperstein. Bespreek het verschil tussen schuilen en onderduiken.</p><p>Bij F combineren de leerlingen hun kaarten en beantwoorden hun vraag met voorbeelden uit twee zalen. Laat ieder één voorbeeld toelichten aan groep 6. Beoordeel samenhang, brongebruik en de bijdragen van beide kinderen. Het spel controleert geen open antwoorden op inhoud.</p>',link(1,'Doel en werkwijze')+button('Terug','home()')+(s?button('Nieuwe klas op dit apparaat','reset9()'):''))
+ view('Voor de leerkracht','Eén game voor tijdvak 9','<p>Volg de vaste volgorde van de trigger tot en met les F. Stop na elke vondst bij het overzicht. Gebruik twee apparaten per tweetal en steeds dezelfde browser. De opslag is lokaal. Codes delen kaartkeuzes, geen namen of teksten. Laat de kinderen de startcode meteen vergelijken.</p><p>Start elke les bij de oorspronkelijke praatplaat en leestekst. De korte spelopdrachten volgen de trigger en A, B en C. Bij D spelen leerlingen de interactieve reconstructie van Mesch. Gebruik een echte lesbron voor het levensverhaal bij een Stolperstein. Bespreek het verschil tussen schuilen en onderduiken.</p><p>Bij F combineren de leerlingen hun kaarten en beantwoorden hun vraag met voorbeelden uit twee zalen. Laat ieder één voorbeeld toelichten aan groep 6. Beoordeel samenhang, brongebruik en de bijdragen van beide kinderen. Het spel controleert geen open antwoorden op inhoud.</p>',link(1,'Doel en werkwijze')+button('Terug','home()')+(s?button('Nieuwe klas op dit apparaat','reset9()'):''))
 }
 function reset9(){if(confirm('Deze twee lokale logboeken (tijdvak 9 en Mesch) en de gezamenlijke teksten op dit apparaat wissen?')){localStorage.removeItem(key);localStorage.removeItem(gameKey);s=null;home()}}
 if(location.hash==="#les-d"&&s&&game()?.finished){history.replaceState(null,"",location.pathname);chapter(4)}else home()
@@ -120,13 +137,13 @@ function challenge(i){
  const source='<div class="paper"><small>'+c[1]+'</small><p>'+c[2]+'</p></div>';
  if(i===0){
   const events=['Begin van de Eerste Wereldoorlog','Einde van de Eerste Wereldoorlog','Begin van de Tweede Wereldoorlog in Europa','Duitse inval in Nederland'],years=[1914,1918,1939,1940];
-  let order=[];
+  let order=s.order??=[];if(order.length===4)return write(0);
   function timeline(hint=''){
    view('Trigger · Bouw de tijdlijn','Wat kwam het eerst?',source+'<p>'+order.map(x=>years[x]+' · '+events[x]).join('<br>')+'</p><p>'+hint+'</p><div id="events" class="grid"></div>');
    for(const n of (k?[2,0,3,1]:[3,1,0,2]))if(!order.includes(n)){
     const b=document.createElement('button');b.textContent=events[n];b.onclick=()=>{
      if(n!==order.length)return timeline('Dit was in '+years[n]+'. Zoek eerst een eerdere gebeurtenis.');
-     order.push(n);if(order.length<4)timeline();else view('Tijdlijn voltooid','Van 1914 naar 1940',order.map(x=>'<p>'+years[x]+' · '+events[x]+'</p>').join(''),button('Mijn vondst','write(0)',true))
+     order.push(n);save();if(order.length<4)timeline();else write(0)
     };el('events').append(b)
    }
   }return timeline()
