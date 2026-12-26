@@ -268,7 +268,7 @@
 .voice83{border-left:3px solid #d5b279;padding:.35em .8em;color:#f6e5c4;font-family:Georgia,serif;line-height:1.35}
 #actions83{display:grid;gap:.38em}#actions83 button{margin:0}#actions83 button.tool{justify-self:start;margin-top:.35em}
 #prompt83{font-weight:600}#result83{color:#e5ca9d}
-</style><style>.panel .remembered{line-height:1.32}.loading-scene .choices{opacity:.65}.panel.endpanel .item{line-height:1.3}@media(min-aspect-ratio:4/3){#panel.panel.endpanel{width:48%;max-height:85%}}</style></head>
+</style><style>.panel .remembered{line-height:1.32}.loading-scene .choices{opacity:.65}.panel.endpanel .item{line-height:1.3}@media(min-aspect-ratio:4/3){#panel.panel.endpanel{width:48%;max-height:85%}}</style><style>.memoryD #plate{visibility:hidden}.memoryD #panel.panel{width:min(90%,40em);left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:78%;border-top:3px solid #d6b36c}.memoryD .legend{display:none}.memoryD #panel h2{color:#f2d394}</style></head>
 <body><main id="frame" class="frame"><img id="plate" class="plate" alt="" src="beelden/vogelvlucht.webp"><div class="shade"></div><div id="hotspots" class="hotspots" role="group" aria-label="Aanklikbare details in de schildering"></div><span class="loading-note" aria-hidden="true">Beeld laden…</span><div class="toolbar" id="toolbar" hidden><span class="brand">Mesch 1944</span><div class="tools"><button class="tool" id="wind" hidden>Geluid aan</button><button class="tool" id="listen" aria-label="Lees de huidige scène hardop"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> Luister</button><button class="tool" id="view">Bekijk plaat</button><button class="tool" id="fullscreen">Volledig scherm</button><button class="tool" id="teacher">Leerkracht</button></div></div><section class="arrival" id="arrival" aria-label="Dorpsstraat" hidden><div class="arrival-note"><span class="eyebrow">Mesch · 12 september 1944</span><h1>Kijk rond in het dorp</h1><p>Loop naar een plek in het dorp. Pas daar ontdek je wie je ontmoet.</p><div id="arrivalFallback" class="arrival-fallback" hidden></div></div></section><section id="walk" hidden aria-live="polite"></section><div id="panel" class="panel" aria-live="polite" hidden></div><div id="counter" class="counter" hidden></div><span class="legend" id="legend" hidden>Historische reconstructie</span>
 <section id="cinema" aria-label="Documentaireopening"><div id="documentary" class="documentary" hidden><img class="doc-image doc-aerial" id="docAerial" src="beelden/vogelvlucht.webp" alt="Verbeelde vogelvlucht over Mesch"><img class="doc-image doc-street" id="docStreet" src="beelden/pad0.webp" alt="Weiland bij de grens"><img class="doc-image" id="soldier" src="beelden/portret-james.webp" alt="James aan de dorpsrand"><div class="doc-vignette"></div><div class="doc-location">MESCH · ZUID-LIMBURG · 1944</div><div class="doc-caption" aria-live="polite"><h2 id="docTitle"></h2><p id="docSubtitle"></p></div><div class="doc-reconstruction">Historische reconstructie · geen archieffilm</div></div><div id="cover" class="center"><div class="opening"><span class="eyebrow">12 september 1944 · Zuid-Limburg</span><h1>Mesch 1944</h1><p>Voorbij de grens · Vier verhalen uit één dorp</p><button hidden id="clip78" title="Kies een eigen video voor de introductie op dit apparaat">James · eigen video</button><input type="file" id="file78" accept="video/mp4,video/webm" hidden><button id="play" class="choice primary">Start de reis</button><button id="skip" class="secondary">Begin bij de grens</button><p class="notice" id="filmStatus" role="status"></p></div></div><div id="filmTools" class="filmtools" hidden><span class="doc-time"><progress id="docProgress" value="0" max="25" aria-label="Voortgang documentaire"></progress><span id="docClock">0:00 / 0:25</span></span><button class="tool" id="pause">Pauze</button><button class="tool" id="mute">Geluid uit</button><button class="tool" id="skipPlaying">Naar de grens →</button></div></section>
 <div id="overlay" class="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><span id="status" role="status" class="sr-only"></span></main>
@@ -284,7 +284,7 @@ const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margr
 let state=fresh();
 let storageOK=true, reading=false, plateSeq=0, focusPlate=false, inModal=false, previousFocus=null, soundContext;
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY15='mesch-pitch-route15';
+const KEY15='mesch-les-d-v1';
 function fresh(){return {phase:'film',sound:false,path:null,scene:null,steps:[]}}
 function save(){try{sessionStorage.setItem(KEY15,JSON.stringify(state))}catch{storageOK=false}}
 function load(){try{const x=JSON.parse(sessionStorage.getItem(KEY15));if(x&&['arrival','scene','end'].includes(x.phase)&&Array.isArray(x.steps)&&x.steps.length<=14&&x.steps.every((j,n)=>j===0||j===1&&branches.includes(n)))state=x}catch{storageOK=false}}
@@ -298,39 +298,55 @@ function route15(v){
  const page=(img,title,body,opts,tag='',note='')=>({image:'beelden/'+img+'.webp',title,body,opts,tag,note});
  const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
  if(n===0)return page('pad2','Twee paden naar Mesch','Links ligt de boomgaard. Rechts loopt het pad langs de wei. Neem elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'Bij de grens');
- if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Blad 3 · 1   Noteer je pad en je eerste indruk.');
- if(n===2)return page('dorpsstraat','De eerste huizen',road?'Een Amerikaan loopt langs de huizen. Bij het café zie je sporen van de bezetting.':'Bij de school beweegt een gordijn. Verderop staat de deur van het café open.',road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september');
+ if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
+ if(n===2)return page('dorpsstraat','De eerste huizen',road?'Een Amerikaan loopt langs de huizen. Bij het café zie je sporen van de bezetting.':'Bij de school beweegt een gordijn. Verderop staat de deur van het café open.',road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september 1944');
  const q=k=>get('keuze-'+k), labels=s=>s.options.map(o=>o.label);
  const who=ROLES[r].name,one=get('1-'+(1+v[3])+'-onderzoek'),two=get('2-'+(1+v[5])+'-onderzoek'),three=get('3-'+(1+v[7])+'-onderzoek');
  if(n===3)return card(get('welcome'),labels(q(1)),who,['‘Van beneden hoor ik de straat, maar ik kan niets zien. Kijk jij eens voor me?’','‘Je komt net van buiten. Hierbinnen herken ik mijn eigen café haast niet meer. Kijk eens wat er ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt terug naar de bezetting. Deze Duitse soldaat is een bedacht personage. Zoek in de zaal naar sporen van het vroegere café.'][r],['Bij de school','De zaal is vrij','Twee talen','Terugblik · Het café'][r]);
  const clue=x=>SCENES[x.options[0].to].options[0].clue.text;
- const first=()=>r===0&&!v[3]?'Aan voetstappen alleen kun je niet horen wie er boven loopt.':clue(one);
- if(n===4)return card(one,['Onderzoek de plek'],who,r===0&&!v[3]?'Stel je voor dat er boven iemand loopt. Vanaf de trap zie je alleen de deur.':one.body,one.title,'1 / 3 · '+first());
- if(n===5)return card(q(2),labels(q(2)),'Verder kijken',q(2).body);
- if(n===6)return card(two,['Vergelijk met het verslag'],'Kijk goed',two.body,two.title,'Blad 3 · 2   Noteer welk detail jou helpt en waarom.');
- if(n===7)return card(q(3),labels(q(3)),'In het verslag',[
- ['De familie zat bij elkaar in de kelder. Wat gebeurde er na de komst van de Amerikanen?', 'Van de trap kennen we de precieze vorm niet. Over de nacht weten we meer.'],
- ['De vloer moest schoon voordat hier weer gasten konden zitten. Wat betekende dat voor het dorp?', 'De bewoners moesten opruimen. Hoeveel kun je uit de geschilderde spullen afleiden?'],
- ['De meester gaf inkt en kreeg sigaretten. Wat vertelt dat over het contact?', 'De Amerikaan kreeg inkt voor zijn sigaretten. Kun je achterhalen wie hij was?'],
- ['Een zaal vol bedden zou weinig plaats laten voor gasten. Wat staat er over die ruimte in het verslag?', 'Een schaar alleen bewijst weinig. Het verslag vertelt waarvoor het café werd gebruikt.']
+ const first=()=>[
+ ['Geluid alleen vertelt niet wie er boven loopt.','Vanuit het raam zie je maar een deel van de straat.'],
+ ['De bewoners vonden scharen in het café.','In de cafézaal lag nog verband.'],
+ ['James probeert contact te maken met woorden.','In de scène helpt een tekening bij het praten.'],
+ ['In de cafézaal was tijdelijk geen plek meer voor gasten.','Het café kreeg tijdens de bezetting een andere functie.']
+ ][r][v[3]];
+ if(n===4)return card(one,['Onderzoek de plek'],who,r===0&&!v[3]?'Stel je voor dat er boven iemand loopt. Vanaf de trap zie je alleen de deur.':one.body,one.title,'');
+ if(n===5)return card(q(2),[['Kijk naar het gezin','Kijk naar de trap'],['Bekijk de vloer','Kijk wat er in de kast ligt'],['Volg de meester','Volg de Amerikaan'],['Bekijk de zaal','Bekijk het verband']][r],'Kijk goed',['Beneden wacht het gezin. Wat kunnen ze van buiten merken?','De bewoners willen hun zaal weer gebruiken. Waar beginnen ze?','De meester en een Amerikaan ruilen iets. Bekijk één kant van de ruil.','Je kijkt terug naar de tijd dat het Duitse leger het café gebruikte.'][r]);
+ if(n===6)return card(two,['Lees het verslag'],'Op de plaat',[
+ ['Het gezin zit dicht bij elkaar. De schilder heeft bedacht waar iedereen zit.','De trap leidt naar buiten. Vanuit de kelder kun je de straat niet overzien.'],
+ ['De vloer is nog nat. Voor er weer gasten komen, moet er veel gebeuren.','Gewoon servies staat naast spullen die hier eerder niet lagen.'],
+ ['De meester heeft inkt. De Amerikaan kan die gebruiken.','De soldaat heeft sigaretten bij zich. Wat krijgt hij ervoor terug?'],
+ ['Waar eerst tafels stonden, zie je nu bedden.','Een schaar en verband samen wijzen op verzorging.']
  ][r][v[5]]);
- const second=()=>clue(three);
- if(n===8)return card(three,['Zoek een tweede getuige'],'2 / 3 · Mijn vondst',second(),three.title);
+ if(n===7)return card(q(3),[['Waar sliepen ze?','Voelden ze zich veilig?'],['Wat deden de bewoners?','Wat bleef er achter?'],['Volg de ruil','Onderzoek wie het was'],['Wie kreeg de zaal terug?','Wat moest er gebeuren?']][r],'Mesch · 12 september 1944',[
+ ['De familie zat in de kelder. Toen de Amerikanen kwamen, ging de meester naar buiten.','Boven zag de meester een Amerikaan. Hij riep het nieuws naar beneden.'],
+ ['De bewoners kwamen uit de kelder. In de zaal zagen ze de sporen van de oorlog.','Na het vertrek van de Duitsers konden de bewoners de zaal weer in.'],
+ ['De meester gaf inkt en kreeg sigaretten.','De Amerikaan kreeg inkt voor zijn sigaretten.'],
+ ['Het Duitse leger gebruikte het café als tijdelijk ziekenhuis.','De spullen voor de verzorging bleven in de zaal achter.']
+ ][r][v[5]],'Wat veranderde er?');
+ const second=()=>[
+ ['Na de bevrijding sliep het gezin Warnier opnieuw in de kelder.','Na de bevrijding ging het gezin Warnier voor de nacht weer de kelder in. Hoe iedereen zich voelde, weten we niet.'],
+ ['De bewoners van café Van Hoven moesten na de bevrijding eerst schoonmaken.','Na het vertrek van de Duitsers lagen er nog scharen en verband in het café.'],
+ ['De meester en een Amerikaan ruilden inkt en sigaretten.','De meester ruilde inkt met een Amerikaan. Of dat James was, weten we niet.'],
+ ['Het café was een Duits noodziekenhuis geweest. De bewoners kregen de zaal terug.','Na het gebruik als noodziekenhuis moesten de bewoners de zaal schoonmaken.']
+ ][r][v[7]];
+ if(n===8)return card(three,['Volg een ander verhaal'],'Uit het verslag',second(),'Na de bevrijding','Vraag 2 · Schrijf één feit op.');
  if(n===9)return page(['keuken','cafe-ingang','meester-ontmoeting','cafe-ruimte-herstel'][r],'Een ander gezichtspunt',split72[root][0],labels(q(4)),'Terug op straat');
  const interview=get('4-'+(1+v[9])+'-onderzoek'),person=ROLES[interview.role].name;
  if(n===10)return card(interview,labels(interview),person,interview.body,'In gesprek');
  const reply=SCENES[interview.options[v[10]].to];
- if(n===11)return card(reply,['Leg dit naast de bron'],person,reply.body.replace('Waarom keek je daar zo lang naar? Lag er nog iets bij?', 'Lag er nog iets bij?').replace('Je bedoelt James? Dat weet ik niet.', 'Of dat James was, weet ik niet.'),'‘'+labels(interview)[v[10]]+'’');
- const last=SCENES[SCENES[reply.options[0].to].options[0].to];
- if(n===12)return card(last,labels(last),'Laatste onderzoek',[
- [['James zag de ramen van buiten. Hoeveel kon hij weten over het gezin?', 'James kon de stappen niet thuisbrengen. Wat kun je wel over het huis zeggen?'],['De vrouw kon de kelder niet zien. Wat laat een foto van buiten zien?', 'Aan de deur zie je niet hoeveel werk er binnen ligt. Wat vertelt een foto dan wel?']],
- [['Van de straat leek het een gewoon café. Wat verraadt het eerdere gebruik?', 'James vraagt naar het verband. Welk spoor helpt je zijn vraag te beantwoorden?'],['Het meisje denkt aan haar plek aan tafel. Welke bron vertelt iets over de zaal?', 'Het meisje herkent een voorwerp. Welke bron helpt om haar verhaal te controleren?']],
- [['Het meisje weet niet wie de gast was. Wat weten we wel over het bezoek?', 'Het gezin sliep beneden. Wat staat er over hun gast in het verslag?'],['Een knik kan veel betekenen. Welk contact staat wél beschreven?', 'Een kopje helpt bij het praten. Welke andere vorm van contact is beschreven?']],
- [['De vrouw wil weer gasten ontvangen. Wat was er veranderd?', 'De vrouw wil de zaal schoonmaken. Hoe kwam het zover?'],['Het meisje zat beneden. Wat weten we over het gebruik van de gebouwen?', 'Een raam laat niet alles zien. Welke bron helpt je achterhalen wat binnen gebeurde?']]
- ][r][v[9]][v[10]],last.title);
- const finding=SCENES[last.options[v[12]].to],third=clue(finding).replace('Wat verklaart de combinatie van scharen en verband in het café?','De scharen en het verband passen bij het gebruik als tijdelijk ziekenhuis.');
- if(n===13)return card(finding,['Leg mijn drie vondsten naast elkaar'],'Laatste vergelijking',finding.body.replace('Bekijk de bronnotitie bij het afgebeelde verband. Kies wat werkelijk in het verslag staat.', 'Het verslag noemt scharen en verband. De schilder koos zelf waar hij die neerlegde.').replace('Lees welke beperking die bron heeft.', 'De datum van de foto is onbekend.'),finding.title,'Blad 3 · 3   Vergelijk met je eerste indruk. Wat zie je nu anders?');
- return {...page('dorpshart','Samen reconstrueren','Wat veranderde er in Mesch en wat bleef moeilijk? Gebruik elk één vondst van je eigen route. Benoem ook één detail uit het gesprek dat je niet kunt bewijzen.',[],who+' · '+person),facts:[first(),second(),third]};
+ if(n===11)return card(reply,['Kijk naar de begroeting op straat'],person,reply.body.replace('Waarom keek je daar zo lang naar? Lag er nog iets bij?', 'Lag er nog iets bij?').replace('Je bedoelt James? Dat weet ik niet.', 'Of dat James was, weet ik niet.'),'‘'+labels(interview)[v[10]]+'’');
+
+ const bridge=[
+ [['James zag de ramen. Hij zag het gezin in de kelder niet.','James kon de voetstappen in huis niet thuisbrengen.'],['De vrouw zag de mensen bij haar deur. Het gezin bij de school bleef buiten beeld.','Vanaf de straat zag je het werk in de zaal niet.']],
+ [['James dacht aan koffie. Jij weet wat er in de zaal lag.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen moet nog worden opgeruimd.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
+ [['Het meisje kent de naam van de gast niet.','De gast kreeg een bed. Het gezin sliep zelf beneden.'],['Een knik kan meer dan één ding betekenen.','Een kopje kan helpen als je elkaars taal niet spreekt.']],
+ [['De vrouw wil haar gasten terug.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
+ ][r][v[9]][v[10]];
+ if(n===12)return page('cafe-bevrijding','Wie zie je niet?',bridge+' Op 12 september 1944 werd Mesch bevrijd. In Nederland vieren we de vrijheid op 5 mei. Op 4 mei herdenken we de oorlogsslachtoffers. Kies elk een ander spoor.',['Een naam op straat','Een naam op een schoolfoto'],'Mesch · Een geschilderde begroeting');
+ const detail=v[12]?'Op een schoolfoto uit de Lenculenstraat staat Wita op de middelste rij, vierde van links.':'Bij Capucijnenstraat 96 in Maastricht ligt een struikelsteen voor Wita Schmidt.';
+ if(n===13)return page('vogelvlucht','Wita Schmidt',detail+' De nazi’s vermoordden Wita in 1943 in Sobibor. Ze was 17.'+(v[12]?' In Maastricht ligt een Stolperstein voor haar.':''),['Vergelijk jullie vondsten'],'Maastricht · Herdenken','Een Stolperstein is een steen in de stoep die een slachtoffer van de nazi’s bij naam herdenkt. Vraag 3 · Noteer haar naam en één feit.');
+ return {...page('dorpshart','Vieren en herdenken','Wat veranderde er voor de mensen in Mesch? Wat vertelt de steen van Wita dat je op een bevrijdingsplaat niet ziet?',[],'Samen · Vraag 4'),facts:['Mijn spoor · '+first(),'Verslag · '+second(),'Herdenken · '+detail]};
 }
 const plateCache=new Map();
 function preparePlate(url){
@@ -446,6 +462,7 @@ function render(focus=false){
  stopReading();resetPlateView();
  const film=state.phase==='film',p=$('panel'),n=state.steps.length;
  $('cinema').hidden=!film;
+ $('frame').classList.toggle('memoryD',!film&&n===13);$('view').hidden=!film&&n===13;
  for(const name of ['panel','toolbar','counter','legend'])$(name).hidden=film;
  $('arrival').hidden=$('walk').hidden=true;
  $('wind').textContent=state.sound?'Geluid uit':'Geluid aan';
@@ -453,7 +470,7 @@ function render(focus=false){
  if(film){quiet();$('cover').hidden=false;$('documentary').hidden=$('filmTools').hidden=true;setPlate(opening,'Mesch vanuit de lucht');return}
  const s=route15(state.steps);
  state.phase=n===14?'end':'scene';state.scene=s.id||null;
- ambience();$('legend').textContent='Reconstructie · gesprekken zijn verbeeld';
+ if(n===13)quiet();else ambience();$('legend').textContent=n===13?'Bron · Struikelsteentjes Maastricht':'Reconstructie · gesprekken zijn verbeeld';
  $('counter').textContent=n===14?'✓ Reis afgerond':(n+1)+' / 15';
  p.className='panel'+(n===14?' endpanel':[3,10,11].includes(n)?' talking':'');
  panelContent(s.tag,s.title,s.body,[3,10,11].includes(n));
@@ -576,7 +593,7 @@ function modal(title,html){
 }
 function closeModal(){for(const e of $('frame').children)e.inert=false;$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
 function teacher(){
- modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Volg de drie aanwijzingen tot aan de gezamenlijke opdracht. Volg ieder één route. Schrijf alleen bij de drie kijkstops op papier.</p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Laat beide spelers na het afscheid één vondst uit hun eigen verhaal gebruiken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p>');
+ modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Verdeel bij de begroeting de twee sporen over het tweetal. Bespreek waarom we op 4 mei herdenken en op 5 mei vrijheid vieren.</p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Wita Schmidt is een historische persoon. Haar steen in Maastricht is een afzonderlijk voorbeeld van herdenken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.struikelsteentjes-maastricht.nl/namenlijst/schmidt-wita/">Wita Schmidt · Struikelsteentjes Maastricht ↗</a></p>');
  $('modal').append(addButton('Nieuwe presentatie',confirmReset))
 }
 function confirmReset(){
