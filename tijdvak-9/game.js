@@ -329,8 +329,7 @@ function render(focus=false){
   if(s.source){const sourceButton=document.createElement('button');sourceButton.className='tool source-card';sourceButton.textContent='Bronnotitie · '+s.source.title;sourceButton.onclick=()=>showSource(s.source);p.append(sourceButton)}
   const choices=document.createElement('div');choices.className='choices';s.options.forEach((o,index)=>choices.append(addButton(choiceLabel(s,index),()=>{if(state.scene===s.id&&!$('frame').classList.contains('loading-scene'))continueScene(s,index)},s.options.length===1)));p.append(choices);
   $('counter').hidden=false;
-  $('counter').innerHTML='<span class="step-number" aria-label="Scène '+state.visited.length+' van 24">'+state.visited.length+' / 24</span><button class="logbook" type="button" aria-label="Open logboek, '+state.clues.length+' van 3 aanwijzingen">Logboek <span class="clue-slots" aria-hidden="true">'+[0,1,2].map(n=>'<i class="'+(n<state.clues.length?'filled':'')+'"></i>').join('')+'</span></button>';
-  $('counter').querySelector('button').onclick=showLogbook;
+  $('counter').textContent=state.visited.length+' / 24 · '+state.clues.length+' van 3 aanwijzingen';
   // Preload just the possible next pictures, not the whole game.
   for(const o of s.options){if(SCENES[o.to])preparePlate(SCENES[o.to].image).catch(()=>{});}
  }else if(state.farewell72!==2){
@@ -343,38 +342,29 @@ function render(focus=false){
   const role=ROLES[state.start];
   p.innerHTML='<h2 tabindex="-1">Jouw drie aanwijzingen</h2><p class="endsub">'+escapeHtml(role.theme)+' · '+state.people.map(n=>escapeHtml(ROLES[n].name)).join(' en ')+'</p><div class="evidence"></div><div class="choices"></div>';
   const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+'</small>'+escapeHtml(c.text);evidence.append(el)});
-  p.querySelector('.choices').append(addButton('Les D afronden',()=>group(state.groupStep||0),true),addButton('Mijn logboek',()=>showLogbook()),addButton('Toen en nu',firstAndLast));
+  p.querySelector('.choices').append(addButton('Les D afronden',()=>group(state.groupStep||0),true));
   $('counter').innerHTML='<span>✓ Reis afgerond</span>';
  }
  if(!storageOK){const n=document.createElement('p');n.className='notice';n.textContent='Opslaan is hier uitgeschakeld. Houd dit tabblad open.';p.append(n)}
  plateReady.then(ok=>{if(ok)requestAnimationFrame(()=>{fit();if(focus){const h=p.querySelector('h1,h2');if(h)h.focus({preventScroll:true})}})});
 }
 function continueScene(s,index){
- const k=checkpoint(s.id);if(k>=0&&!state.field[k]?.done){fieldwork(k,index);return}
+ const k=checkpoint(s.id);if(k>=0&&!state.field[k]?.done){paperStop(k,index);return}
  const question=thinkQuestion(s,state.choices);
  if(question&&state.reasoning[s.id]===undefined){showThink(s,index,question);return}
  advance(index);
 }
+function paperStop(k,index){
+ const [pic,line]=SPOT[spotKey(k)],stop=stops83[state.start];
+ const labels=[['Ik verwacht mensen op straat.','Ik verwacht dat bewoners binnen blijven.'],stop.labels,['Mijn eerste indruk klopt nog.','Ik zie het nu anders.']][k];
+ modal('Blad 3 · Kijkstop '+(k+1)+' van 3','<p>'+escapeHtml(line)+'</p><div id="look"><img src="beelden/'+pic+'.webp" alt="'+escapeHtml(line)+'"></div><p>Schrijf op papier bij '+(k+1)+'. Kies je vervolg.</p><div id="decision"></div>');
+ labels.forEach((label,choice)=>$('decision').append(addButton(label,()=>{
+  state.field[k]={choice,label,done:true,detail:line,note:''};save();closeModal();continueScene(SCENES[state.scene],index)
+ })))
+}
 function showThink(s,index,q){
- modal('Wat denk jij?','<p class="denk-question">'+escapeHtml(q.q.split(' Vergelijk daarna')[0])+'</p><div id="denkOptions" class="denk-options"></div><div id="denkFeedback" class="denk-feedback" role="status" hidden></div>');
- const box=$('denkOptions'),note=document.createElement('textarea');note.rows=2;note.maxLength=220;note.placeholder='Als je wilt, schrijf je idee op …';note.setAttribute('aria-label','Mijn eigen uitleg');note.value=state.drafts[s.id]||'';note.oninput=()=>{note.setCustomValidity('');state.drafts[s.id]=note.value;save()};
- box.append(note,addButton('Bekijk de drie verklaringen',()=>{box.replaceChildren();compare()},true));
- function compare(){document.querySelector('.denk-question').textContent=q.q.split(' Vergelijk daarna')[0]; if(note.value.trim()){const summary=document.createElement('p');summary.textContent='Mijn uitleg — '+note.value.trim();summary.className='remembered';box.before(summary)}
- const opts=$('denkOptions'),feedback=$('denkFeedback');
- let selected=null;
- const buttons=q.a.map((label,n)=>{
-  const b=addButton(label,()=>{
-   selected=n;
-   buttons.forEach((item,i)=>{item.classList.toggle('selected',i===n);item.setAttribute('aria-pressed',String(i===n))});
-   opts.replaceChildren();feedback.hidden=false;feedback.textContent=q.a[n]+' — '+q.f[n];
-   next.disabled=false;
-  });
-  b.setAttribute('aria-pressed','false');opts.append(b);return b;
- });
- const next=addButton('Volg dit spoor',()=>{
-  if(selected===null||state.scene!==s.id)return;
-  state.reasoning[s.id]=selected;save();closeModal();render(true);
- },true);next.disabled=true;$('modal').append(next);}
+ modal('Volg een spoor','<p>'+escapeHtml(q.q.split(' Vergelijk daarna')[0])+'</p><div id="denkOptions" class="denk-options"></div>');
+ q.a.forEach((label,n)=>$('denkOptions').append(addButton(label,()=>{state.reasoning[s.id]=n;save();closeModal();render(true)})))
 }
 function stopReading(){
  if('speechSynthesis' in window)window.speechSynthesis.cancel();reading=false;
