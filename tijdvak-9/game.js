@@ -125,7 +125,6 @@ function approachPlace(key){
  }else return;
  state.phase='approach';state.approach=key;save();render(true);
 }
-function returnStreet(){if(state.phase!=='approach'||state.finished)return;const back=APPROACHES[state.approach].back;if(back){approachPlace(back);return}state.phase='arrival';state.approach=null;save();render(true)}
 function addEntryHotspots(){
  const layer=$('hotspots');layer.replaceChildren();
  for(const d of DESTINATIONS){
@@ -151,26 +150,23 @@ function advance(idx){
  save();render(true);
 }
 const trail=[
- ['De grens','Straks vraagt iemand wat er in Mesch gebeurde. Kijk goed. Wie zie je, en wie blijft uit beeld?',['Door het hek',1]],
+ ['De grens','Straks vraagt iemand wat er in Mesch gebeurde. Kijk goed. Wie zie je, en wie blijft uit beeld?',['Naar de splitsing',2]],
  ['De holle weg','De bermen sluiten zich om je heen. Tussen de takken valt bleek licht op het pad.',['Volg de bocht',2]],
- ['Twee paden','Links ritselt het tussen de fruitbomen. Rechts loopt een pad langs het weiland.',['Boomgaard',3],['Weiland',5]],
+ ['Twee paden','Links ritselt het tussen de fruitbomen. Rechts loopt een pad langs het weiland.',['Boomgaard',4],['Weiland',6]],
  ['Onder de appelbomen','De oude appelbomen houden het licht tegen. Bij de heg beweegt iets.',['Kijk bij de heg',4]],
- ['Een hand omhoog','Een Amerikaanse soldaat gebaart dat je moet wachten. Even later laat hij zijn hand zakken.',['Verder naar de huizen',7]],
+ ['Een hand omhoog','Een Amerikaanse soldaat gebaart dat je moet wachten. Even later laat hij zijn hand zakken.',['Loop Mesch in',8]],
  ['Langs de wei','Langs de wei zie je verderop iemand bij het erf.',['Naar het hek',6]],
- ['Een waarschuwing','‘Wacht even. Ik hoorde schoten bij het dorp.’ Ze luistert. Dan knikt ze je toe.',['Verder naar de huizen',7]],
+ ['Een waarschuwing','‘Wacht even. Ik hoorde schoten bij het dorp.’ Ze luistert. Dan knikt ze je toe.',['Loop Mesch in',8]],
  ['De eerste huizen','Achter het glas wijkt een gordijn. Iemand kijkt naar buiten.',['Loop Mesch in',8]]
 ];
 const landscape=i=>'beelden/pad'+i+'.webp';
 function walkTo(i){
  if(state.phase!=='arrival'||state.step===8)return;
  const n=state.step;
- if(i===-1){
-  if(!n)return;
-  state.step=n===7?(state.path==='heg'?4:6):n===5?2:n-1;
- }else{
+ {
   if(!trail[n].slice(2).some(a=>a[1]===i))return;
   state.step=i;
-  if(n===2)state.path=i===3?'heg':'wei';
+  if(n===2)state.path=i===4?'heg':'wei';
  }
  if(state.step<=2)state.path=null;
  save();render(true);
@@ -178,7 +174,7 @@ function walkTo(i){
 function showWalk(){
  const n=state.step,[title,caption,...paths]=trail[n],box=$('walk');
  box.replaceChildren();
- const line=document.createElement('p');line.textContent=caption;box.append(line);
+ const line=document.createElement('p');line.textContent='Naar Mesch · '+(n<2?1:n===2?2:3)+' van 3 · '+caption;box.append(line);
  const opts=document.createElement('div');box.append(opts);
  box.classList.toggle('fork',paths.length===2);
  box.dataset.step=n;
@@ -192,7 +188,6 @@ function showWalk(){
   opts.append(b);return b
  }
  paths.forEach(([label,id],j)=>button((paths.length===1?'↑ ':j?'↗ ':'↖ ')+label,id));
- if(n)button('↶ Terug',-1).classList.add('reverse');
  setPlate(landscape(n),title).then(ok=>{
   if(!ok||state.step!==n)return;
   opts.firstChild.focus({preventScroll:true});
@@ -296,7 +291,6 @@ function render(focus=false){
   panelContent(a.place,a.title,a.body);
   const choices=document.createElement('div');choices.className='choices';
   for(const c of a.choices)choices.append(addButton(c.label,()=>{if($('frame').classList.contains('loading-scene'))return;if(c.approach)approachPlace(c.approach);else chooseRole(c.role)},a.choices.length===1));p.append(choices);
-  const back=document.createElement('button');back.className='return-street';back.textContent=a.back?'← Terug naar de cafédeur':'← Terug naar de dorpsstraat';back.onclick=returnStreet;p.append(back);
   $('counter').hidden=true;
  }else if(state.phase==='scene'){
   let s=SCENES[state.scene];const role=ROLES[s.role];
@@ -349,7 +343,7 @@ function render(focus=false){
   const role=ROLES[state.start];
   p.innerHTML='<h2 tabindex="-1">Jouw drie aanwijzingen</h2><p class="endsub">'+escapeHtml(role.theme)+' · '+state.people.map(n=>escapeHtml(ROLES[n].name)).join(' en ')+'</p><div class="evidence"></div><div class="choices"></div>';
   const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+'</small>'+escapeHtml(c.text);evidence.append(el)});
-  p.querySelector('.choices').append(addButton('Terug naar het museum',()=>group(state.groupStep||0),true),addButton('Mijn logboek',()=>showLogbook()),addButton('Toen en nu',firstAndLast));
+  p.querySelector('.choices').append(addButton('Les D afronden',()=>group(state.groupStep||0),true),addButton('Mijn logboek',()=>showLogbook()),addButton('Toen en nu',firstAndLast));
   $('counter').innerHTML='<span>✓ Reis afgerond</span>';
  }
  if(!storageOK){const n=document.createElement('p');n.className='notice';n.textContent='Opslaan is hier uitgeschakeld. Houd dit tabblad open.';p.append(n)}
@@ -519,7 +513,7 @@ function firstAndLast(){
  return '<section><small>'+(i?'Bij het afscheid':'Op weg naar Mesch')+'</small><img alt="'+escapeHtml(f.detail)+'" src="beelden/'+pic+'.webp"><strong>'+escapeHtml(f.label)+'</strong><p>'+escapeHtml(f.note||f.detail)+'</p></section>'
  }).join('');
  modal('Wat zie je nu anders?','<div id="pair">'+html+'</div><div id="actions"></div>');
- $('actions').append(addButton('Mijn logboek',()=>showLogbook()),addButton('Terug naar het museum',()=>group(state.groupStep||0),true))
+ $('actions').append(addButton('Mijn logboek',()=>showLogbook()),addButton('Les D afronden',()=>group(state.groupStep||0),true))
 }
 function addThumbnails(container){
  [...container.children].forEach((item,n)=>{
