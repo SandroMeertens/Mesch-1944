@@ -1,6 +1,6 @@
-# Tijdvak 9 · Het museum van twee stemmen
-Open index.html via de website. Speel op twee apparaten met een eigen browseropslag. Leerling A kiest Ik maak een tweetal. Leerling B voert de startcode van A in. Controleer of beide schermen dezelfde vier cijfers tonen en verschillende letters.
-Gebruik de trigger en lessen A, B, C en D verspreid over de leerlijn. Laat leerlingen de originele lesplaten en bronnen via de lesknop bekijken. In D is Mesch een volledige reis met eigen logboek. Na het afscheid gaat de leerling via Terug naar het museum terug naar D voor de afsluitende opdracht.
-Bij F voert één leerling de eindcode van de ander in. De code geeft de vijf kaartkeuzes door. Lees de eigen notities aan elkaar voor. Rond de vijf museumteksten op één apparaat af en druk het museum af of bewaar als pdf. De invoercontrole kijkt alleen naar lengte. Bespreek de inhoud in de klas.
-De voortgang blijft lokaal op elk apparaat. De codes zijn geen accounts. Wis de voortgang uitsluitend nadat de klas klaar is.
-Tests via node duotest.cjs, node routecontrole.js, node beeldcontrole.js, node gesprekstest.js en node opdrachtcontrole.js.
+# Tijdvak 9 · Papieren logboek
+Open index.html en kies Leerkracht om het logboek te downloaden. Print vier A4-pagina’s per leerling, dubbelzijdig over de lange zijde.
+Ieder tweetal gebruikt twee apparaten. Kies bij de eerste spelkeuze elk een andere letter. De voortgang blijft in de eigen browser. Er is geen koppeling of code. Leerlingen lezen elkaar hun vondsten voor.
+Blad 1 hoort bij de trigger en A. Blad 2 hoort bij B en C. Blad 3 hoort bij de drie kijkstops in Mesch en de lesbron over herdenken. Blad 4 hoort bij de presentatie voor groep 6.
+Laat leerlingen na elke les stoppen bij hun vondst. Via Leerkracht kun je naar een andere les gaan of de route voor een nieuw tweetal wissen.
+Test met node duotest.cjs, node routecontrole.js, node beeldcontrole.js en node gesprekstest.js.
