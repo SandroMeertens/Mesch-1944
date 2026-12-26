@@ -22,7 +22,7 @@ const lessons=[
  ['Herdenken','Een Stolperstein','Een Stolperstein brengt een naam terug op een plek die bij het leven van een slachtoffer van de naziver­volging hoorde. Gebruik de lesbron voor de echte naam.','Afwezigheid','Op een feestelijke straatplaat zie je niet wie er nooit meer terugkwam. Een persoonlijk document kan een afwezige een naam en een verhaal geven.'],
  'Vergelijk een ontdekking uit Mesch met een voorbeeld van herdenken uit les D. Wat kan een naam vertellen dat op een feestplaat ontbreekt?']
 ];
-const key='museum9-v1',gameKey='tijdvak9-mesch-1',el=id=>document.getElementById(id);
+const key='museum9-paper1',gameKey='tijdvak9-mesch-1',el=id=>document.getElementById(id);
 let s=JSON.parse(localStorage.getItem(key)||'null');
 const save=()=>localStorage.setItem(key,JSON.stringify(s)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const button=(txt,fn,primary=false)=>'<button class="'+(primary?'gold':'')+'" onclick="'+fn+'">'+txt+'</button>';
@@ -30,133 +30,26 @@ const link=(n,txt)=>'<a href="'+urls[n]+'" target="_blank" rel="noopener">'+txt+
 const error=t=>el('err').textContent=t;
 function view(label,title,body,actions=''){error('');el('page').innerHTML='<small>'+label+'</small><h2 tabindex="-1">'+esc(title)+'</h2>'+body+'<footer>'+actions+'</footer>';el('page').querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)}
 const game=()=>JSON.parse(localStorage.getItem(gameKey)||'null');
+const pages=[1,1,2,2,3,4],seat=()=>s?.seat?'B':'A';
 function home(){
- if(!s)return view('De wereldoorlogen · Onderzoek voor twee','Het museum van twee stemmen','<p>Hoe veranderden twee oorlogen het leven van gewone mensen? Jullie bouwen samen een museum voor groep 6. Speel elk op een eigen apparaat. Gebruik dit spel verspreid over de lessen.</p><div class="grid">'+button('Ik maak een tweetal','join(0)',true)+button('Ik heb een startcode','join(1)')+'</div>',button('Voor de leerkracht','teacher()')+link(0,'De lessen'));
- const i=s.notes.findIndex(x=>!x),done=s.notes.filter(Boolean).length;
- const title=i<0?'Les F · Samen presenteren':lessons[i][0]+' · '+lessons[i][1];
- const label=i<0?(s.stage==='done'?'Bekijk jullie museum':s.partner?'Verder met de presentatie':'Voeg jullie kaarten samen'):s.sources?.[i]||s.picks[i]!=null?'Verder met deze les':'Start deze les';
- view('Tweetal '+s.id+' · Speler '+'AB'[s.seat]+' · '+done+' van 5 vondsten',title,
- '<p>'+lessons.map((l,j)=>(s.notes[j]?'✓ ':'')+l[0]).join(' &nbsp; → &nbsp; ')+' → Les F</p><p>'+(i<0?'Jullie gaan op één scherm verder. Houd het andere logboek erbij.':(done?'Je vondst is bewaard. Ga verder als de klas aan deze les begint.':'Speel één hoofdstuk per les. Je voortgang blijft in deze browser bewaard.'))+'</p>'+(i===4&&game()&&!game().finished?'<a class="gold" href="mesch.html">Verder in Mesch</a>':button(label,i<0?'resumeFinal()':'chapter('+i+')',true)),
- button('Mijn logboek','book()')+button('Leerkracht','teacher()'))
+ if(!s)return view('1914–1918 · De grens','Een draad door het landschap','<p>Een elektrische versperring snijdt de weg naar België af. Nederland is neutraal. Toch verandert het leven aan de grens.</p><p>Kies elk een ander spoor. Omcirkel je letter op papier.</p><div class="grid">'+button('A · Volg de grens','start(0)',true)+button('B · Ga naar de vrede van 1918','start(1)',true)+'</div>',button('Leerkracht','teacher()'));
+ const i=s.i;
+ if(i===5)return view('Les F · Blad 4','Jullie museum voor groep 6','<p>De reis zit erop. Leg jullie papieren logboeken naast elkaar. Maak samen de vijf museumzinnen en presenteer elk één voorbeeld.</p>',link(7,'Presentatieles')+button('Leerkracht','teacher()'));
+ const [tag,title,n]=lessons[i],d=lessons[i][4+(s.seat+i)%2],j=s.picks[i];
+ const label=tag+' · Speler '+seat()+' · Blad '+pages[i];
+ if(i===4&&!game()?.finished)return view(label,title,'<p>Volg je eigen weg door Mesch. Houd blad 3 bij de hand voor de drie kijkstops.</p>','<a class="gold" href="mesch.html">Naar Mesch</a>'+button('Leerkracht','teacher()'));
+ if(j==null)return view(label,title,'<p>'+d[0]+' · Volg één spoor. Je maatje ontdekt de andere kant van het verhaal.</p><div class="grid">'+[0,1].map(k=>button(d[1+2*k],'choose('+k+')',true)).join('')+'</div>',link(n,'Open de les')+button('Leerkracht','teacher()'));
+ view(label,d[1+2*j],'<div class="paper"><p>'+d[2+2*j]+'</p></div>'+(i===4?game().clues.map(c=>'<p>• '+esc(c.text)+'</p>').join(''):'')+'<p>Bespreek je vondst en schrijf op blad '+pages[i]+'. Stop hier tot de volgende les.</p>',button('Verder naar '+(lessons[i+1]?.[0]||'les F'),'advancePaper('+i+')',true)+link(n,'Lesbron')+button('Leerkracht','teacher()'))
 }
-function resumeFinal(){
- if(!s.partner)return finish();
- if(s.stage==='done')return showMuseum();
- if(s.stage==='slot')return exhibit();
- if(s.stage==='room')return present(s.last);
- plan()
-}
-function join(seat){
- const id=seat?'':String(1000+Math.floor(Math.random()*9000));
- view('Samen beginnen',seat?'Wat is jullie startcode?':'Geef deze startcode aan je maatje',seat?'<label>Vier cijfers van het andere scherm<input id="id" maxlength="4" inputmode="numeric"></label>':'<strong class="code">'+id+'</strong><p>Je maatje kiest op het tweede apparaat voor “Ik heb een startcode”.</p>',button('Start mijn onderzoek','create('+seat+','+Number(id)+')',true))
-}
-function create(seat,num){
- const id=String(num||el('id').value.trim());if(!/^[1-9]\d{3}$/.test(id))return error('Controleer de vier cijfers op het andere scherm.');
- s={id,seat,notes:Array(5).fill(''),picks:[],answers:[],q:''};save();home()
-}
-function card(i,seat=s.seat,pick=s.picks[i]){
- const data=lessons[i][4+(seat+i)%2];return [data[0],data[1+2*pick],data[2+2*pick]]
-}
-function observe(i){
- const d=lessons[i][4+(s.seat+i)%2];
- const l=lessons[i],a=(s.sources??=[])[i]??=['','','',''];
- view(l[0]+' · Kijkonderzoek',l[3],'<p>Bekijk de lesplaat en lees de tekst. Noteer drie dingen die je ziet. Bespreek daarna wat ze kunnen betekenen.</p><div class="grid">'+a.slice(0,3).map((v,j)=>'<label>Detail '+(j+1)+'<input id="d'+j+'" maxlength="90" value="'+esc(v)+'"></label>').join('')+'</div><p><label>Welke vraag wil je aan je maatje stellen?<input id="d3" maxlength="160" value="'+esc(a[3])+'"></label></p>',link(l[2],'Open de les')+(s.picks[i]!=null?button('Terug naar mijn vondst','observed('+i+')',true):'<b>'+d[0]+' · Kies één spoor</b>'+[0,1].map(j=>button(d[1+j*2],'observed('+i+','+j+')')).join('')));
- a.forEach((v,j)=>el('d'+j).oninput=e=>{a[j]=e.target.value;save()})
-}
-function observed(i,j){
- const a=s.sources[i];
- if(new Set(a.slice(0,3).map(x=>x.trim().toLowerCase()).filter(Boolean)).size!==3||!valid(a[3]))return error('Noteer drie verschillende details en stel een vraag van minstens vier verschillende woorden.');
- (s.seen??=[])[i]=true;save();if(s.picks[i]!=null)return write(i);pick(i,j)
-}
-function details(i){
- const a=s.sources?.[i];return a?'<p><b>'+lessons[i][0]+' · Lesplaat</b> · '+a.slice(0,3).map(esc).join(' / ')+'<br>'+esc(a[3])+'</p>':''
-}
-function chapter(i){
- const [tag,title,n,q]=lessons[i],d=lessons[i][4+(s.seat+i)%2];
- if(s.notes[i]||s.passed?.[i])return write(i);if(s.picks[i]!=null)return challenge(i);
- if(i===4&&!game()?.finished)return view(tag+' · Bevrijding en herinneren',title,'<img alt="Geschilderd Mesch van boven" src="beelden/vogelvlucht.webp"><p>Speel ieder de reis door Mesch. Volg je eigen route. Na drie aanwijzingen en het afscheid keer je terug om je vondst te verbinden met een Stolperstein uit les D.</p>','<a class="gold" href="mesch.html">'+(game()?'Verder in Mesch':'Ga naar Mesch')+'</a>'+link(n,'Open les D'));
- observe(i)
-}
-function pick(i,j){s.picks[i]=j;save();challenge(i)}
-function write(i){
- (s.passed??=[])[i]=true;save();
- const [tag,title,n,q]=lessons[i],c=card(i);
- view(tag+' · '+c[0],c[1],'<div class="paper"><small>Onderzoekskaart · samenvatting</small><p>'+c[2]+'</p></div>'+(i===4?'<p>'+game().clues.map(x=>esc(x.text)).join(' ')+'</p>':'')+(i===0?'<p>1914–1918 · Eerste Wereldoorlog &nbsp; 1939 · Oorlog in Europa &nbsp; 1940 · Inval in Nederland</p>':'')+'<label>'+q+' Gebruik een detail uit de les'+(i===4?' en je reis':'')+'.<textarea id="note" rows="3" maxlength="420">'+esc(s.drafts?.[i]??s.notes[i])+'</textarea></label>',button('Mijn lesplaat','observe('+i+')')+link(n,'Lesbron')+button('Bewaar mijn vondst','keep('+i+')',true));
- el('note').oninput=e=>{(s.drafts??=[])[i]=e.target.value;save()}
-}
-function valid(t){return new Set(t.toLowerCase().match(/[a-zà-ÿ]+/g)||[]).size>=4}
-function keep(i){const t=el('note').value.trim();if(!valid(t))return error('Schrijf je uitleg in minstens vier verschillende woorden.');s.notes[i]=t;save();home()}
-function book(){view('Logboek '+('AB'[s.seat]),'Mijn vondsten',lessons.map((l,i)=>s.notes[i]?'<section><h3>'+l[0]+' · '+card(i)[1]+'</h3>'+details(i)+'<p>'+esc(s.notes[i])+'</p></section>':'').join('')||'Je eerste vondst komt hier.',button('Afdrukken','print()')+button('Overzicht','home()'))}
-function code(p){
- const raw=s.id+'AB'[p.seat]+parseInt(p.picks.join(''),2).toString().padStart(2,'0');
- return raw.slice(0,4)+'-'+raw.slice(4)+([...raw].reduce((a,c,i)=>a+(i+1)*c.charCodeAt(0),0)%10)
-}
-function finish(){
- if(!s.notes.every(Boolean))return view('Les F','Twee logboeken, één museum','<p>Verzamel eerst je vijf vondsten. Je mist nog '+lessons.filter((l,i)=>!s.notes[i]).map(l=>l[0]).join(', ')+'. Daarna krijg je een eindcode.</p>',button('Terug','home()')+link(7,'Presentatieles'));
- if(s.partner)return plan();
- view('Les F · Presentatie','Leg je logboeken naast elkaar','<p>Jouw eindcode</p><strong class="code">'+code(s)+'</strong><p>Werk vanaf nu op één scherm. Vul daar de eindcode van je maatje in. De code deelt alleen de gekozen kaarten. Lees je eigen aantekeningen hardop voor.</p><label>Eindcode van je maatje<input id="other" maxlength="12" autocomplete="off"></label>',button('Mijn logboek','book()')+button('Samenvoegen','merge()',true))
-}
-function merge(){
- const v=el('other').value.toUpperCase().replace(/[\s-]/g,''),n=Number(v.slice(5,7)),p={seat:1-s.seat,picks:n.toString(2).padStart(5,'0').split('').map(Number)};
- if(!/^\d{4}[AB]\d{3}$/.test(v)||n>31||v!==code(p).replace('-',''))return error('Vraag de andere speler van hetzelfde tweetal om de eindcode. Controleer ook de letter.');
- s.partner=p;save();plan()
-}
-function plan(){
- s.stage='plan';s.last=0;save();
- view('Les F · Voorbereiding','Wat willen jullie bezoekers laten ontdekken?','<label>Onze eigen onderzoeksvraag<input id="q" maxlength="150" value="'+esc(s.q)+'" placeholder="Hoe veranderde …?"></label><p>Neem om de beurt het woord. De één vertelt, de ander vult aan met een detail uit het eigen logboek.</p>',link(7,'Presentatieles')+button('Maak de museumteksten','begin()',true)+(s.answers.filter(x=>valid(x||'')).length===5?button('Naar de slotvraag','exhibit()'):''));
- el('q').oninput=e=>{s.q=e.target.value;save()}
-}
-function begin(){if(!valid(s.q||''))return error('Formuleer jullie eigen vraag in ten minste vier woorden.');present(s.last||0)}
-function present(i){
- s.stage='room';save();
- s.last=i;save();
- const l=lessons[i],pair=s.seat?[s.partner,s]:[s,s.partner];
- view('Zaal '+(i+1)+' van 5 · '+('AB'[i%2])+' begint',l[1],'<div class="grid">'+pair.map((p,j)=>{const c=card(i,j,p.picks[i]);return '<div class="paper"><small>'+('AB'[j])+' · '+c[1]+'</small><p>'+c[2]+'</p></div>'}).join('')+'</div><label>'+l[6]+' Verwerk beide kaarten en één detail dat je maatje voorleest. Schrijf voor groep 6.<textarea id="answer" rows="3" maxlength="550">'+esc(s.answers[i]||'')+'</textarea></label>',link(l[2],'Lesbron')+button('Terug',i?'present('+(i-1)+')':'plan()')+button(i===4?'Naar de slotvraag':'Volgende zaal','next('+i+')',true));
- el('answer').oninput=e=>{s.answers[i]=e.target.value;save()}
-}
-function next(i){if(!valid(s.answers[i]||''))return error('Vertel in je eigen woorden wat jullie samen ontdekten.');if(i===4)exhibit();else present(i+1)}
-function exhibit(){
- if(!valid(s.q||''))return error('Vul eerst jullie onderzoeksvraag in.');
- s.stage='slot';save();
- view('Les F · Slotvraag',s.q,'<p>Geef samen antwoord in taal die groep 6 begrijpt. Kies uit twee verschillende zalen een voorbeeld en leg uit hoe die voorbeelden jullie antwoord steunen.</p><details><summary>Lees de vijf zaalteksten terug</summary>'+lessons.map((l,i)=>'<p><b>'+l[0]+'</b> · '+esc(s.answers[i])+'</p>').join('')+'</details><label>Ons antwoord<textarea id="slot" rows="4" maxlength="650">'+esc(s.slot)+'</textarea></label><p>Kan ieder van jullie één voorbeeld uitleggen en de lesbron aanwijzen?</p>',button('Terug','present(4)')+button('Open ons museum','showMuseum()',true));
- el('slot').oninput=e=>{s.slot=e.target.value;save()}
-}
-function showMuseum(){
- if(!valid(s.slot||'')||s.slot.trim().split(/\s+/).length<12)return error('Geef een antwoord met voorbeelden in minstens twaalf woorden.');
-
- s.stage='done';save();
- view('Groep 8 · Museum van twee stemmen',s.q,lessons.map((l,i)=>'<section><h3>'+l[1]+'</h3><p>'+esc(s.answers[i])+'</p></section>').join('')+'<section class="paper"><h3>Ons antwoord</h3><p>'+esc(s.slot)+'</p></section><p><b>Voor de bezoekers</b> · Welk verhaal wil jij blijven doorvertellen en waarom?</p>',button('Slotvraag','exhibit()')+button('Aanpassen','plan()')+button('Afdrukken of opslaan als pdf','window.print()',true)+link(7,'Presentatietips'))
-}
+function start(seat){if(s)return;s={seat,i:0,picks:[]};save();home()}
+function choose(j){if(s.picks[s.i]!=null)return;s.picks[s.i]=j;save();home()}
+function advancePaper(i){if(s.i!==i||s.picks[i]==null)return;s.i++;save();home()}
 function teacher(){
- view('Voor de leerkracht','Eén game voor tijdvak 9','<p>Volg de vaste volgorde van de trigger tot en met les F. Stop na elke vondst bij het overzicht. Gebruik twee apparaten per tweetal en steeds dezelfde browser. De opslag is lokaal. Codes delen kaartkeuzes, geen namen of teksten. Laat de kinderen de startcode meteen vergelijken.</p><p>Start elke les bij de oorspronkelijke praatplaat en leestekst. De korte spelopdrachten volgen de trigger en A, B en C. Bij D spelen leerlingen de interactieve reconstructie van Mesch. Gebruik een echte lesbron voor het levensverhaal bij een Stolperstein. Bespreek het verschil tussen schuilen en onderduiken.</p><p>Bij F combineren de leerlingen hun kaarten en beantwoorden hun vraag met voorbeelden uit twee zalen. Laat ieder één voorbeeld toelichten aan groep 6. Beoordeel samenhang, brongebruik en de bijdragen van beide kinderen. Het spel controleert geen open antwoorden op inhoud.</p>',link(1,'Doel en werkwijze')+button('Terug','home()')+(s?button('Nieuwe klas op dit apparaat','reset9()'):''))
+ view('Voor de leerkracht','Spelen met papier','<p>Print per leerling het logboek dubbelzijdig. Gebruik twee apparaten per tweetal en laat ieder een ander spoor kiezen. Geen codes nodig. Gebruik steeds dezelfde browser. De knoppen hieronder helpen bij instromen of terugkijken.</p>'+(s?'<div class="grid">'+lessons.map((l,i)=>button(l[0],'jump('+i+')')).join('')+button('Les F','jump(5)')+'</div>':''),'<a class="gold" download="Tijdvak-9-Logboek.pdf" href="data:application/pdf;base64,'+paperPDF+'">Download logboek · 4 A4</a>'+button('Terug','home()')+link(1,'Lesopzet')+(s?button('Nieuw tweetal','resetPaper()'):''))
 }
-function reset9(){if(confirm('Deze twee lokale logboeken (tijdvak 9 en Mesch) en de gezamenlijke teksten op dit apparaat wissen?')){localStorage.removeItem(key);localStorage.removeItem(gameKey);s=null;home()}}
-if(location.hash==="#les-d"&&s&&game()?.finished){history.replaceState(null,"",location.pathname);chapter(4)}else home()
-function challenge(i){
- const c=card(i),k=(s.seat+i)%2;
- const source='<div class="paper"><small>'+c[1]+'</small><p>'+c[2]+'</p></div>';
- if(i===0){
-  const events=['Begin van de Eerste Wereldoorlog','Einde van de Eerste Wereldoorlog','Begin van de Tweede Wereldoorlog in Europa','Duitse inval in Nederland'],years=[1914,1918,1939,1940];
-  let order=s.order??=[];if(order.length===4)return write(0);
-  function timeline(hint=''){
-   view('Trigger · Bouw de tijdlijn','Wat kwam het eerst?',source+'<p>'+order.map(x=>years[x]+' · '+events[x]).join('<br>')+'</p><p>'+hint+'</p><div id="events" class="grid"></div>');
-   for(const n of (k?[2,0,3,1]:[3,1,0,2]))if(!order.includes(n)){
-    const b=document.createElement('button');b.textContent=events[n];b.onclick=()=>{
-     if(n!==order.length)return timeline('Dit was in '+years[n]+'. Zoek eerst een eerdere gebeurtenis.');
-     order.push(n);save();if(order.length<4)timeline();else write(0)
-    };el('events').append(b)
-   }
-  }return timeline()
- }
- const tasks=[
- null,
- k&&s.picks[i]===1?['Waarom merken ook bewoners binnenshuis de bezetting?',['Regels over licht golden ook thuis.','Alleen het leger kreeg met regels te maken.'],0,'Kijk naar het voorschrift voor de avond.']:k?['Wat is een gevolg van censuur?',['Je krijgt alleen berichten die de bezetter toelaat.','Je kunt niet meer zelf kiezen hoe laat het donker wordt.'],0,'Wie beslist welk nieuws er verschijnt?']:['Wat verandert er bij bezetting?',['De inwoners kiezen de bezetter.','Een buitenlandse macht krijgt zeggenschap over het land.'],1,'Denk aan de vraag wie regels kan opleggen.'],
- k?['Wat kan een lege schoolbank bewijzen?',['De leerling dook onder.','Zonder extra bron weet je de reden van afwezigheid niet.'],1,'Kunnen er verschillende redenen zijn voor afwezigheid?']:['Welke museumzin kun je verantwoorden?',['Anti-Joodse regels scheidden kinderen van elkaar.','We weten precies wat ieder kind voelde.'],0,'Een regel en een gevoel vragen om verschillende bronnen.'],
- k?['Een buur zwijgt. Welke vraag stel je eerst?',['Waarom werkte hij met de bezetter mee?','Wat wist hij en wie liep gevaar als hij sprak?'],1,'Welke vraag laat meerdere verklaringen open?']:['Wat blijft buiten beeld bij een schuiladres?',['Ook eten regelen kon de helper in gevaar brengen.','Zodra de deur dicht was, was het gevaar voorbij.'],0,'Kijk verder dan de kamer zelf.'],
- k?['Wat hoort bij een echte naam in jullie museum?',['Een gecontroleerd levensverhaal uit de les.','Een naam die past bij een geschilderd gezicht.'],0,'Een schildering is een reconstructie.']:['Wat bewijst een feestelijke straatplaat?',['Dat iedereen zich meteen veilig voelde.','De schilder toont een begroeting. Over afwezigen is meer informatie nodig.'],1,'Wie ontbreekt er op de plaat?']
- ];
- const [q,options,right,hint]=tasks[i];
- view(lessons[i][0]+' · Toets je uitleg',q,source+'<div class="grid" id="options"></div>');options.forEach((v,n)=>{
- const b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(n!==right){error(hint);return}write(i)};el('options').append(b)
- })
-}
+function jump(i){s.i=i;save();home()}
+function resetPaper(){if(confirm('De route en de reis door Mesch op dit apparaat wissen voor een nieuw tweetal?')){localStorage.removeItem(key);localStorage.removeItem(gameKey);s=null;home()}}
+if(location.hash==='#les-d'&&s&&game()?.finished){s.i=4;save();history.replaceState(null,'',location.pathname)}
+home()
+
+const paperPDF='JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0NvbnRlbnRzIDEyIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDEwIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMyAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxMCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ29udGVudHMgMTQgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxMCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjI2MTUzNDIyKzAxJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjI2MTUzNDIyKzAxJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKHVudGl0bGVkKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db3VudCA0IC9LaWRzIFsgNCAwIFIgNSAwIFIgNiAwIFIgNyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEwNzcKPj4Kc3RyZWFtCkdhdG4kOWxITGQmO0taUSdtIjJsTVFrOVVpPW45WkZbK2xtTUo3LnJLdUBLNjI/bXIiZ0pXS0tCLDpFbTdUJkhsW1RKN2JBbklIRGhcRyh1P2IjV0ckI2wwR2A/dFtRNjhmIkA0OWFDSVVmbCU4Jy4kJFRTczJNaCdDXEMmcT5EL3VMLTVqdD8zTWc1SU42LTk2NTtQXktRNT0sUDk+NWg5dGg3YCdgPFJILmNQdE0jaF1qSUFSRS9YcnUtOTsiPjQpLHBIQUhVMG9VUkFlIjdsWzI3U0EsNSMjSVVWNSRuNnFdPCUnQTAzZCpRWCM5ODRSYy1BWSU0I0xNWzdTLTJIWUJcaGEmW2NXKms2aVFLUkFFcStnXixjU0xHOmoqNjhbIWhzRDEjTiU/ckpFO0JjLycrYXQpRDdtRjVhVjA3OzRAX1A+SS1RPy8hcVFHQkl0LDVgZkRwTms+Uz0iSU47aWElbE8oTEhCNDRaOGBaJmQucDFtYGJuN1o2L0clWHBiU2QsWW11PipGL1U4aVc2JldZSj9uY24yMiksI2xoUD4/TCtIV2BTam9xXVlsRl0qNXJJRkdkMS9yWWxrdXInRSVkdGg6NXBeckAmZSlZTF9nWE1cYnBNcFRSbmpsIWA6Zlx0PlkwLDVBTjZMPklgblojZipETlxmNVInKGUycjlyND09a1U6IixmZTVwP3I4NTRUUV44MmkhJDg8YVhSOD9eNDIySDdZWStGKTdTOClsX1hOQzEiZSNAJjQrUSM4X1pjNVxhbitLZiNUOWEzNkNOMiFqMj44ZW4hP1hMIkVEJkQ1YDBZYUdFUyEmbDJVZkUtITdVcF1QUD1KdSE5OzwyMDZyT1FsT20zPDhMSl0jcC81MzNeK2EnayQtKzZwPz4nR0lvPEdXXTJlRyU2X2YiaycpZF5kSi9wRkU8bicjPStFVT5rNVY3byJHKFhObFpVTUhdWmpFLS4jN0twaUZJY11SRz1LKSwvXCRCOzRROUc1OCxHanI3VTkkRy1yLmhPWSgkKXFsXGJxbD1dY0UsYDJpLU1OUTJSKDpEcCo9XWo/IVA2MCZRMTpAVGdZRVpDT291bkNLJUVXZF83KTZUWGQxUSRta2tUV0dMc0sqS1VpQERSTCZDXj4tOUAzazRHPGdncD9nKTFgbSNSPmRmbjJMSihHRWcpTVRoNDA0KWk9ZyYzXGdrdXNNMllYSl47P2IyTmBIOmtGYk1OayRaPTE7aUhmSUgmSmNWc20sKyRiOjRXJilEL1AybldoQzZyQ29uWVRWc0o7Z1AqXCpVKTc5aVs2SURpLCh1ZzBObGMlODM0QCxKJmRdbDEvVGU3Ym1LI2sySkFrKmVhSGJcQ2k6PWcvWUcvRClIU2NeRWJfU09nWy9XdVpEWV1YbmBpNkclNF06bnMoKHAtYEN+PmVuZHN0cmVhbQplbmRvYmoKMTIgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTExMQo+PgpzdHJlYW0KR2F0bTk5bEpjRydZTlUxYl0taXA8SmdROSJqWDgvaCk8T29aJ25xaywyOkYhL1FqblVnJmdqMnFhYWswW1JKUGNAMmwpOFQxSTZQQi9vUEFvJTE1OEBMTHVQcSFhVVQ6RVgjXCRfLjRtKk8+VWNFUlZfcCZpYDVRVGgrLWVDI204PypjQS5hcVBzZmRKaU47KjcyVVw5V1xNLGtaTyhsWlNQQiNtWS1wLmhdT09CQl9ERlpwYEdiUzBURGo1LkhxJnUoXDorLSJxZ250IllJIVRdJ1RcSClqQS9wNT1lOD9jZyY0Im4pcyRHc2JSbio1IzJGRksicVFAaklrITpUST1pIWZSNDt0IVBHW0w9SF88MWdscGlJQkpAX0ZIRENXbGwjJzVyIzY7OmBVJTYzKEw3QTRvXzJcJiNFbEhnOE1vOzdkWFE8Xk5hXVAqLWBsOWEnbUtAc19pYjA+ZW9MLEByaj5PPHMpLiNmYzc7OzVlTzktcitKJ1IlI1VVTy9pa1YxVyFAW3NNN2Q9VlBeTzVjRyshM29Wa29WayJvUnJEdEhCI0tIM1tQOjwjL3EtYG5CXT87NkxAQko8TUUjWkhpYzpRSSZvYmZ0L0A6MS0vcnNxZEA8bCVZbywiUTJMXyltNHVxajVpWEZ1QCFUaEttJiNCLHBXc29zcDZ0Q3JTQDIvIyFqdVA/Nz9mQG9sVE84TSpCRDNXby5TJkohOytjJnU4bU1BVkVNUGVWXUdDPiJTN1k9V2RNI0NeOzYyZ20xLy8/ZVReNEtDJmxZYTpoU2dEP2E+W29GXSQkZWQyYDklRU8tV00iRThRZDhYN2NxKS9abmk7bD9qYXMuITsnZGVvYD1rSFBxWG45O0dnZ3RWS2JtNGtiVjUnL2ZdLVRdLSc8LTRgWSciQThWPlFcYUI2XUtOXmo9MGQ0Kj0+KzRENCNkVktCNTFlNElObF0jVj05X3AtOiQsWj5PV1g1RVkoYmolKFJRaCMsSSYpKS8+QSFWamNpM3A8YXBJdVYwS2M/Y19Lb1NYOnBpXlFPZ1N1WzpqOTozIjU8bSE6VyptblhmQGFZMCEiL2QuLVxQLEBJPyhRLSNwPSZtV2FjKmU4TT83JjswclNLQmgqN1wyVSFeSF9qU1Y+b1dhLVZPPWMmVzBVLmwqKkslPWVdJnBUa0E6K2xDalE5KS1AMkJCTzJbTEtrYGs1ZTEhUylwL1Y1XyVkNCtJb0EiJzFtVGNYam4oWTRZJyFrWTRnSHUicnAjITpgNWpmdExQLlJzMzxLcGNaSycjVyYzaVtPUkEoNi5iL285bkw3STFNS3FiKS1NVkssXGJHKmkpUmonbW5GYVJlbXQsKURAXkE8P20wMF86P2heXFlIV2s4K0E+UjxGVlg/UT1XY0I6RjY8VlMlI0NYaGUwVERaajc+WTshYy9yN0A8OyclUnNNVGQ0JFk6PSMsbjBqNkBUTmZOTFF+PmVuZHN0cmVhbQplbmRvYmoKMTMgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTE1NQo+PgpzdHJlYW0KR2F0bTo5bEpjRyZBQHNCYmN0QGRNRmBVIzMhQ3EvYyMrSnU3QkFQOj9LPmQ5YkViX05QJSxXTF4sKSM/R2Rkcl4oVWRhZDMwWkQ/SCNGYFVebytBVGY7QzQ5YHVNOF0oKkZtYCRQOSFKNkBLL0I1NFxWLidJIVFSYiE9Jl80SFcqXlNBPCYwOEFdaE8rXFgiUiFuYCkzUSpZNG1ObmVAXkteVnMqXktBWjNxI3JLYGAhYEZMbmglTXRzOEAkcSloM1NWWTJLJDQ5RDApNVIhYkI4aF4xI3JoYUBDMUFNREI4YVgiTHUkaD8xOW1sQVQnPlVnNClwaCdnQlYkZksncDFhMk5aWiEsNUUnJFB0K3E7SGk3bG1EWTVLPUNiLzc2ZDduJDRDdF5pcFs4MEppQTdlZCxBMDs4WEhBKl9gMixbVFk9bD9FS25oLXVGW0JXUmRRSTFKSjVyQGxsQFJtIy1uXUhgPTdAaSJrTCE9KUkwa3M1bl1sNWE0X2ohT2w8MmteQmpmV0FGalYhTmBOIydKdE0iPkAuIkBtQV9STDJxUUdyPTRhQ2FUMWYzXlwtRzFgcFooY0hdS2M1LW9QOFc6NGkhSC1xJTNcPlQjMFM4QyNUQDM1RiFfWlJucigrZHI3LigrczRaWSJ0QEE0L0RfSW0sTVsvPG4lQVRJNzRcKV4ncE03RFtcXUVpMj01OiY4SWUxciw3WkswJD1aV0BKWWppKFpTKjstbzFFZkpmQzZpcC0kRF5XX10wVHNZcmNwZEdsWUU0W1VGamBgUkNqITR0UmBAQTU/OFU8KCkjMTMhcy5dRzgyRSReZD9DTDpFMmNRL0pcQk08XzU/XmZtN2QybEpPIkloN2lxW2FsKCVvbjBIVVsmaWE2P1tsKWVNby5QclpvKSVqKFV1IWtUIkNfQT9bSTAvbCllMUdsWSVjIzRLN3BKMF0hZWs0WWxWMnAqdWYwJ0BHTUsoQWsqK1o4SUhIZER0XD1Ab1pVZyg4W2tdNUxtTCpBU0xzQVpMZFBwPSpdMTxjPUdCK2BFMEt0W1ZTV2RbWkAybzgrTU1zdCJgW2xRKDR1KC5qO2I1a09vUF9xOlNDOllFZiMrW2ZdaklrVW1TVCVwcD0wKkZabCZYb2hnXlIoWTpyZTRkX3BLQFNLSCk+QkM9Yi9XLmk5akBzYEsrRTI+LlRzWkoiJiFaIkVrNFlXVyZtKVlNZ0pYUCEuNVsxNVJVKF1ORztlQjEqdEpwZ0ZbVDdPY1syKE1bKDk0bDxiTF9XITErbkQwXTRlViRNK2QzYGUsYVtGYElmalAtUTdcZlpwVkhRUiUvIk5tW19GJjtGOidVcWgnclpUW1xMaClQQTI3XGhkOSgwSnRAOW41TiQjaz11TlJbXXJASyxZPmc8JkVFPmg3WkFfT25lbkZOQSUrI1ptZENEJ3JmOnElbmB1LGFpLSdYNzdoPDJTIXFEJVJmNEBZWmZtSSU1JG5TSyQ0IUJbM1lGW1wjQ1UiR2VhNElOSkx1Jl9rUWc8XFFQZn4+ZW5kc3RyZWFtCmVuZG9iagoxNCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMTAyCj4+CnN0cmVhbQpHYXRtOjlsbyNaJkFAWmNxTyQ9ZENJVSxWMzJRKzZwP29wWy4zZ29TPkliMDkvSGVDXDhIUHBlcCQhTkc1alk5Wl1LZFgvIVcnS1RoNjA8TT5eP2Eock8pcD85XTRvJko8NWpUSmwlSlpqOUZVU2pMQzxiK3A6RC46V2oiYCZjJDtVX1ZPbFVfSlc+JyQ2XVs8PUcnWi43UUYuNDJPYWouZzItPT1cWjFubys/RHVeMFtjJmFpRCZtaF5FNE46KyFINERcQSVoU0l0ZUxdcFhBbmQhWT08cThBPCJzOVRzXVZNL1Y5PFpAcTlaX2ZYZzcxVXVWPiUnSEIwcyZATFBoVUsmPF9tVipIOD8zQXFeamNpOUpuP1swNmpyLFFbKSY1ViQ8UV5zcT5vQVokOF1vZyNeTWlgOG1HZCpLZVtdUFInMklKKjRSSyFvZDMyMVRKZ1ReKD9yNi9OKEtfdWRjKDxJYURtLVdPKTBsTXJRKUlwPj5tZUVdPFhccDQ+aXNMWks3VCMrRVo8cSZcdTgvV1U9T3BsYTwiaypLTVQrXV1LN0RjZ2FfVyNAaXFgJmVuWCUmTl9BITZKIUlbODg/K14vcSRib19maSdLXTpia3VVa0IqNm5fTERnQDxeYGxWc1F1aWIzNCcqWjchPkMzRUNMLD0pRF9tYztzSUw7aUw9ZTFwRzBvUy1sW1pqRVpMMC4jYHNeJUNwMWRcTGExMFksR3BnKzZ1Nm1HQkIqOnFoMVtHP05sJjxbMyw1ZFMlNGVTb0xAdSFOR09yKChqNCJBbmFeVS9lZ2BZY2JaXUA6cVtfQk4mYl5zZ0lmXCM6TWknX2A7OS8tYmFsMDp1Imh0Q0hQdVdJLUlKNmxhYzpWZCc8cjxrS2VMIktAYi5ySFBvLj8/IyI5NEplQkEmRmdNYS8hLzpVQCdzcUUwb3VsX2lPKmBqJjlHUV5IbWZQKCdoYV9pYVwkUDtVKjNZJUhrJUVLPV5wRiVXOy8/Uy4oYiRKTUpFPCo+WlFvRzxWVW4xWkRSXENiQ2lcbzAnWUw4SWoqJCthXSpOWHEtJCcsLHBDQWspc2taIl5LZkk4N2hAX0BEcC1KVzpQWHJBJGZTVSNZc046NyJCMzUmOUdSYjUqblxXbjMkJCIhUUBgX3BOYDhcWkomRiZZWnJ1cTlzQzMxQDFqckJPRSQ6PzVlakxfRjNaaVJMY2kpPkI5OChQUT5PdCJnUzUyMEFCJERdaEJDZGFHRjRNTnJFRUVNK0YuXjJNaWghREFaJ3A9Oy48SmkvIiVLciREJ2ltRmhFdD1bVCoyQSsqPy5MajpwSFRPRDNxZ05pRkExX0ZkTTduNycwcHFuYypOUjVoIjtvVytPWEM5ZFYwazMyQDc2VlxWNCQmbElvWk8+dWQ/aWs6aExoPVRTXz4iKF4oRUBEQytaQkNoKGhGOm8mLzxLXDFtYWheOGRfO34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjYgMDAwMDAgbiAKMDAwMDAwMDczMSAwMDAwMCBuIAowMDAwMDAwOTM2IDAwMDAwIG4gCjAwMDAwMDExNDEgMDAwMDAgbiAKMDAwMDAwMTIxMCAwMDAwMCBuIAowMDAwMDAxNDcxIDAwMDAwIG4gCjAwMDAwMDE1NDkgMDAwMDAgbiAKMDAwMDAwMjcxOCAwMDAwMCBuIAowMDAwMDAzOTIxIDAwMDAwIG4gCjAwMDAwMDUxNjggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YWYyNGQ4Yzg2MWE0MGM2NTZjODUyN2ViNDZlZDM1MGQ+PGFmMjRkOGM4NjFhNDBjNjU2Yzg1MjdlYjQ2ZWQzNTBkPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxNQo+PgpzdGFydHhyZWYKNjM2MgolJUVPRgo=';
