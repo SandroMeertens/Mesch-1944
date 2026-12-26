@@ -268,7 +268,7 @@
 .voice83{border-left:3px solid #d5b279;padding:.35em .8em;color:#f6e5c4;font-family:Georgia,serif;line-height:1.35}
 #actions83{display:grid;gap:.38em}#actions83 button{margin:0}#actions83 button.tool{justify-self:start;margin-top:.35em}
 #prompt83{font-weight:600}#result83{color:#e5ca9d}
-</style></head>
+</style><style>.panel .remembered{line-height:1.32}.loading-scene .choices{opacity:.65}.panel.endpanel .item{line-height:1.3}@media(min-aspect-ratio:4/3){#panel.panel.endpanel{width:48%;max-height:85%}}</style></head>
 <body><main id="frame" class="frame"><img id="plate" class="plate" alt="" src="beelden/vogelvlucht.webp"><div class="shade"></div><div id="hotspots" class="hotspots" role="group" aria-label="Aanklikbare details in de schildering"></div><span class="loading-note" aria-hidden="true">Beeld laden…</span><div class="toolbar" id="toolbar" hidden><span class="brand">Mesch 1944</span><div class="tools"><button class="tool" id="wind" hidden>Geluid aan</button><button class="tool" id="listen" aria-label="Lees de huidige scène hardop"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> Luister</button><button class="tool" id="view">Bekijk plaat</button><button class="tool" id="fullscreen">Volledig scherm</button><button class="tool" id="teacher">Leerkracht</button></div></div><section class="arrival" id="arrival" aria-label="Dorpsstraat" hidden><div class="arrival-note"><span class="eyebrow">Mesch · 12 september 1944</span><h1>Kijk rond in het dorp</h1><p>Loop naar een plek in het dorp. Pas daar ontdek je wie je ontmoet.</p><div id="arrivalFallback" class="arrival-fallback" hidden></div></div></section><section id="walk" hidden aria-live="polite"></section><div id="panel" class="panel" aria-live="polite" hidden></div><div id="counter" class="counter" hidden></div><span class="legend" id="legend" hidden>Historische reconstructie</span>
 <section id="cinema" aria-label="Documentaireopening"><div id="documentary" class="documentary" hidden><img class="doc-image doc-aerial" id="docAerial" src="beelden/vogelvlucht.webp" alt="Verbeelde vogelvlucht over Mesch"><img class="doc-image doc-street" id="docStreet" src="beelden/pad0.webp" alt="Weiland bij de grens"><img class="doc-image" id="soldier" src="beelden/portret-james.webp" alt="James aan de dorpsrand"><div class="doc-vignette"></div><div class="doc-location">MESCH · ZUID-LIMBURG · 1944</div><div class="doc-caption" aria-live="polite"><h2 id="docTitle"></h2><p id="docSubtitle"></p></div><div class="doc-reconstruction">Historische reconstructie · geen archieffilm</div></div><div id="cover" class="center"><div class="opening"><span class="eyebrow">12 september 1944 · Zuid-Limburg</span><h1>Mesch 1944</h1><p>Voorbij de grens · Vier verhalen uit één dorp</p><button hidden id="clip78" title="Kies een eigen video voor de introductie op dit apparaat">James · eigen video</button><input type="file" id="file78" accept="video/mp4,video/webm" hidden><button id="play" class="choice primary">Start de reis</button><button id="skip" class="secondary">Begin bij de grens</button><p class="notice" id="filmStatus" role="status"></p></div></div><div id="filmTools" class="filmtools" hidden><span class="doc-time"><progress id="docProgress" value="0" max="25" aria-label="Voortgang documentaire"></progress><span id="docClock">0:00 / 0:25</span></span><button class="tool" id="pause">Pauze</button><button class="tool" id="mute">Geluid uit</button><button class="tool" id="skipPlaying">Naar de grens →</button></div></section>
 <div id="overlay" class="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><span id="status" role="status" class="sr-only"></span></main>
@@ -284,30 +284,53 @@ const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margr
 let state=fresh();
 let storageOK=true, reading=false, plateSeq=0, focusPlate=false, inModal=false, previousFocus=null, soundContext;
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fresh(){return {field:[],drafts:{},team:[],version:2,step:0,path:null,sound:false,phase:'film',approach:null,start:null,scene:null,visited:[],choices:[],clues:[],people:[],finished:false,groupNote:'',reasoning:{},ownClue:null,ownNote:''}}
-function validate(s){
- if(!s||!s.reasoning||typeof s.reasoning!=='object'||Array.isArray(s.reasoning)||typeof s.ownNote!=='string'||s.ownNote.length>600||!(s.ownClue===null||Number.isInteger(s.ownClue)&&s.ownClue>=0&&s.ownClue<3)||!Number.isInteger(s.step)||s.step<0||s.step>8||![null,'heg','wei'].includes(s.path))return false;
- if(s.phase==='arrival'&&((s.step<=2&&s.path!==null)||([3,4].includes(s.step)&&s.path!=='heg')||([5,6].includes(s.step)&&s.path!=='wei')||(s.step>=7&&!s.path)))return false;
- if(!s||s.version!==2||!['film','arrival','approach','scene','end'].includes(s.phase)||!Array.isArray(s.visited)||!Array.isArray(s.choices)||!Array.isArray(s.clues)||!Array.isArray(s.people))return false;
- if(['film','arrival','approach'].includes(s.phase))return s.start===null&&s.scene===null&&!s.visited.length&&!s.choices.length&&!s.clues.length&&!s.people.length&&!s.finished&&(s.phase==='approach'?Object.hasOwn(APPROACHES,s.approach):s.approach===null);
- if(s.approach!==null)return false;
- if(!Number.isInteger(s.start)||!roots[s.start]||s.visited[0]!==roots[s.start])return false;
- let id=roots[s.start],clues=[],people=[],visited=[];
- for(const choice of s.choices){
-  const scene=SCENES[id]; if(!scene||choice.scene!==id||!Number.isInteger(choice.option)||!scene.options[choice.option])return false;
-  visited.push(id);if(!people.includes(scene.role))people.push(scene.role);
-  const item=scene.options[choice.option];if(item.clue)clues.push(item.clue);id=item.to;
- }
- if(id!=='finish'){if(!SCENES[id])return false;visited.push(id);if(!people.includes(SCENES[id].role))people.push(SCENES[id].role)}
- for(const [sid,answer] of Object.entries(s.reasoning)){if(!visited.includes(sid)||!thinkQuestion(SCENES[sid],s.choices)||!Number.isInteger(answer)||answer<0||answer>2)return false;}
- if(JSON.stringify(visited)!==JSON.stringify(s.visited)||JSON.stringify(people)!==JSON.stringify(s.people)||JSON.stringify(clues)!==JSON.stringify(s.clues))return false;
- return id==='finish'?s.finished===true&&s.phase==='end'&&s.scene===null:s.finished===false&&s.phase==='scene'&&s.scene===id;
-}
-function load(){
- try{sessionStorage.setItem(KEY+'-check','1');sessionStorage.removeItem(KEY+'-check');const raw=sessionStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(validate(saved)){state=saved;return}}}catch{storageOK=false}
-}
-function save(){
- try{sessionStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}
+const KEY15='mesch-pitch-route15';
+function fresh(){return {phase:'film',sound:false,path:null,scene:null,steps:[]}}
+function save(){try{sessionStorage.setItem(KEY15,JSON.stringify(state))}catch{storageOK=false}}
+function load(){try{const x=JSON.parse(sessionStorage.getItem(KEY15));if(x&&['arrival','scene','end'].includes(x.phase)&&Array.isArray(x.steps)&&x.steps.length<=14&&x.steps.every((j,n)=>j===0||j===1&&branches.includes(n)))state=x}catch{storageOK=false}}
+const branches=[0,2,3,5,7,9,10,12];
+const path15=[
+ ['pad4','Een hand omhoog','Een Amerikaanse soldaat gebaart dat je moet wachten. Hij kijkt langs de heg. Dan laat hij zijn hand zakken.'],
+ ['pad6','Een waarschuwing','‘Wacht even. Ik hoorde schoten bij het dorp.’ De vrouw bij het hek luistert. Dan knikt ze je toe.']
+];
+function route15(v){
+ const n=v.length,road=v[0]||0,r=[[0,1],[2,3]][road][v[2]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
+ const page=(img,title,body,opts,tag='',note='')=>({image:'beelden/'+img+'.webp',title,body,opts,tag,note});
+ const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
+ if(n===0)return page('pad2','Twee paden naar Mesch','Links ligt de boomgaard. Rechts loopt het pad langs de wei. Neem elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'Bij de grens');
+ if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Blad 3 · 1   Noteer je pad en je eerste indruk.');
+ if(n===2)return page('dorpsstraat','De eerste huizen',road?'Een Amerikaan loopt langs de huizen. Bij het café zie je sporen van de bezetting.':'Bij de school beweegt een gordijn. Verderop staat de deur van het café open.',road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september');
+ const q=k=>get('keuze-'+k), labels=s=>s.options.map(o=>o.label);
+ const who=ROLES[r].name,one=get('1-'+(1+v[3])+'-onderzoek'),two=get('2-'+(1+v[5])+'-onderzoek'),three=get('3-'+(1+v[7])+'-onderzoek');
+ if(n===3)return card(get('welcome'),labels(q(1)),who,['‘Van beneden hoor ik de straat, maar ik kan niets zien. Kijk jij eens voor me?’','‘Je komt net van buiten. Hierbinnen herken ik mijn eigen café haast niet meer. Kijk eens wat er ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt terug naar de bezetting. Deze Duitse soldaat is een bedacht personage. Zoek in de zaal naar sporen van het vroegere café.'][r],['Bij de school','De zaal is vrij','Twee talen','Terugblik · Het café'][r]);
+ const clue=x=>SCENES[x.options[0].to].options[0].clue.text;
+ const first=()=>r===0&&!v[3]?'Aan voetstappen alleen kun je niet horen wie er boven loopt.':clue(one);
+ if(n===4)return card(one,['Onderzoek de plek'],who,r===0&&!v[3]?'Stel je voor dat er boven iemand loopt. Vanaf de trap zie je alleen de deur.':one.body,one.title,'1 / 3 · '+first());
+ if(n===5)return card(q(2),labels(q(2)),'Verder kijken',q(2).body);
+ if(n===6)return card(two,['Vergelijk met het verslag'],'Kijk goed',two.body,two.title,'Blad 3 · 2   Noteer welk detail jou helpt en waarom.');
+ if(n===7)return card(q(3),labels(q(3)),'In het verslag',[
+ ['De familie zat bij elkaar in de kelder. Wat gebeurde er na de komst van de Amerikanen?', 'Van de trap kennen we de precieze vorm niet. Over de nacht weten we meer.'],
+ ['De vloer moest schoon voordat hier weer gasten konden zitten. Wat betekende dat voor het dorp?', 'De bewoners moesten opruimen. Hoeveel kun je uit de geschilderde spullen afleiden?'],
+ ['De meester gaf inkt en kreeg sigaretten. Wat vertelt dat over het contact?', 'De Amerikaan kreeg inkt voor zijn sigaretten. Kun je achterhalen wie hij was?'],
+ ['Een zaal vol bedden zou weinig plaats laten voor gasten. Wat staat er over die ruimte in het verslag?', 'Een schaar alleen bewijst weinig. Het verslag vertelt waarvoor het café werd gebruikt.']
+ ][r][v[5]]);
+ const second=()=>clue(three);
+ if(n===8)return card(three,['Zoek een tweede getuige'],'2 / 3 · Mijn vondst',second(),three.title);
+ if(n===9)return page(['keuken','cafe-ingang','meester-ontmoeting','cafe-ruimte-herstel'][r],'Een ander gezichtspunt',split72[root][0],labels(q(4)),'Terug op straat');
+ const interview=get('4-'+(1+v[9])+'-onderzoek'),person=ROLES[interview.role].name;
+ if(n===10)return card(interview,labels(interview),person,interview.body,'In gesprek');
+ const reply=SCENES[interview.options[v[10]].to];
+ if(n===11)return card(reply,['Leg dit naast de bron'],person,reply.body.replace('Waarom keek je daar zo lang naar? Lag er nog iets bij?', 'Lag er nog iets bij?').replace('Je bedoelt James? Dat weet ik niet.', 'Of dat James was, weet ik niet.'),'‘'+labels(interview)[v[10]]+'’');
+ const last=SCENES[SCENES[reply.options[0].to].options[0].to];
+ if(n===12)return card(last,labels(last),'Laatste onderzoek',[
+ [['James zag de ramen van buiten. Hoeveel kon hij weten over het gezin?', 'James kon de stappen niet thuisbrengen. Wat kun je wel over het huis zeggen?'],['De vrouw kon de kelder niet zien. Wat laat een foto van buiten zien?', 'Aan de deur zie je niet hoeveel werk er binnen ligt. Wat vertelt een foto dan wel?']],
+ [['Van de straat leek het een gewoon café. Wat verraadt het eerdere gebruik?', 'James vraagt naar het verband. Welk spoor helpt je zijn vraag te beantwoorden?'],['Het meisje denkt aan haar plek aan tafel. Welke bron vertelt iets over de zaal?', 'Het meisje herkent een voorwerp. Welke bron helpt om haar verhaal te controleren?']],
+ [['Het meisje weet niet wie de gast was. Wat weten we wel over het bezoek?', 'Het gezin sliep beneden. Wat staat er over hun gast in het verslag?'],['Een knik kan veel betekenen. Welk contact staat wél beschreven?', 'Een kopje helpt bij het praten. Welke andere vorm van contact is beschreven?']],
+ [['De vrouw wil weer gasten ontvangen. Wat was er veranderd?', 'De vrouw wil de zaal schoonmaken. Hoe kwam het zover?'],['Het meisje zat beneden. Wat weten we over het gebruik van de gebouwen?', 'Een raam laat niet alles zien. Welke bron helpt je achterhalen wat binnen gebeurde?']]
+ ][r][v[9]][v[10]],last.title);
+ const finding=SCENES[last.options[v[12]].to],third=clue(finding).replace('Wat verklaart de combinatie van scharen en verband in het café?','De scharen en het verband passen bij het gebruik als tijdelijk ziekenhuis.');
+ if(n===13)return card(finding,['Leg mijn drie vondsten naast elkaar'],'Laatste vergelijking',finding.body.replace('Bekijk de bronnotitie bij het afgebeelde verband. Kies wat werkelijk in het verslag staat.', 'Het verslag noemt scharen en verband. De schilder koos zelf waar hij die neerlegde.').replace('Lees welke beperking die bron heeft.', 'De datum van de foto is onbekend.'),finding.title,'Blad 3 · 3   Vergelijk met je eerste indruk. Wat zie je nu anders?');
+ return {...page('dorpshart','Samen reconstrueren','Wat veranderde er in Mesch en wat bleef moeilijk? Gebruik elk één vondst van je eigen route. Benoem ook één detail uit het gesprek dat je niet kunt bewijzen.',[],who+' · '+person),facts:[first(),second(),third]};
 }
 const plateCache=new Map();
 function preparePlate(url){
@@ -364,18 +387,6 @@ function positionHotspots(){
  const width=plate.naturalWidth*scale,height=plate.naturalHeight*scale;
  Object.assign(layer.style,{left:(box.left-outer.left+(box.width-width)/2)+'px',top:(box.top-outer.top+(box.height-height)/2)+'px',width:width+'px',height:height+'px'});
 }
-function addHotspots(s){
- const layer=$('hotspots');layer.replaceChildren();
- for(const h of s.hotspots||[]){
-  const b=document.createElement('button');b.className='hotspot';
-  b.style.left=h.x+'%';b.style.top=h.y+'%';b.setAttribute('aria-label',h.label+': '+s.options[h.option].label);
-  const icon=h.icon==='talk'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>';
-  b.innerHTML='<span class="hot-icon">'+icon+'</span><span class="hot-label">'+escapeHtml(h.label)+'</span>';
-  b.onclick=()=>{if(state.scene===s.id&&!$('frame').classList.contains('loading-scene'))continueScene(s,h.option)};
-  layer.append(b);
- }
- positionHotspots();
-}
 function fit(){
  const p=$('panel'); if(p.hidden)return;p.querySelector('.turn79')?.remove();p.querySelectorAll('.away79').forEach(e=>e.classList.remove('away79'));
  p.classList.remove('compact78','tight79');p.style.fontSize='';
@@ -385,100 +396,7 @@ function fit(){
  if(p.scrollHeight>p.clientHeight+1)p.style.fontSize='14px';
  layout79(p);
 }
-const DESTINATIONS=[
- {key:'school',label:'Schoolwoning',x:14,y:28},
- {key:'cafe',label:'Café Van Hoven',x:87,y:45},
- {key:'edge',label:'Dorpsrand',x:55,y:54}
-];
-function approachPlace(key){
- if(!Object.hasOwn(APPROACHES,key)||state.finished)return;
- if(state.phase==='arrival'){
-  if(state.step!==8)return;
-  if(!DESTINATIONS.some(d=>d.key===key))return;
- }else if(state.phase==='approach'){
-  const current=APPROACHES[state.approach];if(!current.choices.some(c=>c.approach===key)&&current.back!==key)return;
- }else return;
- state.phase='approach';state.approach=key;save();render(true);
-}
-function addEntryHotspots(){
- const layer=$('hotspots');layer.replaceChildren();
- for(const d of DESTINATIONS){
-  const b=document.createElement('button');b.className='hotspot';b.style.left=d.x+'%';b.style.top=d.y+'%';b.setAttribute('aria-label','Loop naar '+d.label);
-  b.innerHTML='<span class="hot-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></span><span class="hot-label">'+escapeHtml(d.label)+'</span>';
-  const arrow=b.querySelector('svg');
-  arrow.style.transform='rotate('+({school:-45,edge:0,cafe:45}[d.key])+'deg)';
-  b.onclick=()=>{if(!$('frame').classList.contains('loading-scene'))approachPlace(d.key)};layer.append(b);
- }
- positionHotspots();
-}
-function chooseRole(n){
- if(state.phase!=='approach'||state.finished||!roots[n]||!APPROACHES[state.approach].choices.some(c=>c.role===n))return;
- state.approach=null;state.start=n;state.phase='scene';state.scene=roots[n];state.visited=[roots[n]];state.people=[n];state.choices=[];state.clues=[];save();render(true);
-}
-function advance(idx){
- if(state.phase!=='scene'||state.finished)return;
- const s=SCENES[state.scene],o=s.options[idx];if(!o)return;
- state.choices.push({scene:s.id,option:idx});
- if(o.clue&&!state.clues.some(c=>c.id===o.clue.id))state.clues.push(o.clue);
- if(o.to==='finish'){state.scene=null;state.finished=true;state.phase='end';}
- else{state.scene=o.to;state.visited.push(o.to);const role=SCENES[o.to].role;if(!state.people.includes(role))state.people.push(role);}
- save();render(true);
-}
-const trail=[
- ['De grens','Straks vraagt iemand wat er in Mesch gebeurde. Kijk goed. Wie zie je, en wie blijft uit beeld?',['Naar de splitsing',2]],
- ['De holle weg','De bermen sluiten zich om je heen. Tussen de takken valt bleek licht op het pad.',['Volg de bocht',2]],
- ['Twee paden','Links ritselt het tussen de fruitbomen. Rechts loopt een pad langs het weiland.',['Boomgaard',4],['Weiland',6]],
- ['Onder de appelbomen','De oude appelbomen houden het licht tegen. Bij de heg beweegt iets.',['Kijk bij de heg',4]],
- ['Een hand omhoog','Een Amerikaanse soldaat gebaart dat je moet wachten. Even later laat hij zijn hand zakken.',['Loop Mesch in',8]],
- ['Langs de wei','Langs de wei zie je verderop iemand bij het erf.',['Naar het hek',6]],
- ['Een waarschuwing','‘Wacht even. Ik hoorde schoten bij het dorp.’ Ze luistert. Dan knikt ze je toe.',['Loop Mesch in',8]],
- ['De eerste huizen','Achter het glas wijkt een gordijn. Iemand kijkt naar buiten.',['Loop Mesch in',8]]
-];
 const landscape=i=>'beelden/pad'+i+'.webp';
-function walkTo(i){
- if(state.phase!=='arrival'||state.step===8)return;
- const n=state.step;
- {
-  if(!trail[n].slice(2).some(a=>a[1]===i))return;
-  state.step=i;
-  if(n===2)state.path=i===4?'heg':'wei';
- }
- if(state.step<=2)state.path=null;
- save();render(true);
-}
-function showWalk(){
- const n=state.step,[title,caption,...paths]=trail[n],box=$('walk');
- box.replaceChildren();
- const line=document.createElement('p');line.textContent='Naar Mesch · '+(n<2?1:n===2?2:3)+' van 3 · '+caption;box.append(line);
- const opts=document.createElement('div');box.append(opts);
- box.classList.toggle('fork',paths.length===2);
- box.dataset.step=n;
- function button(label,id){
-  const b=document.createElement('button');b.className='tool';b.setAttribute('aria-label',label);
- const [arrow,...words]=label.split(' ');
- const icon=document.createElement('span');icon.className='walk-arrow';icon.setAttribute('aria-hidden','true');icon.textContent=arrow;
- const name=document.createElement('span');name.className='walk-label';name.textContent=words.join(' ');
- b.append(icon,name);
-  b.onclick=()=>{if(state.phase==='arrival'&&state.step===n&&!$('frame').classList.contains('loading-scene'))walkTo(id)};
-  opts.append(b);return b
- }
- paths.forEach(([label,id],j)=>button((paths.length===1?'↑ ':j?'↗ ':'↖ ')+label,id));
- setPlate(landscape(n),title).then(ok=>{
-  if(!ok||state.step!==n)return;
-  opts.firstChild.focus({preventScroll:true});
-  paths.forEach(([,id])=>preparePlate(id===8?street:landscape(id)).catch(()=>{}));
- });
-}
-function memoryLine(s){
- if(!state.path||!s.id.endsWith('-welcome'))return '';
- const hedge=state.path==='heg';
- return [
- hedge?'‘Jij zag soldaten achter de heg? Hier binnen hoor ik alleen geluiden. Wat kun jij vanaf het raam zien?’':'‘Die vrouw bij het hek hoorde ook schoten? Ik durf bijna niet te kijken. Kijk jij met me mee?’',
- hedge?'‘Buiten zag je soldaten bij de heg. Binnen zie je wat ze achterlaten. Welke sporen herken je hier?’':'‘Je moest wachten bij het hek? Wij wachtten tot we de zaal weer in konden. Kijk eens wat er nog ligt.’',
- 'James is een samengesteld personage. '+(hedge?'‘Je zag een soldaat zijn hand opsteken. Hoe wist je wat hij bedoelde?’':'‘De vrouw bij het hek waarschuwde je. Hoe zou je mij dat vertellen als ik je taal niet spreek?’'),
- (hedge?'Bij de heg zag je een soldaat gebaren.':'Bij het hek hoorde je een waarschuwing.')+' Je kijkt nu terug naar de bezetting. De Duitse soldaat is een samengesteld personage. Welke sporen van zijn verblijf zie je?'
- ][s.role];
-}
 let wind,ambient,ambientNodes=[];
 function quiet(){
  if(ambient){try{ambient.disconnect()}catch{}ambient=null}
@@ -517,17 +435,6 @@ function ambience(intro=false){
   if(kind==='street')noise(440,.13,now+1.5,1.3);
  }catch{quiet()}
 }
-
-function sceneBody(s){
- if(s.id==='c-welcome')return '‘'+JAMES_INTRO.dutch+'’';
- if(s.id.endsWith('-afscheid'))return ['Het meisje blijft nog even bij je staan.','De vrouw legt haar werk even neer.','James kijkt nog één keer om.'][s.role];
- const memory=memoryLine(s);if(memory)return memory;
- const reactive=reactiveLine(s,state.choices);if(reactive)return reactive;
- if(SPEAKING[s.id])return SPEAKING[s.id][0];
- if(!s.body.includes('{handoff}'))return s.body;
- const m=HANDOFF[s.id]||{};
- const key=state.clues.find(c=>m[c.id]);return s.body.replace('{handoff}',key?m[key.id]:'Je hebt eerder een aanwijzing verzameld.');
-}
 function addButton(label,action,primary=false){
  const b=document.createElement('button');b.className='choice'+(primary?' primary':'');b.textContent=label;b.onclick=action;return b;
 }
@@ -536,138 +443,55 @@ function panelContent(k,title,body,dialogue=false){
 }
 function resetPlateView(){focusPlate=false;$('frame').classList.remove('focusPlate');$('view').textContent='Bekijk plaat';}
 function render(focus=false){
- stopReading();resetPlateView();$('hotspots').replaceChildren();let plateReady=Promise.resolve(true);
- const film=state.phase==='film',arrival=state.phase==='arrival',approaching=state.phase==='approach';$('frame').classList.toggle('arriving',arrival);$('cinema').hidden=!film;$('toolbar').hidden=film;$('panel').hidden=film||arrival;$('arrival').hidden=!arrival;$('legend').hidden=film;$('counter').hidden=film||arrival||approaching;
- const walking=arrival&&state.step<8;
- $('walk').hidden=!walking;$('wind').hidden=film||state.phase==='end';$('arrival').hidden=!arrival||walking;
- $('wind').textContent=state.sound?'Geluid uit':'Geluid aan';ambience();
- if(film){setPlate(opening,'Verbeelde vogelvlucht boven Mesch');stopDocumentary();$('cover').hidden=false;$('documentary').hidden=true;$('filmTools').hidden=true;return}
- stopDocumentary();$('documentary').hidden=true;
- $('view').hidden=arrival;$('listen').hidden=arrival;
- const p=$('panel'); p.className='panel';
- $('counter').innerHTML='';$('legend').textContent='Historische reconstructie · geen archieffoto';
- if(walking){showWalk();return}
- if(arrival){
-  const fallback=$('arrivalFallback');fallback.hidden=true;fallback.replaceChildren();
-  plateReady=setPlate(street,'Verbeelde dorpsstraat van Mesch met anonieme dorpsbewoners op afstand: schoolwoning, café en weg verderop');
-  p.innerHTML='';
-  plateReady.then(ok=>{if(!ok||state.phase!=='arrival')return;
-   if($('plate').naturalWidth>0){
-    addEntryHotspots();
-    if(focus)$('hotspots').querySelector('button')?.focus({preventScroll:true});
-   }else{
-    fallback.hidden=false;for(const d of DESTINATIONS)fallback.append(addButton('Loop naar '+d.label,()=>approachPlace(d.key)));
-    if(focus)fallback.querySelector('button')?.focus({preventScroll:true});
-   }
-  });
-  return;
- }else if(approaching){
-  const a=APPROACHES[state.approach];p.classList.add('approach');plateReady=setPlate(a.image,a.title);
-  panelContent(a.place,a.title,a.body);
-  const choices=document.createElement('div');choices.className='choices';
-  for(const c of a.choices)choices.append(addButton(c.label,()=>{if($('frame').classList.contains('loading-scene'))return;if(c.approach)approachPlace(c.approach);else chooseRole(c.role)},a.choices.length===1));p.append(choices);
-  $('counter').hidden=true;
- }else if(state.phase==='scene'){
-  let s=SCENES[state.scene];const role=ROLES[s.role];
-  if(Number.isInteger(state.reasoning[s.id]))return detour78(s,state.reasoning[s.id]);
-  if(s.id.endsWith('-keuze-4')&&state.field[1]?.done){
-   const v=vervolg64(state.start,state.path,state.field[1].choice);
-   s={...s,title:v.title,image:v.image,body:'{handoff} '+split72[s.id[0]][0],hotspots:[]};
-  }
-  plateReady=setPlate(s.image,s.title);
-  const talking=!!JAMES_STORIES[s.id]||!!s.dialogue||!!SPEAKING[s.id]||(/^[ab]-verbind-[123]$/.test(s.id));
-  p.classList.toggle('talking',talking);
-  const jamesIntro=s.id==='c-welcome';
-  panelContent(jamesIntro?'James · Amerikaanse soldaat':[s.context,talking?role.name:(s.place||role.where)].filter(Boolean).join(' · '),jamesIntro?'Hello. I’m James.':s.title,sceneBody(s),talking);
-  if(jamesIntro){
-   p.classList.add('james-intro');
-   const label=document.createElement('span');label.className='intro-caption';label.textContent='Verbeelde kennismaking · Nederlandse vertaling';p.querySelector('p').before(label);
-   const question=document.createElement('p');question.className='remembered';question.textContent=memoryLine(s).replace('James is een samengesteld personage. ','')||'‘Kun jij me vertellen wat je hebt gezien?’';p.append(question);
-   if(JAMES_INTRO.video){const b=document.createElement('button');b.className='tool';b.textContent='Bekijk James’ introductie';b.onclick=showJamesVideo;p.append(b);}
-  }
-  if(s.reply){
-   const last=state.choices.at(-1),prior=last&&SCENES[last.scene];
-   if(prior?.options.length===2){
-    const quote=document.createElement('div');quote.className='student-reply';quote.innerHTML='<small>Jij</small>'+escapeHtml(choiceLabel(prior,last.option));p.querySelector('p').before(quote);
-   }
-  }
-  if(JAMES_STORIES[s.id]&&!jamesIntro&&!talks73[s.id.replace('-onderzoek','')]){
-   const voice=document.createElement('p');voice.className='james-story';voice.innerHTML='<small>James vertelt · verbeeld gesprek</small>'+escapeHtml(JAMES_STORIES[s.id]);p.querySelector('p').after(voice);
-  }
-  const callback=laterCallback(s,state.choices);
-  if(s.id.endsWith('verbind-4')&&state.field[1]?.done){
- const link=document.createElement('p');link.className='remembered';link.textContent=stops83[state.start].echo[state.field[1].choice];p.append(link)
- }else if(callback){const note=document.createElement('p');note.className='remembered';note.textContent=role.name+": ‘"+callback+"’";p.querySelector('p').after(note);}
-  
-  if(s.hotspots?.length){addHotspots(s);const hint=document.createElement('p');hint.className='hot-hint';hint.textContent='Tik op een detail in de plaat of kies hieronder.';p.append(hint);}
-  if(s.sound==='steps'){const b=document.createElement('button');b.className='tool';b.textContent='♪ Luister naar de nagebootste stappen';b.onclick=playSteps;p.append(b);}
-  if(s.source){const sourceButton=document.createElement('button');sourceButton.className='tool source-card';sourceButton.textContent='Bronnotitie · '+s.source.title;sourceButton.onclick=()=>showSource(s.source);p.append(sourceButton)}
-  const choices=document.createElement('div');choices.className='choices';s.options.forEach((o,index)=>choices.append(addButton(choiceLabel(s,index),()=>{if(state.scene===s.id&&!$('frame').classList.contains('loading-scene'))continueScene(s,index)},s.options.length===1)));p.append(choices);
-  $('counter').hidden=false;
-  $('counter').textContent=state.visited.length+' / 24 · '+state.clues.length+' van 3 aanwijzingen';
-  // Preload just the possible next pictures, not the whole game.
-  for(const o of s.options){if(SCENES[o.to])preparePlate(SCENES[o.to].image).catch(()=>{});}
- }else if(state.farewell72!==2){
-  p.classList.toggle('talking',state.farewell72!==1);
-  plateReady=goodbye72(p);
-  $('counter').hidden=true;
+ stopReading();resetPlateView();
+ const film=state.phase==='film',p=$('panel'),n=state.steps.length;
+ $('cinema').hidden=!film;
+ for(const name of ['panel','toolbar','counter','legend'])$(name).hidden=film;
+ $('arrival').hidden=$('walk').hidden=true;
+ $('wind').textContent=state.sound?'Geluid uit':'Geluid aan';
+ stopDocumentary();
+ if(film){quiet();$('cover').hidden=false;$('documentary').hidden=$('filmTools').hidden=true;setPlate(opening,'Mesch vanuit de lucht');return}
+ const s=route15(state.steps);
+ state.phase=n===14?'end':'scene';state.scene=s.id||null;
+ ambience();$('legend').textContent='Reconstructie · gesprekken zijn verbeeld';
+ $('counter').textContent=n===14?'✓ Reis afgerond':(n+1)+' / 15';
+ p.className='panel'+(n===14?' endpanel':[3,10,11].includes(n)?' talking':'');
+ panelContent(s.tag,s.title,s.body,[3,10,11].includes(n));
+ if(s.note){const note=document.createElement('p');note.className='remembered';note.textContent=s.note;p.append(note)}
+ if(s.facts){
+ const facts=document.createElement('div');facts.className='evidence';
+ s.facts.forEach((f,i)=>{const item=document.createElement('div');item.className='item';item.textContent=(i+1)+' · '+f;facts.append(item)});p.append(facts)
  }else{
-  p.classList.add('endpanel');
-  plateReady=setPlate(opening,'Verbeelde vogelvlucht van Mesch');
-  const role=ROLES[state.start];
-  p.innerHTML='<h2 tabindex="-1">Jouw drie aanwijzingen</h2><p class="endsub">'+escapeHtml(role.theme)+' · '+state.people.map(n=>escapeHtml(ROLES[n].name)).join(' en ')+'</p><div class="evidence"></div><div class="choices"></div>';
-  const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+'</small>'+escapeHtml(c.text);evidence.append(el)});
-  p.querySelector('.choices').append(addButton('Samen afronden',pitchEnd,true));
-  $('counter').innerHTML='<span>✓ Reis afgerond</span>';
+ const box=document.createElement('div');box.className='choices';
+ s.opts.forEach((label,i)=>{
+ const next=state.steps.concat(i);
+ const btn=addButton(label,()=>{
+ if(n!==state.steps.length||$('frame').classList.contains('loading-scene'))return;
+ state.steps=next;render(true);save()
+ },s.opts.length===1);
+ box.append(btn)
+ });p.append(box)
  }
- if(!storageOK){const n=document.createElement('p');n.className='notice';n.textContent='Opslaan is hier uitgeschakeld. Houd dit tabblad open.';p.append(n)}
- plateReady.then(ok=>{if(ok)requestAnimationFrame(()=>{fit();if(focus){const h=p.querySelector('h1,h2');if(h)h.focus({preventScroll:true})}})});
-}
-function continueScene(s,index){
- const k=checkpoint(s.id);if(k>=0&&!state.field[k]?.done){paperStop(k,index);return}
- const question=thinkQuestion(s,state.choices);
- if(question&&state.reasoning[s.id]===undefined){showThink(s,index,question);return}
- advance(index);
-}
-function paperStop(k,index){
- const [pic,line]=SPOT[spotKey(k)],stop=stops83[state.start];
- const labels=[['Ik verwacht mensen op straat.','Ik verwacht dat bewoners binnen blijven.'],stop.labels,['Mijn eerste indruk klopt nog.','Ik zie het nu anders.']][k];
- modal('Blad 3 · Kijkstop '+(k+1)+' van 3','<p>'+escapeHtml(line)+'</p><div id="look"><img src="beelden/'+pic+'.webp" alt="'+escapeHtml(line)+'"></div><p>Schrijf op papier bij '+(k+1)+'. Kies je vervolg.</p><div id="decision"></div>');
- labels.forEach((label,choice)=>$('decision').append(addButton(label,()=>{
-  state.field[k]={choice,label,done:true,detail:line,note:''};save();closeModal();continueScene(SCENES[state.scene],index)
- })))
-}
-function showThink(s,index,q){
- modal('Volg een spoor','<p>'+escapeHtml(q.q.split(' Vergelijk daarna')[0])+'</p><div id="denkOptions" class="denk-options"></div>');
- q.a.forEach((label,n)=>$('denkOptions').append(addButton(label,()=>{state.reasoning[s.id]=n;save();closeModal();render(true)})))
+ setPlate(s.image,s.title).then(ok=>{if(!ok)return;
+ if(focus)p.querySelector('h2').focus({preventScroll:true});
+ s.opts.forEach((_,i)=>preparePlate(route15(state.steps.concat(i)).image).catch(()=>{}))
+ });
+ fit()
 }
 function stopReading(){
  if('speechSynthesis' in window)window.speechSynthesis.cancel();reading=false;
- const james=state.phase==='scene'&&state.scene==='c-welcome';
+ const james=false;
  $('listen').setAttribute('aria-label',james?'Luister naar James in het Engels':'Lees de huidige scène hardop');
  $('listen').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> '+(james?'Luister naar James':'Luister');
 }
 function readScene(){
  if(reading){stopReading();ambience();return}
  if(!('speechSynthesis' in window)){$('status').textContent='Voorlezen is niet beschikbaar in deze browser.';return}
- const james=state.phase==='scene'&&state.scene==='c-welcome';
+ const james=false;
  const p=$('panel');const utterance=new SpeechSynthesisUtterance(james?JAMES_INTRO.english:p.innerText);
  utterance.lang=james?'en-US':'nl-NL';utterance.rate=james?.87:.92;
  if(james){const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='en-us');if(voice)utterance.voice=voice;utterance.pitch=.88;}
  utterance.onend=utterance.onerror=()=>{reading=false;stopReading();ambience()};reading=true;quiet();$('listen').textContent='Stop voorlezen';$('listen').setAttribute('aria-label','Stop voorlezen');speechSynthesis.speak(utterance);
-}
-function showJamesVideo(){
- if(state.scene!=='c-welcome'||!JAMES_INTRO.video)return;
- modal('James stelt zich voor','<video id="jamesClip" class="james-video" controls playsinline preload="metadata" poster="beelden/portret-james.webp"></video><p class="dialogue">'+escapeHtml(JAMES_INTRO.dutch)+'</p>');
- $('jamesClip').src=JAMES_INTRO.video;
- $('modal').append(addButton('Verder met James',closeModal,true));
-}
-
-function playSteps(){
- try{
-  soundContext ||= new (window.AudioContext||window.webkitAudioContext)();soundContext.resume();const now=soundContext.currentTime;
-  [0,.48,1.05].forEach((delay,i)=>{const osc=soundContext.createOscillator(),gain=soundContext.createGain();osc.type='triangle';osc.frequency.setValueAtTime(82+i*9,now+delay);osc.frequency.exponentialRampToValueAtTime(35,now+delay+.12);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.22,now+delay+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.17);osc.connect(gain);gain.connect(soundContext.destination);osc.start(now+delay);osc.stop(now+delay+.19)})
- }catch{$('status').textContent='Geluid is niet beschikbaar.'}
 }
 let DOC_DURATION=25000, movie78=null;
 const DOC_SHOTS=[
@@ -732,7 +556,7 @@ function startFilm(){
  $('pause').textContent='Pauze';$('mute').textContent='Geluid uit';$('docProgress').value=0;
  ambience(true);docShow(0);docRaf=requestAnimationFrame(tickDocumentary);
  // Preload the full street bitmap for the seamless interactive arrival.
- preparePlate(landscape(0)).catch(()=>{});
+ preparePlate(landscape(2)).catch(()=>{});
 }
 function pauseDocumentary(){
  if(!docRunning)return;
@@ -751,184 +575,8 @@ function modal(title,html){
  if(!inModal)previousFocus=document.activeElement;for(const e of $('frame').children)if(e.id!=='overlay'&&e.id!=='status')e.inert=true;inModal=true;quiet();stopReading();$('overlay').hidden=false;$('modal').innerHTML='<button class="tool" id="modalClose">Sluiten ×</button><h2 id="modalTitle">'+escapeHtml(title)+'</h2>'+html;$('modalClose').onclick=closeModal;$('modalClose').focus();
 }
 function closeModal(){for(const e of $('frame').children)e.inert=false;$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
-function showSource(src){
- modal(src.title,'<p class="eyebrow">Bronnotitie · geen scan</p><p>'+escapeHtml(src.text)+'</p><p class="warning">'+escapeHtml(src.ref)+'</p>'+(src.link?'<p><a href="'+SOURCE+'" target="_blank" rel="noopener">Open de oorspronkelijke publicatie ↗</a></p>':''));
-}
-function chooseFinding(n){state.explanations??={};if(state.ownClue!==null)state.explanations[state.ownClue]=state.ownNote;changePair68(n,state.otherCode);state.ownNote=state.explanations[n]||'';save()}
-function clueScene(clue){
- const pick=state.choices.find(c=>SCENES[c.scene].options[c.option].clue?.id===clue.id);
- return pick&&SCENES[pick.scene]
-}
-function illustration(c){
- const scene=clueScene(c);
- const img=document.createElement('img');img.src=scene.image;img.alt=scene.title;img.className='found-image';return img
-}
-function showFinding(n,back){
- const clue=state.clues[n],scene=clueScene(clue);
- modal(scene.title,'<div id="finding"></div><div id="actions"></div>');
- const box=$('finding'),desc=document.createElement('div');
- desc.innerHTML='<small>Geschilderde reconstructie</small><p>'+escapeHtml(clue.text)+'</p><p>Welk detail zie je op de plaat? Wat weet je alleen uit het verhaal?</p>';
- box.append(illustration(clue),desc);
- $('actions').append(addButton('Terug',back));
- if(state.finished)$('actions').append(addButton('Deel deze aanwijzing',()=>{chooseFinding(n);group(0)},true))
-}
-function firstAndLast(){
- const html=[0,2].map((k,i)=>{
- const f=state.field[k],pic=SPOT[spotKey(k)][0];
- return '<section><small>'+(i?'Bij het afscheid':'Op weg naar Mesch')+'</small><img alt="'+escapeHtml(f.detail)+'" src="beelden/'+pic+'.webp"><strong>'+escapeHtml(f.label)+'</strong><p>'+escapeHtml(f.note||f.detail)+'</p></section>'
- }).join('');
- modal('Wat zie je nu anders?','<div id="pair">'+html+'</div><div id="actions"></div>');
- $('actions').append(addButton('Mijn logboek',()=>showLogbook()),addButton('Samen afronden',pitchEnd,true))
-}
-function addThumbnails(container){
- [...container.children].forEach((item,n)=>{
- const c=state.clues[n];if(!c)return;
- const b=document.createElement('button');b.className='pic-link';b.setAttribute('aria-label','Bekijk plaat bij '+c.text);b.append(illustration(c));b.onclick=()=>showFinding(n,()=>showLogbook(0));item.prepend(b)
- })
-}
-function showLogbook(page=0){
- if(!['scene','end'].includes(state.phase))return;
- const notes=Object.entries(state.reasoning);
- const pages=['Aanwijzingen',...notes.map((_,n)=>'Vraag '+(n+1))];
- const observations=state.field.filter(f=>f?.done);if(observations.length)pages.push('Onderweg');if(state.finished)pages.push('Mijn bijdrage');
- const tab=Number.isInteger(page)?page:0;
- let body='';
- if(!tab)body=state.clues.length?state.clues.map(c=>'<div class="item"><small>'+escapeHtml(c.kind)+'</small>'+escapeHtml(c.text)+'</div>').join(''):'<p>Hier verschijnen straks je aanwijzingen.</p>';
- else if(tab<=notes.length){
-  const [sid,n]=notes[tab-1],q=thinkQuestion(SCENES[sid],state.choices);
-  body='<p><strong>'+escapeHtml(q.q.split(' Vergelijk daarna')[0])+'</strong></p><small>Mijn uitleg</small><p>'+escapeHtml(state.drafts[sid]?.trim()||'Geen tekst genoteerd')+'</p><small>Mijn keuze</small><p>'+escapeHtml(q.a[n])+'</p><p>'+escapeHtml(q.f[n])+'</p>';
-  const reply=state.talk78?.[sid];
-  if(Number.isInteger(reply)){
-   const {row,pic}=branch78(SCENES[sid],n);
-   body+='<p>'+escapeHtml(view78[pic])+'</p><p>Jij vroeg — '+escapeHtml(row[1+reply])+'</p><p>'+escapeHtml(row[3+reply])+'</p>'
-  }
- }else if(pages[tab]==='Onderweg')body=observations.map(f=>'<p><strong>'+escapeHtml(f.detail)+'</strong><br>'+escapeHtml(f.label)+' '+escapeHtml(f.note||'')+(f.reply83?'<br><small>Verbeeld gesprek · '+escapeHtml(ROLES[state.start].name)+'</small>‘'+escapeHtml(f.reply83)+'’':'')+(f.proof?'<br><small>'+escapeHtml(state.clues[f.proof].text)+'</small>':'')+'</p>').join('');
- else body='<p>'+escapeHtml(state.clues[state.ownClue]?.text||'Kies een aanwijzing bij Terug naar het museum.')+'</p><p>'+escapeHtml(state.ownNote||'')+'</p>'+(state.peer?'<p>Klasgenoot — '+escapeHtml(state.peer)+'</p><p>Samen — '+escapeHtml(state.team[2]||'')+'</p>':'');
- if(pages[tab]==='Onderweg'){
-  const picked=state.choices.find(c=>talks73[c.scene.replace('-onderzoek','')]&&c.scene.endsWith('-onderzoek'));
-  if(picked){
-   const ask=SCENES[picked.scene],answer=SCENES[ask.options[picked.option].to];
-   if(state.finished&&meeting74())body='<p><small>Bij het afscheid · verbeeld</small><br>'+escapeHtml(meeting74().line)+'</p>'+body;
-   body='<small>Verbeeld gesprek · '+escapeHtml(ROLES[ask.role].name)+'</small><p>'+escapeHtml(ask.body)+'</p><p><strong>Jij</strong> — '+escapeHtml(choiceLabel(ask,picked.option))+'</p><p>'+escapeHtml(answer.body)+'</p>'+body;
-  }
- }
- modal('Mijn logboek','<nav id="tabs" aria-label="Logboek"></nav><div class="evidence">'+body+'</div>');
- if(pages[tab]==='Mijn bijdrage'&&state.otherCode){const shared=read66(state.otherCode,state.clues);if(!shared.error){const v=document.createElement('p');v.textContent=shared.code+' · '+shared.clue.text;$('modal').querySelector('.evidence').append(v)}}
- if(pages[tab]==='Mijn bijdrage'&&first70()){
-  const b=addButton('Vergelijk onze uitleg',()=>compare70(()=>showLogbook(tab)));b.className='tool';
-  $('modal').querySelector('.evidence').prepend(b,reportButton71(()=>showLogbook(tab)))
- }
- if(!tab&&state.clues.length)addThumbnails($('modal').querySelector('.evidence'));
- pages.forEach((v,i)=>{const t=addButton(v,()=>showLogbook(i));t.className='tool';t.setAttribute('aria-pressed',String(i===tab));$('tabs').append(t)});
- const footer=document.createElement('div');footer.id='bookActions';
- const pager=document.createElement('div');pager.id='bookPages';pager.hidden=true;
- $('modal').append(pager,footer);
- if(state.finished)footer.append(addButton('Eerste indruk vergelijken',firstAndLast),addButton(state.groupStep?'Verder met de groep':'Terug naar het museum',()=>group(state.groupStep||0),true));
- footer.append(addButton(state.finished?'Sluiten':'Verder met mijn onderzoek',closeModal));
- bookPages75();
-}
-function bookPages75(){
- const modal=$('modal'),box=modal.querySelector('.evidence'),nav=$('bookPages');
- if(!nav||!box||!box.isConnected)return;
- const items=[...box.children];
- let current=0,pages=[];
- const back=addButton('Vorige',()=>draw(current-1)),forward=addButton('Volgende',()=>draw(current+1)),count=document.createElement('span');
- back.className=forward.className='tool';
- count.setAttribute('aria-live','polite');nav.append(back,count,forward);
- function draw(index){
-  current=Math.max(0,Math.min(index,pages.length-1));
-  box.replaceChildren(...pages[current]);count.textContent=(current+1)+' / '+pages.length;
-  back.disabled=!current;forward.disabled=current===pages.length-1;modal.scrollTop=0
- }
- function layout(){
-  if(!box.isConnected||$('overlay').hidden)return;
-  nav.hidden=true;box.replaceChildren(...items);modal.scrollTop=0;
-  if(modal.scrollHeight<=modal.clientHeight+1){current=0;return}
-  nav.hidden=false;count.textContent='1 / 9';pages=[[]];box.replaceChildren();
-  const todo=items.slice();
-  while(todo.length){
-   const el=todo.shift(),page=pages.at(-1);
-   box.append(el);
-   if(modal.scrollHeight>modal.clientHeight+1){
-    if(page.length){el.remove();todo.unshift(el);pages.push([]);box.replaceChildren();continue}
-    if(el.tagName==='P'&&el.textContent.length>90){
-     const text=el.innerText,mid=Math.floor(text.length/2),split=text.lastIndexOf(' ',mid);
-     const cut=split>mid/2?split:mid;
-     const pair=[text.slice(0,cut),text.slice(cut)].map(part=>{const p=document.createElement('p');p.textContent=part;return p});
-     el.remove();todo.unshift(...pair);continue
-    }
-   }
-   page.push(el)
-  }
-  draw(current)
- }
- nav.reflow=layout;layout()
-}
-
-function group(i=0){if(state.finished){pitchEnd();return}
- if(!state.finished)return;
- state.groupStep=i;save();const own=state.clues[state.ownClue]?.text||'';
- const prompts=[END_TASKS[state.start], 'Wat gebeurde er eerst en wat volgde daarna?', 'Wie beleefde die dag anders? Beschrijf het verschil.', 'Wat weet je nu dankzij je klasgenoot dat je zelf nog niet wist?', 'Wat begrijp je nu beter? Gebruik een detail uit elke vondst.', 'Wat blijft onzeker? Welke vraag zou je aan een ooggetuige stellen?'];
- const key=[-1,0,1,-2,2,3][i];
- modal(i?'Terug naar het museum · '+i+' van 5':'Mijn ontdekking','<p id="task"></p><div id="cards"></div><textarea maxlength="500" rows="2" id="entry" aria-labelledby="task"></textarea><div id="actions"></div>');
- $('task').textContent=prompts[i];
- const t=$('entry'),cards=$('cards'),actions=$('actions');
- t.value=(key===-1?state.ownNote:key===-2?state.peer:state.team[key])||'';
- t.placeholder=['Ik koos deze aanwijzing omdat …','Eerst … Daarna …','Voor de een … Voor de ander …','Mijn klasgenoot ontdekte …','Eerst dacht ik … Door de tweede vondst …','We zouden nog willen weten …'][i];
- t.oninput=()=>{t.setCustomValidity('');if(key===-1)state.ownNote=t.value;else if(key===-2)state.peer=t.value;else state.team[key]=t.value;save()};
- function line(label,value){let p=document.createElement('p');p.textContent=label+' — '+value;cards.append(p)}
- if(!i)state.clues.forEach((c,n)=>{const b=addButton(code66(c)+' · '+c.text,()=>{chooseFinding(n);group(0);$('entry').focus()},state.ownClue===n);b.setAttribute('aria-pressed',String(n===state.ownClue));const row=document.createElement('div');row.className='clue-row';const pic=document.createElement('button');pic.className='pic-link';pic.setAttribute('aria-label','Vergroot '+clueScene(c).title);pic.append(illustration(c));pic.onclick=()=>showFinding(n,()=>group(0));row.append(pic,b);cards.append(row)});
- if(i===1)line('Wat ik nog mis',peerQuestion(state.clues));
- if(i===2){
- if(state.field[1]?.reply83)line(ROLES[state.start].name+' · verbeeld gesprek',state.field[1].reply83);
- const sid=Object.keys(state.reasoning||{}).find(k=>k.endsWith('-verbind-4'));
- if(sid&&Number.isInteger(state.talk78?.[sid])){
-  const {row}=branch78(SCENES[sid],state.reasoning[sid]);
-  line('Uit jouw gesprek met '+ROLES[SCENES[sid].role].name,row[3+state.talk78[sid]]);
- }
- line('Bij het afscheid',state.field[2].note||state.field[2].label);
-}
- if(i===3||i===4){
- const item=read66(state.otherCode,state.clues);
- line('Jouw code '+code66(state.clues[state.ownClue]),own);
- if(i===3){
- line('Zoek iemand met een ander verhaal',peerQuestion(state.clues));
- const b=addButton(item.error?'Codes uitwisselen':'Andere code',exchange66);b.className='tool';cards.append(b);
- if(!item.error)line('Van je klasgenoot',item.clue.text);
- t.placeholder='Leg in je eigen woorden uit wat de ander ontdekte.'
- }else if(!item.error){const b=addButton('Bekijk beide platen',()=>compare66(item));b.className='tool';cards.append(b)}
- }
- if(i===4)line('Klasgenoot',state.peer);if(i===5){line('Jullie conclusie',state.team[2]);line('Nog open','Wie hebben jullie allebei niet gesproken? Bedenk één vraag die alleen die persoon kan beantwoorden.')}
- if(i)actions.append(addButton('Terug',()=>group(i-1)));
- actions.append(addButton(i===5?'Bekijk ons verhaal':i===4?'Toets onze uitleg':'Verder',()=>{
-  if(!i&&!own){$('task').textContent='Kies eerst één van de drie aanwijzingen.';return}
-  const partner=read66(state.otherCode,state.clues).clue;
-  const earlier=[state.ownNote,state.team[0],state.team[1],state.peer,state.team[2]].slice(0,i);
-  const warning=feedback67(i,t.value,[...state.clues.map(c=>c.text),partner?.text],earlier);
-  if(warning){t.setCustomValidity(warning);t.focus();t.reportValidity();return}
-  if(i===4){remember70();return checkStory69()}
-  if(i<5)return group(i+1);
-  review(0)
- },true));
- function review(n){
-  const pages=[['Onze aanwijzingen',own,state.peer],['Onze reconstructie',state.team[0],state.team[1]],['Onze conclusie',state.team[2],state.team[3]]];
-  const labels=[['Jij','Klasgenoot'],['Volgorde','Verschil'],['Onze uitleg','Nog open']][n];
-  modal(pages[n][0],'<div id="review"></div><div id="actions"></div>');
-  labels.forEach((l,j)=>{let p=document.createElement('p');p.textContent=l+' — '+(pages[n][j+1]||'Mondeling besproken');$('review').append(p)});
-  if(n===2&&first70()){
-   const b=addButton('Vergelijk onze uitleg',()=>compare70(()=>review(2)));b.className='tool';$("review").prepend(b,reportButton71(()=>review(2)))
-  }
-  $('actions').append(addButton('Aanpassen',()=>group([3,1,4][n])));
-  if(n)$('actions').append(addButton('Terug',()=>review(n-1)));
-  $('actions').append(addButton(n===2?'Mijn logboek':'Verder',()=>n===2?showLogbook():review(n+1),true));
- }
-}
-function pitchEnd(){
- modal('Twee verhalen, één dorp','<p>Vertel om de beurt over één ontmoeting en lees één aanwijzing voor. Laat je maatje aanvullen wat jij onderweg niet kon zien.</p><p><strong>Wat veranderde er op 12 september in Mesch en wat bleef voor bewoners nog moeilijk?</strong></p><p>Schrijf samen twee zinnen op papier. Gebruik een aanwijzing van elke route. Benoem ook één detail uit het gesprek dat je niet met een bron kunt bewijzen.</p>');
- $('modal').append(addButton('Bekijk mijn aanwijzingen',closeModal),addButton('Nieuwe presentatie',confirmReset))
-}
 function teacher(){
- modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies bij de splitsing verschillende paden en ga in het dorp naar verschillende plekken. Volg ieder één route. Schrijf alleen bij de drie kijkstops op papier.</p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Laat beide spelers na het afscheid één vondst uit hun eigen verhaal gebruiken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p>');
+ modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Volg de drie aanwijzingen tot aan de gezamenlijke opdracht. Volg ieder één route. Schrijf alleen bij de drie kijkstops op papier.</p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Laat beide spelers na het afscheid één vondst uit hun eigen verhaal gebruiken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p>');
  $('modal').append(addButton('Nieuwe presentatie',confirmReset))
 }
 function confirmReset(){
@@ -949,46 +597,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(inModal)closeMod
 });
 window.addEventListener('resize',()=>{fit();positionHotspots();$('bookPages')?.reflow?.()});$('plate').addEventListener('load',positionHotspots);
 window.addEventListener('pageshow',()=>{load();render()});
-window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const next=JSON.parse(e.newValue);if(validate(next)){state=next;render()}}catch{}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(docRunning&&!docPaused)pauseDocumentary();else if(!docRunning)stopReading()}});
-$('clip78').onclick=()=>$('file78').click();
-$('file78').onchange=()=>{
- const file=$('file78').files[0];if(!file)return;
- const clip=document.createElement('video');clip.className='doc-image';clip.playsInline=true;
- const url=URL.createObjectURL(file);
- clip.onloadedmetadata=()=>{
-  if(docRunning||state.phase!=='film'||!Number.isFinite(clip.duration)||!clip.videoWidth){URL.revokeObjectURL(url);$('filmStatus').textContent='Kies vóór de start een speelbare video.';return}
-  if(movie78){URL.revokeObjectURL(movie78.src);movie78.remove()}
-  movie78=clip;$('soldier').after(clip);
-  DOC_SHOTS[3].text='James · Amerikaanse soldaat';DOC_SHOTS[4].at=13600+clip.duration*1000;
-  DOC_DURATION=DOC_SHOTS[4].at+3300;$('docProgress').max=DOC_DURATION/1000;
-  $('clip78').textContent='James · video gekozen';$('filmStatus').textContent='Deze video speelt alleen in dit tabblad.';
- };
- clip.onerror=()=>{URL.revokeObjectURL(url);$('filmStatus').textContent='Deze video kan niet afspelen. Kies een andere MP4 of WebM.'};
- clip.src=url;
-};
 watch79();load();render();
-
-
-
-function detour78(s,n){
- const {image,row,pic}=branch78(s,n),q=thinkQuestion(s,state.choices);
- const p=$('panel'),reply=state.talk78?.[s.id],answered=reply===0||reply===1;
- const who=ROLES[s.role].name;
- const text=answered?'‘'+row[3+reply]+'’':'‘'+view78[pic]+'’';
- p.classList.add('talking');
- panelContent(who+' · Verbeeld gesprek',answered?'Mijn verhaal':'Kijk nog eens',text,true);
- const quote=document.createElement('div');quote.className='student-reply';
- quote.textContent=answered?'Jij vroeg terug — '+row[1+reply]:'Jij koos — '+q.a[n];
- p.querySelector('p').before(quote);
- const box=document.createElement('div');box.className='choices';
- if(answered)box.append(addButton('Verder op mijn route',()=>{if(state.scene===s.id)advance(0)},true));
- else{
- const hint=document.createElement('p');hint.className='remembered';hint.textContent='Geef hardop antwoord. Kies dan je tegenvraag.';p.append(hint);
- for(let i=0;i<2;i++)box.append(addButton(row[1+i],()=>{(state.talk78??={})[s.id]=i;save();render(true)}))
- }
- p.append(box);$('counter').hidden=true;
- setPlate(image,view78[pic]).then(()=>{fit();p.querySelector('h2')?.focus({preventScroll:true})})
-}
-
 </script></body></html>
