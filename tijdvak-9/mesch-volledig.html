@@ -336,7 +336,7 @@ function route15(v){
  ['‘Gisteren stonden hier nog stoelen voor de gasten. Nu moeten we ruimte maken voor gewonden. Waar laat je al die meubels?’','‘Ik zie de kopjes nog staan. Er komt niemand meer om koffie te drinken. De zaal is nodig voor de gewonden.’']
  ][r][v[3]],one.title);
  if(n===5)return card(q(2),[['Kijk naar het gezin','Kijk naar de trap'],['Bekijk de vloer','Kijk wat er in de kast ligt'],['Volg de meester','Volg de Amerikaan'],['Bekijk de zaal','Bekijk het verband']][r],'Kijk goed',['Beneden wacht het gezin. Wat kunnen ze van buiten merken?','De bewoners willen hun zaal weer gebruiken. Waar beginnen ze?','De meester en een Amerikaan ruilen iets. Bekijk één kant van de ruil.','Je kijkt terug naar de tijd dat het Duitse leger het café gebruikte.'][r]);
- if(n===6)return card(two,['Lees het verslag van die dag'],'Wat laat de schilder zien?',[
+ if(n===6)return card(two,['Lees wat er is opgeschreven'],'Wat laat de schilder zien?',[
  ['Het gezin zit dicht bij elkaar. De schilder heeft bedacht waar iedereen zit.','De trap leidt naar buiten. Vanuit de kelder kun je de straat niet overzien.'],
  ['De vloer is nog nat. Voor er weer gasten komen, moet er veel gebeuren.','De kast staat open. Wat zou je hier bewaren als het café weer gasten ontvangt?'],
  ['De meester heeft inkt. De Amerikaan kan die gebruiken.','De soldaat heeft sigaretten bij zich. Wat krijgt hij ervoor terug?'],
@@ -359,7 +359,7 @@ function route15(v){
  ['Een Amerikaan sliep bij het gezin Warnier in een bed. Het gezin zelf ging die nacht weer naar de kelder.','Het verslag noemt een ruil met een Amerikaan. De naam James is voor het spel bedacht.'],
  ['Het café was een Duits noodziekenhuis geweest. De bewoners kregen de zaal terug.','Na het gebruik als noodziekenhuis moesten de bewoners de zaal schoonmaken.']
  ][r][v[7]];
- if(n===8)return card(three,labels(q(4)),'Uit het verslag',second(),['Vrij, maar weer beneden','De zaal is weer van ons','Een Amerikaan bij de meester','Van ziekenzaal naar café'][r],'Vraag 2 · Noteer één feit. Wie vraag je om een ander perspectief?');
+ if(n===8)return card(three,labels(q(4)),'Uit het verslag',second(),['Vrij, maar weer beneden','De zaal is weer van ons','Een Amerikaan bij de meester','Van ziekenzaal naar café'][r],'Vraag 2 · Noteer één feit. Wie kan je meer vertellen?');
  const interview=get('4-'+(1+v[8])+'-onderzoek'),person=ROLES[interview.role].name;
  const exchanges=[
  [
@@ -388,15 +388,15 @@ function route15(v){
  if(n===12)return page('limburg','Bijna een half jaar later','In Mesch was de bezetting voorbij. Verder naar het noorden hielden Duitse troepen de geallieerden tegen. Langs de Maas lag het front maandenlang stil. Pas op 3 maart 1945 werd ook Arcen bevrijd.',road?['Bekijk de straat na de oorlog','Ga mee naar een leeg huis']:['Wacht bij de gaarkeuken','Volg een hongertocht'],'Limburg · Van zuid naar noord',road?'Wat troffen mensen aan toen ze terugkwamen?':'Hoe kwamen mensen in het bezette westen aan eten?');
  const choice=road*2+v[12];
  const aftermath=[
- ['hongerwinter','Wachten met een lege pan','In het bezette westen stokte het vervoer van voedsel en brandstof. Gezinnen stonden met hun pan in de rij bij een gaarkeuken. Hoeveel eten zouden ze mee naar huis krijgen?','Een gaarkeuken deelde eten uit.','Mensen wachten met lege pannen in de winterkou.'],
- ['hongertocht','Op zoek naar eten','In het bezette westen kwam te weinig voedsel aan. Mensen liepen soms dagen naar boerderijen. Ze ruilden bijvoorbeeld beddengoed voor aardappelen. Wat als je niets meer te ruilen had?','Mensen trokken naar boeren om eten te ruilen.','Een vrouw duwt haar fiets met een zak over een winterse weg.'],
- ['herstel','Terug in de straat','De oorlog was voorbij. In sommige straten waren de huizen onbewoonbaar. Wie uit een kamp of van een onderduikadres terugkwam, kon soms nergens terecht. Wat had je dan als eerste nodig?','Niet iedereen had nog een huis om naar terug te keren.','Mensen met bagage in een verwoeste straat.'],
- ['thuiskomst','De deur gaat open','Sommige mensen kwamen na de bevrijding terug uit een kamp of van een onderduikadres. Hun huis was leeg of er woonden anderen. Vaak wisten ze nog niet wie van hun familie had overleefd.','Een huis terugvinden betekende nog niet dat je je familie terugzag.','Een vrouw met een koffer staat in de deuropening van een lege kamer.']
+ ['hongerwinter','Wachten met een lege pan','In het bezette westen stokte het vervoer van voedsel en brandstof. Gezinnen stonden met hun pan in de rij bij een gaarkeuken. Hoeveel eten zouden ze mee naar huis krijgen?','Mesch was al vrij toen gezinnen in het bezette westen voor eten in de rij stonden.','Mensen wachten met lege pannen in de winterkou.'],
+ ['hongertocht','Op zoek naar eten','In het bezette westen kwam te weinig voedsel aan. Mensen liepen soms dagen naar boerderijen. Ze ruilden bijvoorbeeld beddengoed voor aardappelen. Wat als je niets meer te ruilen had?','Mesch was al vrij toen mensen in het bezette westen op hongertocht gingen.','Een vrouw duwt haar fiets met een zak over een winterse weg.'],
+ ['herstel','Terug in de straat','De oorlog was voorbij. In sommige straten waren de huizen onbewoonbaar. Wie uit een kamp of van een onderduikadres terugkwam, kon soms nergens terecht. Wat had je dan als eerste nodig?','De bezetting was voorbij, maar sommige gezinnen konden hun huis niet meer in.','Mensen met bagage in een verwoeste straat.'],
+ ['thuiskomst','De deur gaat open','Sommige mensen kwamen na de bevrijding terug uit een kamp of van een onderduikadres. Hun huis was leeg of er woonden anderen. Vaak wisten ze nog niet wie van hun familie had overleefd.','Je kon weer naar huis, maar wie van je familie zou er nog zijn?','Een vrouw met een koffer staat in de deuropening van een lege kamer.']
  ][choice];
  if(n===13)return {...page(aftermath[0],aftermath[1],aftermath[2],[road?'Bekijk een klassenfoto uit Maastricht':'Lees een naam in Maastricht'],road?'Nederland · Na de oorlog, 1945':'West-Nederland · Hongerwinter 1944–1945','Vertel straks je maatje welk probleem jij zag.'),alt:aftermath[4]};
  const detail=road?'Op de foto van de Joodse school uit 1942 zit Wita vooraan in het midden.':'Wita Schmidt woonde aan de Capucijnenstraat 96 in Maastricht. Daar ligt haar struikelsteen.';
- if(n===14)return page(road?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was Joods. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Leg jullie verhalen naast elkaar'],'Maastricht · Wie we missen','Een Stolperstein herinnert aan een slachtoffer van de nazi’s. '+(road?'Vraag 3 · Wat vertelt deze foto dat een naam alleen niet vertelt?':'Vraag 3 · Waarom ligt deze steen bij haar vroegere huis?'));
- return {...page('herdenking','Wat geven we door?','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. Welk verhaal bewaren jullie voor kinderen over honderd jaar?',[],'Samen · Vraag 4 op papier'),alt:'Een hand legt een witte roos bij een monument.',facts:['Bevrijding · '+second(),'Vrijheid · '+aftermath[3],'Herdenken · '+detail]};
+ if(n===14)return page(road?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was Joods. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Leg jullie verhalen naast elkaar'],'Maastricht · Wie we missen','Een Stolperstein herinnert aan een slachtoffer van de nazi’s. '+(road?'Vraag 3 · Kies een detail dat je aan je maatje kunt beschrijven.':'Vraag 3 · Noteer het adres. Waarom ligt de steen juist daar?'));
+ return {...page('herdenking','Wat geven we door?','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. '+(road?'Vraag je maatje waar Wita’s steen ligt en waarom juist daar.':'Vraag je maatje welk detail op de schoolfoto iets over Wita vertelt.'),[],'Samen · Vraag 4 op papier'),alt:'Een hand legt een witte roos bij een monument.',facts:['Bevrijding · '+second(),'Vrijheid · '+aftermath[3],'Herdenken · '+detail]};
 }
 const plateCache=new Map();
 function preparePlate(url){
@@ -562,7 +562,7 @@ function museumD(){
  modal('Van Mesch naar jullie museum','<p>Bekijk de praatplaat één minuut in stilte. Noteer drie details, één verschil tussen bevrijding en herdenken en één eigen vraag.</p><p><a target="_blank" rel="noopener" href="'+lessonURL+'">Open de praatplaat van les D ↗</a></p><label for="groepD">Kies jullie onderzoekskaart</label> <select id="groepD" style="font:inherit;background:#203832;color:white;padding:.35em;max-width:100%"><option value="">Onderwerp uit de les</option>'+assignments.map(([title],i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')+'</select><p id="onderzoekD" aria-live="polite"></p><p>Lees de rijke leestekst. Beantwoord de drie kaartvragen en jullie eigen vraag met een bron. Deel twee ontdekkingen met de klas. Maak een schets en een tekst voor bezoekers. Vertel wat ze zien, wat er gebeurde en waarom dat ertoe doet.</p>');
  $('groepD').onchange=e=>{
   const i=e.target.value;
-  const fromRoute=[state.steps[0]?'Je kwam via de wei bij de grens.':'Je kwam via de boomgaard bij de grens.','Jij zag de begroeting in Mesch.',facts[0],facts[0],facts[2],facts[2]];
+  const fromRoute=['Na de landing in Normandië duurde het ruim drie maanden voordat de Amerikanen Mesch bereikten.',state.steps[0]?'Vraag je maatje hoe gezinnen aan eten kwamen.':facts[1],'Mesch was vrij op 12 september 1944. Arcen volgde op 3 maart 1945.',state.steps[0]?facts[1]:'Vraag je maatje wat mensen bij thuiskomst aantroffen.',facts[2],facts[2]];
   $('onderzoekD').textContent=i===''?'':fromRoute[i]+' '+assignments[i][1]
  }
 }
