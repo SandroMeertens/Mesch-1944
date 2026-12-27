@@ -296,7 +296,13 @@ const path15=[
 function route15(v){
  const n=v.length,road=v[0]||0,r=[[0,1],[2,3]][road][v[2]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
  const page=(img,title,body,opts,tag='',note='')=>({image:'beelden/'+img+'.webp',title,body,opts,tag,note});
- const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
+ const art={
+ 'a-2-1-onderzoek':'school-kelder','a-3-1-onderzoek':'a-nacht','a-3-2-onderzoek':'kelderlicht',
+ 'b-3-1-onderzoek':'cafe-opruimen','b-3-2-onderzoek':'cafe-verbandtafel',
+ 'c-3-1-onderzoek':'overnachting','d-2-2-onderzoek':'cafe-verbandtafel',
+ 'd-3-1-onderzoek':'cafe-gewoon','d-3-2-onderzoek':'cafe-opruimen'
+ };
+ const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:art[s.id]?'beelden/'+art[s.id]+'.webp':s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
  if(n===0)return page('pad2','Twee paden naar Mesch','Op D-Day, 6 juni 1944, landden de geallieerden in Normandië. Ruim drie maanden later bereiken Amerikaanse soldaten de grens bij Mesch. Kies elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'12 september 1944 · Bij de grens');
  if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
  if(n===2)return page('dorpsstraat','De eerste huizen',road?'De Duitse bezetting van Mesch loopt ten einde. Je kunt met een Amerikaan meelopen of terugkijken naar de tijd dat het Duitse leger het café gebruikte.':'De Duitse bezetting van Mesch loopt ten einde. Een gordijn beweegt bij de school. Verderop gaat de deur van het café open. Wie durft er al naar buiten?',road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september 1944');
@@ -319,14 +325,14 @@ function route15(v){
  if(n===5)return card(q(2),[['Kijk naar het gezin','Kijk naar de trap'],['Bekijk de vloer','Kijk wat er in de kast ligt'],['Volg de meester','Volg de Amerikaan'],['Bekijk de zaal','Bekijk het verband']][r],'Kijk goed',['Beneden wacht het gezin. Wat kunnen ze van buiten merken?','De bewoners willen hun zaal weer gebruiken. Waar beginnen ze?','De meester en een Amerikaan ruilen iets. Bekijk één kant van de ruil.','Je kijkt terug naar de tijd dat het Duitse leger het café gebruikte.'][r]);
  if(n===6)return card(two,['Lees het verslag van die dag'],'Wat laat de schilder zien?',[
  ['Het gezin zit dicht bij elkaar. De schilder heeft bedacht waar iedereen zit.','De trap leidt naar buiten. Vanuit de kelder kun je de straat niet overzien.'],
- ['De vloer is nog nat. Voor er weer gasten komen, moet er veel gebeuren.','Gewoon servies staat naast spullen die hier eerder niet lagen.'],
+ ['De vloer is nog nat. Voor er weer gasten komen, moet er veel gebeuren.','De kast staat open. Wat zou je hier bewaren als het café weer gasten ontvangt?'],
  ['De meester heeft inkt. De Amerikaan kan die gebruiken.','De soldaat heeft sigaretten bij zich. Wat krijgt hij ervoor terug?'],
- ['Waar eerst tafels stonden, zie je nu bedden.','Een schaar en verband samen wijzen op verzorging.']
+ ['Waar eerst tafels stonden, zie je nu bedden.','Op tafel liggen een schaar en rollen verband naast een kopje. Achterin staat een bed.']
  ][r][v[5]],two.title,[
  'Kun je aan een houding zien of iemand zich veilig voelt?',
  'Kun je op deze plaat zien wanneer de eerste klant terugkwam?',
  'Kun je aan een voorwerp zien van wie het was?',
- 'Hoe weet je of de zaal er echt zo uitzag?'
+ 'Welke twee dingen wijzen op verzorging? Welke horen bij een café?'
  ][r]);
  if(n===7)return card(q(3),[['Waar sliepen ze?','Voelden ze zich veilig?'],['Wat deden de bewoners?','Wat bleef er achter?'],['Wie bleef er slapen?','Was dat James?'],['Wie kreeg de zaal terug?','Wat moest er gebeuren?']][r],'Mesch · 12 september 1944',[
  ['De familie zat in de kelder. Toen de Amerikanen kwamen, ging de meester naar buiten.','Boven zag de meester een Amerikaan. Hij riep het nieuws naar beneden.'],
@@ -362,11 +368,11 @@ function route15(v){
  if(n===11)return card(reply,['Bekijk de begroeting'],exchanges[0]+' · verbeeld gesprek',exchanges[3][v[10]],exchanges[2][v[10]],'Geef mondeling antwoord. Gebruik één detail van jouw route.');
  const bridge=[
  [['James zag de meester buiten. Het gezin beneden bleef uit beeld.','James hoorde de mensen in de kelder niet.'],['De vrouw zag de mensen bij haar deur. Het gezin bij de school bleef buiten beeld.','Vanaf de straat zag je het werk in de zaal niet.']],
- [['James dacht aan koffie. Jij weet wat er in de zaal lag.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen moet nog worden opgeruimd.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
+ [['James dacht aan koffie. Binnen staat de emmer nog klaar.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen is de vrouw nog aan het werk.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
  [['Het meisje kent de naam van de gast niet.','De gast kreeg een bed. Het gezin sliep zelf beneden.'],['Een knik kan meer dan één ding betekenen.','Een kopje kan helpen als je elkaars taal niet spreekt.']],
  [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
  ][r][v[9]][v[10]];
- if(n===12)return page('cafe-bevrijding','Niet overal tegelijk',bridge+' Mesch was op 12 september 1944 vrij. In de Hongerwinter van 1944–1945 leden mensen in het nog bezette westen van Nederland honger.',['Een naam op straat','Een gezicht op een schoolfoto'],'Mesch · De begroeting','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. Kies elk een ander spoor naar Maastricht.');
+ if(n===12)return page('begroeting-deuropening','Niet overal tegelijk',bridge+' Mesch was op 12 september 1944 vrij. In de Hongerwinter van 1944–1945 leden mensen in het nog bezette westen van Nederland honger.',['Een naam op straat','Een gezicht op een schoolfoto'],'Mesch · De begroeting','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. Kies elk een ander spoor naar Maastricht.');
  const detail=v[12]?'Op een schoolfoto uit de Lenculenstraat staat Wita op de middelste rij, vierde van links.':'Wita Schmidt woonde aan de Capucijnenstraat 96 in Maastricht. Daar ligt haar struikelsteen.';
  if(n===13)return page('vogelvlucht','Wita Schmidt',detail+' Wita was een Joods meisje. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Vergelijk jullie vondsten'],'Maastricht · Herdenken','Een Stolperstein is een steen in de stoep die een slachtoffer van de nazi’s bij naam herdenkt. '+(v[12]?'Vraag 3 · Wat voegt een klassenfoto aan een naam toe?':'Vraag 3 · Waarom zou de steen juist op deze plek liggen?'));
  return {...page('dorpshart','Vieren en herdenken','Wat betekende de bevrijding voor mensen en waarom blijven we de Tweede Wereldoorlog herdenken?',[],'Samen · Vraag 4'),facts:['Bevrijding · '+second(),'Vrijheid · '+['Het gezin kon naar buiten. Was de angst meteen weg?','De bewoners kregen hun café terug. Konden ze meteen gasten ontvangen?','De meester kon een Amerikaan verwelkomen. Wat was er thuis nog anders?','De zaal was weer van de bewoners. Wat konden ze nu zelf beslissen?'][r],'Herdenken · '+detail]};
@@ -512,7 +518,7 @@ function render(focus=false){
  box.append(btn)
  });p.append(box)
  }
- setPlate(s.image,s.title).then(ok=>{if(!ok)return;
+ setPlate(s.image,n===12?'Vanuit het café kijkt een vrouw met een borstel naar een soldaat die een dorpsbewoner de hand schudt.':s.image.endsWith('cafe-verbandtafel.webp')?'Schaar en verband op een cafétafel, met een kopje en een veldbed op de achtergrond.':s.title).then(ok=>{if(!ok)return;
  if(focus)p.querySelector('h2').focus({preventScroll:true});
  s.opts.forEach((_,i)=>preparePlate(route15(state.steps.concat(i)).image).catch(()=>{}))
  });
