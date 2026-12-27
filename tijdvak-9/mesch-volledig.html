@@ -281,10 +281,13 @@
 .memoryD #counter{top:29%;left:1%}
 #panel.panel h2{margin-block:0}
 }
+</style><style>
+#retryPlate{position:absolute;z-index:6;left:4%;top:20%;background:#213b33;color:#fff}
+@media(max-aspect-ratio:4/3){#retryPlate{top:17%;left:50%;transform:translateX(-50%);white-space:nowrap}}
 </style></head>
 <body><main id="frame" class="frame"><img id="plate" class="plate" alt="" src="beelden/vogelvlucht.webp"><div class="shade"></div><div id="hotspots" class="hotspots" role="group" aria-label="Aanklikbare details in de schildering"></div><span class="loading-note" aria-hidden="true">Beeld laden…</span><div class="toolbar" id="toolbar" hidden><span class="brand">Mesch 1944</span><div class="tools"><button class="tool" id="wind" hidden>Geluid aan</button><button class="tool" id="listen" aria-label="Lees de huidige scène hardop"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> Luister</button><button class="tool" id="view">Bekijk plaat</button><button class="tool" id="fullscreen">Volledig scherm</button><button class="tool" id="teacher">Leerkracht</button></div></div><section class="arrival" id="arrival" aria-label="Dorpsstraat" hidden><div class="arrival-note"><span class="eyebrow">Mesch · 12 september 1944</span><h1>Kijk rond in het dorp</h1><p>Loop naar een plek in het dorp. Pas daar ontdek je wie je ontmoet.</p><div id="arrivalFallback" class="arrival-fallback" hidden></div></div></section><section id="walk" hidden aria-live="polite"></section><div id="panel" class="panel" aria-live="polite" hidden></div><div id="counter" class="counter" hidden></div><span class="legend" id="legend" hidden>Historische reconstructie</span>
 <section id="cinema" aria-label="Documentaireopening"><div id="documentary" class="documentary" hidden><img class="doc-image doc-aerial" id="docAerial" src="beelden/vogelvlucht.webp" alt="Verbeelde vogelvlucht over Mesch"><img class="doc-image doc-street" id="docStreet" src="beelden/pad0.webp" alt="Weiland bij de grens"><img class="doc-image" id="soldier" src="beelden/portret-james.webp" alt="James aan de dorpsrand"><div class="doc-vignette"></div><div class="doc-location">MESCH · ZUID-LIMBURG · 1944</div><div class="doc-caption" aria-live="polite"><h2 id="docTitle"></h2><p id="docSubtitle"></p></div><div class="doc-reconstruction">Historische reconstructie · geen archieffilm</div></div><div id="cover" class="center"><div class="opening"><span class="eyebrow">12 september 1944 · Zuid-Limburg</span><h1>Mesch 1944</h1><p>Voorbij de grens · Vier verhalen uit één dorp</p><button hidden id="clip78" title="Kies een eigen video voor de introductie op dit apparaat">James · eigen video</button><input type="file" id="file78" accept="video/mp4,video/webm" hidden><button id="play" class="choice primary">Start de reis</button><button id="skip" class="secondary">Begin bij de grens</button><p class="notice" id="filmStatus" role="status"></p></div></div><div id="filmTools" class="filmtools" hidden><span class="doc-time"><progress id="docProgress" value="0" max="25" aria-label="Voortgang documentaire"></progress><span id="docClock">0:00 / 0:25</span></span><button class="tool" id="pause">Pauze</button><button class="tool" id="mute">Geluid uit</button><button class="tool" id="skipPlaying">Naar de grens →</button></div></section>
-<div id="overlay" class="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><span id="status" role="status" class="sr-only"></span></main>
+<button hidden id="retryPlate" class="tool">Beeld ontbreekt · Opnieuw laden</button><div id="overlay" class="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div><span id="status" role="status" class="sr-only"></span></main>
 <script src="story.js"></script><script src="dialoog.js"></script><script src="denkvragen.js"></script><script src="pagina.js"></script><script>
 /* V80: filmische proloog; anonieme activiteit in de beginplaat; hoofdpersonen pas bij de ontmoeting. */
 'use strict';
@@ -293,7 +296,7 @@ const KEY='mesch-pitch-volledig-1';
 const roots=['a-intro','b-intro','c-intro','d-intro'];
 const opening='beelden/vogelvlucht.webp', street='beelden/dorpsstraat.webp';
 const LIVING_PLATES=new Set([street,'beelden/school-eerste-contact.webp','beelden/cafe-bevrijding.webp','beelden/cafe-opruimen.webp','beelden/dorpshart.webp','beelden/dorpsrand.webp','beelden/opmars-straat.webp','beelden/overnachting.webp','beelden/cafe-ingang.webp','beelden/meester-ontmoeting.webp','beelden/cafe-bezetting.webp','beelden/cafe-gewoon.webp','beelden/cafe-verzorging.webp','beelden/cafe-bedden.webp','beelden/cafe-ruimte-herstel.webp','beelden/schoolwoning-avond.webp']);
-const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margraten_in_september_1944.pdf';
+const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margraten_in_september_1944.pdf#page=83';
 let state=fresh();
 let storageOK=true, reading=false, plateSeq=0, focusPlate=false, inModal=false, previousFocus=null, soundContext;
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -317,8 +320,10 @@ function route15(v){
  };
  const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:art[s.id]?'beelden/'+art[s.id]+'.webp':s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
  if(n===0)return page('pad2','Twee paden naar Mesch','Op D-Day, 6 juni 1944, landden de geallieerden in Normandië, Frankrijk. Daarna moesten ze verder vechten om bezet gebied te bevrijden. Vandaag bereiken Amerikanen Mesch. Kies elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'12 september 1944 · Bij de grens');
- if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
- if(n===2)return page('dorpsstraat','De eerste huizen',!road?'De Duitse bezetting van Mesch loopt ten einde. Je kunt met een Amerikaan meelopen of terugkijken naar de tijd dat het Duitse leger het café gebruikte.':'De Duitse bezetting van Mesch loopt ten einde. Een gordijn beweegt bij de school. Verderop gaat de deur van het café open. Wie durft er al naar buiten?',!road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september 1944');
+ if(n===1)return page(...path15[road],[road?'Volg de muur naar het dorp':'Ga verder door de boomgaard'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
+ if(n===2)return road?
+ {...page('aankomst-wei','Een deur op een kier','Je volgt de muur tot aan de eerste huizen. Een vrouw kijkt om de deur van het café. Verderop staat een fiets tegen de school. Waar ga je heen?',['Naar de schoolwoning','Naar café Van Hoven'],'Langs de wei · Mesch'),alt:'Een vrouw kijkt uit de cafédeur. Een kip loopt op de keien tussen het café en de hoge muur.'}:
+ {...page('aankomst-boomgaard','Voorbij het hek','Je loopt achter de Amerikaan aan. Voor je liggen de eerste huizen van Mesch. Wat wil je ontdekken?',['Volg de Amerikaan naar de school','Kijk terug naar het café tijdens de bezetting'],'Door de boomgaard · Mesch'),alt:'Vanaf het pad tussen de appelbomen zie je de Amerikaan bij de ingang van het dorp.'};
  const q=k=>get('keuze-'+k), labels=s=>s.options.map(o=>o.label);
  const who=ROLES[r].name,one=get('1-'+(1+v[3])+'-onderzoek'),two=get('2-'+(1+v[5])+'-onderzoek'),three=get('3-'+(1+v[7])+'-onderzoek');
  if(n===3)return card(get('welcome'),labels(q(1)),who,['‘Van beneden hoor ik de straat, maar ik kan niets zien. Kijk jij eens voor me?’','‘Je komt net van buiten. Hierbinnen herken ik mijn eigen café haast niet meer. Kijk eens wat er ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt terug naar de bezetting. Deze Duitse soldaat is een bedacht personage. Zoek in de zaal naar sporen van het vroegere café.'][r],['Bij de school','De zaal is vrij','Twee talen','Terugblik · Het café'][r]);
@@ -384,7 +389,7 @@ function route15(v){
  [['Het meisje kent de naam van de gast niet.','De gast kreeg een bed. Het gezin sliep zelf beneden.'],['Een knik kan meer dan één ding betekenen.','Een kopje kan helpen als je elkaars taal niet spreekt.']],
  [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
  ][r][v[8]][v[9]];
- if(n===11)return page('begroeting-deuropening','Wie zie je niet?',bridge+' Mesch is vrij. Kijk door de deuropening. Wat zou je missen als je alleen de begroeting zag?',['Kijk verder dan Mesch'],'Mesch · 12 september 1944');
+ if(n===11)return {...page(road?'begroeting-deuropening':'begroeting-straat',road?'Vanuit het café':'Vanaf de straat',bridge+' '+(road?'Kijk langs de vrouw naar buiten. Wat zie je hier binnen dat je maatje op straat kan missen?':'Kijk naar de handdruk en de mensen eromheen. Wat zie je van de vrouw bij het café?'),['Kijk verder dan Mesch'],'Mesch · 12 september 1944','Onthoud één detail voor je maatje.'),alt:road?'Een vrouw met een borstel kijkt vanuit het café naar de handdruk buiten.':'Een soldaat en een man met een pet schudden elkaar de hand. Een vrouw kijkt vanuit de deur toe.'};
  if(n===12)return page('limburg','Bijna een half jaar later','In Mesch was de bezetting voorbij. Verder naar het noorden hielden Duitse troepen de geallieerden tegen. Langs de Maas lag het front maandenlang stil. Pas op 3 maart 1945 werd ook Arcen bevrijd.',road?['Bekijk de straat na de oorlog','Ga mee naar een leeg huis']:['Wacht bij de gaarkeuken','Volg een hongertocht'],'Limburg · Van zuid naar noord',road?'Wat troffen mensen aan toen ze terugkwamen?':'Hoe kwamen mensen in het bezette westen aan eten?');
  const choice=road*2+v[12];
  const aftermath=[
@@ -425,6 +430,8 @@ function plateGrade(url){
 }
 function setPlate(url,alt){
  $('plate').dataset.detail=/b-schaar|b-verband|b-kopje|inkt.webp|c-briefdicht|d-kast|d-stoelen|cafe-zorg-detail/.test(url)&&!SCENES[state.scene]?.hotspots?.length?'yes':'no';const seq=++plateSeq,plate=$('plate'),frame=$('frame');
+ $('retryPlate').hidden=true;
+ plate.hidden=false;
  plate.classList.remove('living-enter','camera-drift','walk-forward');
  const finish=()=>{if(seq!==plateSeq)return false;plate.classList.remove('loading');frame.classList.remove('loading-scene');positionHotspots();return true};
  if(plate.getAttribute('src')===url&&plate.complete&&plate.naturalWidth){
@@ -441,7 +448,9 @@ function setPlate(url,alt){
   return finish();
  }).catch(()=>{
   if(seq!==plateSeq)return false;
-  plate.src=street;plate.dataset.grade='painted';plate.alt='Verbeelde dorpsstraat van Mesch';
+  plate.hidden=true;plateCache.delete(url);
+  const retry=$('retryPlate');retry.hidden=false;
+  retry.onclick=()=>setPlate(url,alt).then(()=>{if(!plate.hidden)$('status').textContent='Beeld geladen.'});
   $('hotspots').replaceChildren();$('status').textContent='Illustratie kon niet worden geladen. De tekst blijft beschikbaar.';
   return finish();
  });
@@ -541,7 +550,7 @@ function render(focus=false){
  box.append(btn)
  });p.append(box)
  }
- setPlate(s.image,s.alt||([12,14].includes(n)?s.body:n===11?'Vanuit het café kijkt een vrouw met een borstel naar een soldaat die een dorpsbewoner de hand schudt.':s.image.endsWith('cafe-verbandtafel.webp')?'Schaar en verband op een cafétafel, met een kopje en een veldbed op de achtergrond.':s.title)).then(ok=>{if(!ok)return;
+ setPlate(s.image,s.alt||([12,14].includes(n)?s.body:s.image.endsWith('cafe-verbandtafel.webp')?'Schaar en verband op een cafétafel, met een kopje en een veldbed op de achtergrond.':s.title)).then(ok=>{if(!ok)return;
  if(focus)p.querySelector('h2').focus({preventScroll:true});
  s.opts.forEach((_,i)=>preparePlate(route15(state.steps.concat(i)).image).catch(()=>{}))
  });
@@ -668,7 +677,7 @@ function teacher(){
  $('modal').append(addButton('Nieuwe presentatie',confirmReset))
 }
 function confirmReset(){
- if(!confirm('Deze presentatieronde opnieuw beginnen? De leerlingversie blijft bewaard.'))return;
+ if(!confirm('Opnieuw beginnen? Je wist de voortgang van dit tabblad.'))return;
  state=fresh();save();closeModal();render(true)
 }
 $('wind').onclick=()=>{state.sound=!state.sound;save();$('wind').textContent=state.sound?'Geluid uit':'Geluid aan';ambience()};
@@ -684,7 +693,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(inModal)closeMod
  if(e.key==='Tab'&&inModal){const list=[...$('modal').querySelectorAll('button:not(:disabled),a,input,textarea,select,[tabindex="0"]')].filter(e=>e.getClientRects().length);if(!list.length)return;if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus()}}
 });
 window.addEventListener('resize',()=>{fit();positionHotspots();$('bookPages')?.reflow?.()});$('plate').addEventListener('load',positionHotspots);
-window.addEventListener('pageshow',()=>{load();render()});
+window.addEventListener('pageshow',e=>{if(e.persisted && !$('frame').hidden){load();render()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(docRunning&&!docPaused)pauseDocumentary();else if(!docRunning)stopReading()}});
-watch79();load();render();
+if(typeof location!=='undefined' && window===window.top && new URLSearchParams(location.search).get('weergave')==='telefoon'){
+ const preview=document.createElement('iframe');
+ preview.title='Mesch 1944 op telefoonformaat';
+ preview.style.cssText='display:block;width:min(390px,100vw);height:min(844px,100dvh);border:0;margin:auto';
+ preview.src=location.pathname;
+ document.getElementById('frame').hidden=true;document.body.append(preview)
+}else{watch79();load();render();}
 </script></body></html>
