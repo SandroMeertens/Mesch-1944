@@ -346,6 +346,8 @@ function route15(v){
  const n=v.length,road=v[0]||0,r=[[2,3],[0,1]][road][v[4]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
  const page=(img,title,body,opts,tag='',note='')=>({alt:altArt[img],image:'beelden/'+img+'.webp',title,body,opts,tag,note});
  const art={
+ 'a-welcome':'stoep','b-welcome':'drempel','c-welcome':'opmars-straat','d-welcome':'cafe-bedden',
+ 'a-4-2-ontdekking':'drempel',
  'c-keuze-2':'meester-tafel','c-2-2-onderzoek':'inkt-ruil',
  'd-2-1-onderzoek':'zaal-na-zorg','b-2-2-onderzoek':'kast-open',
  'a-4-2-reactie':'emmer','c-1-1-onderzoek':'eerste-groet',
@@ -359,10 +361,14 @@ function route15(v){
  'c-1-2-onderzoek':'wegwijzen','b-1-1-onderzoek':'vondst','b-1-2-onderzoek':'los-verband',
  'c-4-1-reactie':'nachttrap','d-4-2-reactie':'school-trap',
  'd-4-2-onderzoek':'meisje-luistert','d-4-2-ontdekking':'school-kelder',
- 'b-4-2-onderzoek':'portret-meisje','b-4-2-ontdekking':'b-kopje',
+ 'b-4-2-onderzoek':'schoolwoning','b-4-2-ontdekking':'b-kopje',
  'd-3-1-onderzoek':'zaal-terug','d-3-2-onderzoek':'cafe-opruimen'
  };
  const altArt={
+ 'stoep':'Een meisje en een vrouw kijken uit het raam langs de gevel naar de weg.',
+ 'schoolwoning':'Bij het tuinhek van de schoolwoning staat een meisje. Verderop lopen soldaten.',
+ 'opmars-straat':'Soldaten lopen door een smalle straat. Bewoners kijken vanuit de deuropening toe.',
+ 'cafe-bedden':'Tussen de cafétafels staan bedden. Een vrouw buigt zich over een bed.',
  'pad2':'Een pad splitst zich bij een boom. Links ligt de boomgaard, rechts een weiland.',
  'pad4':'Een soldaat tussen de bomen heft zijn open hand.',
  'pad6':'Een vrouw leunt over een houten hek en gebaart naar je.',
@@ -427,11 +433,11 @@ function route15(v){
  {...page('kelderblik','Aan de andere kant van de muur','Tegelijkertijd, in het dorp, kijkt een meisje door een kelderraam. Even ziet ze een wiel. Wie er bij de fiets hoort, kan ze niet zien.',['Loop verder naar de huizen'],'In het dorp · Tegelijkertijd'),alt:'Door het kelderraam zien een meisje en een vrouw een deel van een fietswiel.'}:
  {...page('patrouille','In elkaars voetsporen','De achterste soldaat kijkt om. Verderop zie je tussen de bomen de eerste huizen. Je houdt de mannen in het oog.',['Ga mee tot aan het hek'],'Door de boomgaard'),alt:'Amerikaanse soldaten lopen achter elkaar tussen de fruitbomen naar Mesch.'};
  if(n===4)return road?
- {...page('aankomst-wei','Een deur op een kier','Je volgt de muur tot aan de eerste huizen. Een vrouw kijkt om de deur van het café. Verderop staat een fiets tegen de school. Waar ga je heen?',['Naar de schoolwoning','Naar café Van Hoven'],'Langs de wei · Mesch'),alt:'Een vrouw kijkt uit de cafédeur. Een kip loopt op de keien tussen het café en de hoge muur.'}:
- {...page('aankomst-boomgaard','Voorbij het hek','Je loopt achter de Amerikaan aan. Voor je liggen de eerste huizen van Mesch. Wat wil je ontdekken?',['Volg de Amerikaan naar de school','Kijk terug naar het café tijdens de bezetting'],'Door de boomgaard · Mesch'),alt:'Vanaf het pad tussen de appelbomen zie je de Amerikaan bij de ingang van het dorp.'};
+ {...page('aankomst-wei','Een deur op een kier','Je volgt de muur tot aan de eerste huizen. Een vrouw kijkt om de deur van het café. Verderop staat een fiets tegen de school. Waar ga je heen?',['Loop naar het raam van de schoolwoning','Ga naar de vrouw in de cafédeur'],'Langs de wei · Mesch'),alt:'Een vrouw kijkt uit de cafédeur. Een kip loopt op de keien tussen het café en de hoge muur.'}:
+ {...page('aankomst-boomgaard','Voorbij het hek','Je loopt achter de Amerikaan aan. Voor je liggen de eerste huizen van Mesch. Wat wil je ontdekken?',['Volg de Amerikaan door de straat','Kijk terug naar het café tijdens de bezetting'],'Door de boomgaard · Mesch'),alt:'Vanaf het pad tussen de appelbomen zie je de Amerikaan bij de ingang van het dorp.'};
  const q=k=>get('keuze-'+k), labels=s=>s.options.map(o=>o.label);
  const who=ROLES[r].name,one=get('1-'+(1+v[5])+'-onderzoek'),two=get('2-'+(1+v[7])+'-onderzoek'),three=get('3-'+(1+v[9])+'-onderzoek');
- if(n===5)return card(get('welcome'),labels(q(1)),who,['‘Van beneden hoor ik de straat, maar ik zie bijna niets. Kijk jij eens voor me?’','‘Je komt net van buiten. Hierbinnen herken ik mijn eigen café haast niet meer. Kijk eens wat er ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt terug naar de bezetting. Deze Duitse soldaat is een bedacht personage. Zoek in de zaal naar sporen van het vroegere café.'][r],['Bij de school','De zaal is vrij','Twee talen','Terugblik · Het café'][r]);
+ if(n===5)return card(get('welcome'),labels(q(1)),r===3?'Terugblik · Tijdens de bezetting':who,['‘Hier bij het raam kan ik de weg zien. Beneden in de kelder hoor ik alleen wat er gebeurt. Kom je mee?’','‘Kom maar binnen. Ik herken mijn eigen café haast niet meer. Kijk eens wat er op de vloer ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt het café binnen toen het Duitse leger de zaal gebruikte. Tussen de bedden zie je nog spullen van de gasten. Waar kijk je eerst?'][r],['Bij het raam','Op de drempel','Op weg naar de school','Bedden in het café'][r]);
  const clue=x=>SCENES[x.options[0].to].options[0].clue.text;
  const first=()=>[
  ['Geluid alleen vertelt niet wie er boven loopt.','Vanuit het raam zie je maar een deel van de straat.'],
@@ -505,7 +511,7 @@ function route15(v){
    ['‘Jij zag de stoelen in het café. Ik zat in de kelder bij de school.’','‘Jij zag de kopjes in het café. Ik zag vanuit onze kelder bijna niets.’']
   ]
  ][r][v[10]][v[5]];
- if(n===11)return card(interview,exchanges[1],exchanges[0]+' · verbeeld gesprek',openings,'Vraag door');
+ if(n===11)return card(interview,exchanges[1],exchanges[0]+' · verbeeld gesprek',openings,[['Buiten bij de school','Bij de cafédeur'],['Op straat bij het café','Bij het schoolhek'],['In de keuken','Bij de cafédeur'],['Op de drempel','Beneden in de schoolwoning']][r][v[10]]);
  const recall= r===2 && !v[10] ? (v[11]?'Vergelijk het bed met de kelder.':'Is James een bron of een spelpersonage?')
  :r===2 ? (v[5]?'Denk aan de tekening.':'Denk aan het gebaar bij de school.')
  :r===3 && v[10] ? 'Wat kon je zelf niet zien?'
@@ -552,7 +558,7 @@ function preparePlate(url){
  if(plateCache.has(url))return plateCache.get(url);
  const promise=new Promise((resolve,reject)=>{
   const img=new Image();
-  img.onload=()=>resolve(img);
+  img.onload=()=>{if(img.decode)img.decode().catch(()=>{}).then(()=>resolve(img));else resolve(img)};
   img.onerror=()=>reject(Error('Illustratie niet geladen'));
   img.src=url;
  });
@@ -588,7 +594,7 @@ function setPlate(url,alt){
   plate.src=url;plate.dataset.grade=plateGrade(url);plate.alt=alt||'Historische reconstructie';
   const interactive=state.phase==='scene'&&SCENES[state.scene]?.hotspots?.length||state.phase==='arrival'&&state.step===8;
   if(!interactive&&state.phase==='arrival')plate.classList.add('walk-forward');
-  else if(!interactive&&state.phase!=='film'&&state.phase!=='end'&&!url.includes('portret-'))plate.classList.add('camera-drift');
+
   return finish();
  }).catch(()=>{
   if(seq!==plateSeq)return false;
@@ -711,7 +717,29 @@ function render(focus=false){
  const next=state.steps.concat(i);
  const btn=addButton(label,()=>{
  if(n!==state.steps.length||$('frame').classList.contains('loading-scene'))return;
- state.steps=next;render(true);save()
+ const current=state.steps;
+ const advance=()=>{if(current!==state.steps||!btn.isConnected)return;
+ state.steps=next;render(true);save()};
+ if(box.dataset.pending)return;
+ box.dataset.pending='1';
+ const dest=route15(next).image;
+ const wait=setTimeout(()=>{if(btn.isConnected){btn.textContent='Beeld laden…';box.setAttribute('aria-busy','true')}},450);
+ let timer;
+ const deadline=new Promise(resolve=>{timer=setTimeout(resolve,4500)});
+ return Promise.race([preparePlate(dest),deadline]).catch(()=>{}).then(()=>{
+ clearTimeout(wait);clearTimeout(timer);
+ if(current!==state.steps||!btn.isConnected)return;
+ const plate=$('plate');
+ if(n<13 && !plate.hidden && plate.complete && plate.naturalWidth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && plate.animate){
+ const old=plate.cloneNode(false);old.removeAttribute('id');old.alt='';old.setAttribute('aria-hidden','true');
+ old.style.pointerEvents='none';old.style.animation='none';old.style.transition='none';
+ const bounds=plate.getBoundingClientRect(),outer=plate.parentElement.getBoundingClientRect();Object.assign(old.style,{top:(bounds.top-outer.top)+'px',left:(bounds.left-outer.left)+'px',width:bounds.width+'px',height:bounds.height+'px',maxHeight:'none',bottom:'auto',right:'auto',transform:'none',scale:'1'});
+ plate.after(old);
+ const fade=old.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in-out',fill:'forwards'});
+ fade.onfinish=fade.oncancel=()=>old.remove()
+ }
+ advance()
+ })
  },s.opts.length===1);
  box.append(btn)
  });p.append(box)
