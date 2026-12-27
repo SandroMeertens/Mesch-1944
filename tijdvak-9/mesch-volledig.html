@@ -275,6 +275,8 @@
 .memoryD #panel.panel{width:39%}
 #panel a.sourceD{color:#f3d695;font-size:.88em;text-decoration:underline}
 @media(max-aspect-ratio:4/3){
+.frame:not(.arriving):not(.memoryD):not(.focusPlate) #plate{top:7%;height:25%;max-height:25%;width:100%;object-fit:contain;animation:none;scale:1}
+.frame:not(.arriving):not(.memoryD) #legend{left:auto;right:3%;top:33%;max-width:65%;text-align:right;font-size:clamp(10px,2.7vw,14px)}
 .frame:not(.arriving) #panel.panel{width:94%;top:38%;bottom:auto;max-height:60%;overflow-y:auto}
 .frame.memoryD #plate{width:96%;height:26%;top:10%;left:2%}
 .memoryD #legend,.memoryD .brand{display:none}
@@ -323,7 +325,7 @@ const path15=[
 ];
 function route15(v){
  const n=v.length,road=v[0]||0,r=[[2,3],[0,1]][road][v[4]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
- const page=(img,title,body,opts,tag='',note='')=>({image:'beelden/'+img+'.webp',title,body,opts,tag,note});
+ const page=(img,title,body,opts,tag='',note='')=>({alt:altArt[img],image:'beelden/'+img+'.webp',title,body,opts,tag,note});
  const art={
  'c-keuze-2':'meester-tafel','c-2-2-onderzoek':'inkt-ruil',
  'd-2-1-onderzoek':'zaal-na-zorg','b-2-2-onderzoek':'kast-open',
@@ -335,9 +337,54 @@ function route15(v){
  'a-2-1-onderzoek':'school-kelder','a-3-1-onderzoek':'a-nacht','a-3-2-onderzoek':'kelderlicht',
  'b-3-1-onderzoek':'cafe-opruimen','b-3-2-onderzoek':'cafe-verbandtafel',
  'c-3-1-onderzoek':'overnachting','d-2-2-onderzoek':'cafe-verbandtafel',
- 'd-3-1-onderzoek':'cafe-gewoon','d-3-2-onderzoek':'cafe-opruimen'
+ 'c-1-2-onderzoek':'wegwijzen','b-1-1-onderzoek':'vondst','b-1-2-onderzoek':'los-verband',
+ 'c-4-1-reactie':'nachttrap','d-4-2-reactie':'school-trap',
+ 'd-4-2-onderzoek':'meisje-luistert','d-4-2-ontdekking':'school-kelder',
+ 'b-4-2-onderzoek':'portret-meisje','b-4-2-ontdekking':'b-kopje',
+ 'd-3-1-onderzoek':'zaal-terug','d-3-2-onderzoek':'cafe-opruimen'
  };
  const altArt={
+ 'pad2':'Een pad splitst zich bij een boom. Links ligt de boomgaard, rechts een weiland.',
+ 'pad4':'Een soldaat tussen de bomen heft zijn open hand.',
+ 'pad6':'Een vrouw leunt over een houten hek en gebaart naar je.',
+ 'limburg':'Kaart van Limburg met de Maas. Mesch ligt in het zuiden, 12 september 1944. Arcen ligt in het noorden, 3 maart 1945.',
+ 'wita-klas':'Zwart-witfoto van de klas. Een cirkel markeert Wita vooraan in het midden, tussen haar klasgenoten.',
+ 'wita-steen':'Op een goudkleurige steen staat de naam Wita Schmidt. Daaronder staan haar geboortejaar 1926 en de plaats waar ze werd vermoord, Sobibor.',
+ 'wegwijzen':'Een soldaat tekent een huis en een weg op een vel papier. De meester kijkt mee.',
+ 'vondst':'Een vrouw houdt een schaar omhoog. Op de vloer liggen nog twee scharen en stukken gaas.',
+ 'los-verband':'Een strook verband loopt over de vloer bij een omgevallen stoel.',
+ 'nachttrap':'Het meisje draagt beddengoed de donkere keldertrap af.',
+ 'zaal-terug':'De vrouw pakt een stoel vast. Andere stoelen staan nog op tafel.',
+ 'portret-james-binnen':'Een Amerikaanse soldaat met een helm kijkt je aan.',
+ 'portret-duitse-soldaat':'Een Duitse soldaat staat tussen de tafels in de zaal.',
+ 'portret-meisje':'Een meisje met vlechten kijkt je aan bij het raam van de klas.',
+ 'portret-cafebewoonster':'Een vrouw in een schort kijkt op van haar werk in het café.',
+ 'inktvinger':'Een hand met een inktvlek ligt bij een pen, papier en een open inktpot.',
+ 'briefpapier':'Een soldaat schrijft aan tafel. Zijn helm ligt naast het papier.',
+ 'overnachting':'Een vrouw kijkt de slaapkamer in. Bij het bed van de slapende man staat een helm.',
+ 'keuken':'Het meisje zit aan de keukentafel en kijkt opzij.',
+ 'lamp':'Achter één raam brandt licht. Buiten schemert het.',
+ 'cafe-ingang':'De vrouw staat in de deuropening. Soldaten lopen langs het café.',
+ 'drempel':'De vrouw kijkt vanuit de deur naar de weg door het dorp.',
+ 'portret-james-afscheid':'De soldaat kijkt omhoog naar een huis aan de weg.',
+ 'bankje':'Onder de tafel ligt een stoel op zijn kant.',
+ 'zorgpad':'Een vrouw draagt linnengoed tussen de rijen bedden door.',
+ 'opbergen':'Een vrouw legt opgerolde stukken stof in een kist.',
+ 'tafel':'Twee mensen tillen samen een houten tafel op.',
+ 'borstel':'De vrouw schrobt de vloer naast een metalen emmer.',
+ 'cafe-opruimen':'De vrouw maakt de vloer schoon. Achter haar veegt een man.',
+ 'cafe-verbandtafel':'Op tafel liggen een schaar en verband. Er staat ook een kopje. Achterin zie je een bed.',
+ 'b-kopje':'Een kopje op een schoteltje staat op een lege cafétafel bij het raam.',
+ 'gang':'Het meisje houdt de leuning vast. Beneden brandt een lamp.',
+ 'school-kelder':'Een meisje en een vrouw zitten dicht bij elkaar onder een deken.',
+ 'a-nacht':'Een vrouw buigt zich bij lamplicht over een kind in de kelder.',
+ 'kelderlicht':'Een meisje zit onder een klein kelderraam met een deken om zich heen.',
+ 'school-trap':'Een vrouw en een meisje kijken naar een streep licht langs een houten luik.',
+ 'gordijn':'Tussen twee gordijnen zie je alleen een klein stukje van de straat.',
+ 'cafe-vloer':'Bij een emmer ligt een borstel. Het raam weerspiegelt in de natte vloer.',
+ 'd-stoelen':'De stoelen staan opgestapeld tegen de muur.',
+ 'dorpel':'De straat voor het café is nat. De deur staat op een kier.',
+ 'sporen':'Uit een schortzak steken een rol verband en de ogen van een schaar.',
  'meester-tafel':'De meester houdt een inktpot vast. James wijst ernaar.',
  'inkt-ruil':'Twee handen bieden over tafel een potje inkt en twee sigaretten aan.',
  'zaal-na-zorg':'Een vrouw verschoont een veldbed. Achter haar staan een bar en stoelen.',
@@ -351,7 +398,7 @@ function route15(v){
  'school-eerste-contact':'Buiten bij de school staan een man en een Amerikaanse soldaat tegenover elkaar.',
  'treden':'Een hand omklemt de trapleuning. Door het open luik valt licht naar binnen.'
  };
- const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({alt:altArt[art[s.id]],image:art[s.id]?'beelden/'+art[s.id]+'.webp':s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
+ const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({alt:altArt[art[s.id]||s.image.split("/").pop().replace(".webp","").replace(/^portret-james$/,"portret-james-binnen")],image:art[s.id]?'beelden/'+art[s.id]+'.webp':s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
  if(n===0)return page('pad2','Twee paden naar Mesch','Op D-Day, 6 juni 1944, landden de geallieerden in Normandië, Frankrijk. Daarna moesten ze verder vechten om bezet gebied te bevrijden. Vandaag bereiken Amerikanen Mesch. Kies elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'12 september 1944 · Bij de grens');
  if(n===1)return page(...path15[road],[road?'Volg het pad langs de wei':'Kijk door de heg'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
  if(n===2)return road?
@@ -375,9 +422,9 @@ function route15(v){
  ][r][v[5]];
  if(n===6)return card(one,['Onderzoek de plek'],'Verbeeld gesprek',[
  ['‘Ik hoorde schoenen boven mijn hoofd. Mijn moeder legde haar vinger op haar lippen. Aan die stappen kon ik niet horen wie er liep.’','‘Ik schoof het gordijn een vingerbreed op. Ik zag een stuk van de weg. Wat voorbij de hoek gebeurde, moest ik later aan anderen vragen.’'],
- ['‘Die schaar kon van ons zijn. Maar hier lag er nog een. En daar verderop nóg een. Toen zag ik de stukken verband.’','‘Er zat verband tussen de spullen van het café. Toen ik de zaal weer in mocht, wist ik even niet waar ik moest beginnen.’'],
- ['‘Ik zei school en wees naar het gebouw. Hij knikte. Bedoelde hij dat hij me begreep of dat ik verder moest lopen?’','‘Ik tekende een huis en een weg. Hij pakte het papier, draaide het om en wees naar buiten. Eindelijk begrepen we elkaar.’'],
- ['‘Gisteren stonden hier nog stoelen voor de gasten. Nu moeten we ruimte maken voor gewonden. Waar laat je al die meubels?’','‘Ik zie de kopjes nog staan. Er komt niemand meer om koffie te drinken. De zaal is nodig voor de gewonden.’']
+ ['‘Die schaar kon van ons zijn. Maar hier lag er nog een. En daar verderop nóg een. Toen zag ik de stukken verband.’','‘Ik bukte om de stoel recht te zetten. Toen zag ik wat er onder de tafel lag. Waar moest ik beginnen?’'],
+ ['‘Ik zei school en wees naar het gebouw. Hij knikte. Bedoelde hij dat hij me begreep of dat ik verder moest lopen?’','‘Ik tekende een huis en een weg. Hij wees naar buiten. Hoe kan ik nagaan of hij hetzelfde huis bedoelt?’'],
+ ['‘Gisteren zaten hier nog gasten. Nu moeten we ruimte maken voor gewonden. Waar laat je al die meubels?’','‘Ik zie dat kopje nog staan. Er komt niemand meer om koffie te drinken. De zaal is nodig voor de gewonden.’']
  ][r][v[5]],one.title);
  if(n===7)return card(q(2),[['Kijk naar het gezin','Kijk naar de trap'],['Bekijk de vloer','Kijk wat er in de kast ligt'],['Bekijk de inkt van de meester','Bekijk wat de soldaat aanbiedt'],['Kijk bij het bed','Bekijk de tafel']][r],'Kijk goed',['Beneden wacht het gezin. Wat kunnen ze van buiten merken?','De bewoners willen hun zaal weer gebruiken. Waar beginnen ze?','De meester en een Amerikaan ruilen iets. Bekijk één kant van de ruil.','Je kijkt terug naar de tijd dat het Duitse leger het café gebruikte.'][r]);
  if(n===8)return card(two,['Lees wat er is opgeschreven'],'Wat laat de schilder zien?',[
@@ -415,14 +462,14 @@ function route15(v){
  ['James','‘Toen ik hier aankwam, leek het huis leeg.’',['Wie zag je bij de school?','Hoorde je de mensen beneden?'],['‘Een man rende naar buiten. Ik keek naar hem en miste wat er achter het raam gebeurde. Wie kon mij wel zien?’','‘Nee. Mijn laarzen maakten lawaai. Ik wist niet eens dat er iemand onder de vloer zat. Wat hoorden zij van mij?’']],
  ['De cafébewoonster','‘Buiten zwaaiden de buren. Ik stond met een emmer in de deuropening. Wanneer kon ik weer gasten ontvangen?’',['Kon je de school zien?','Was het werk toen klaar?'],['‘Ik zag de mensen bij mijn deur. Wie bij de school binnen bleef, kon ik niet zien. Wat heb jij daar ontdekt?’','‘Klaar? Ik had de emmer nog in mijn hand. Zag je vanaf de weg hoeveel er nog moest gebeuren?’']]
  ],[
- ['James','‘Vanaf de straat leek het een gewoon café.’',['Wat verwachtte je binnen?','Wat viel je op bij de deur?'],['‘Koffie, stoelen, iemand achter de bar. Ik had geen idee wat er gebeurd was. Wat vond jij binnen?’','‘Er lag iets wits op de grond. Ik zag pas later dat het verband was. Hoe kwam dat in een café terecht?’']],
+ ['James','‘Vanaf de straat leek het een gewoon café.’',['Wat verwachtte je binnen?','Wat viel je op bij de deur?'],['‘Koffie, stoelen, iemand achter de bar. Ik had geen idee wat er gebeurd was. Wat vond jij binnen?’','‘Er stak een rol verband uit haar schort. Wat zag je naast die rol? Waarom zou dat in een café liggen?’']],
  ['Het meisje','‘Vroeger zat ik met mijn vader altijd aan dezelfde tafel.’',['Wat betekent vrijheid voor jou?','Herken je de spullen?'],['‘Met mijn vader naar het café lopen en weer aan onze tafel zitten. Wat zou jij als eerste doen?’','‘Zo’n schaar hebben wij ook. Waarom weet jij dat ze hier ook gewonden hielpen?’']]
  ],[
  ['Het meisje','‘Er bleef een Amerikaanse soldaat bij ons slapen.’',['Was dat James?','Waar sliepen jullie?'],['‘Ik heb zijn naam niet gehoord. Hoe zou je kunnen nagaan wie het was?’','‘We gingen weer naar de kelder. Ik vond het vreemd dat hij boven sliep. Had je dat verwacht?’']],
  ['De cafébewoonster','‘Ik wil de soldaat iets aanbieden, maar hij spreekt mijn taal niet.’',['Hoe weet je of hij je begrijpt?','Kun je het laten zien?'],['‘Hij knikte toen ik iets vroeg. Misschien was hij gewoon beleefd. Hoe zou jij dat controleren?’','‘Ik houd een kopje omhoog. Dan kan hij het aanwijzen. Hoe maakte jij iets duidelijk?’']]
  ],[
  ['De cafébewoonster','‘De zaal is weer van ons. Maar ik kan nog geen gasten ontvangen.’',['Wat kun je nu zelf beslissen?','Waar begin je mee?'],['‘Ik bepaal weer waar de tafels staan. Straks zitten de buren hier weer. Wat zou jij als eerste willen terugkrijgen?’','‘Eerst de vloer schoon en het verband weg. Wat zou jij een bezoeker over die spullen vertellen?’']],
- ['Het meisje','‘Terwijl jij langs het café liep, zat ik beneden.’',['Wat kon ik niet zien?','Wat zag jij van buiten?'],['‘Ons gezin. Je liep vlak langs ons en wist van niets. Wie mis je nog meer op straat?’','‘Vanaf de trap zag ik een strook licht. Jij zag de ramen. Vertellen wij dan hetzelfde verhaal?’']]
+ ['Het meisje','‘Terwijl jij langs het café liep, zat ik beneden.’',['Wat kon ik niet zien?','Wat zag jij van buiten?'],['‘Ons gezin. Je liep vlak langs ons en wist van niets. Wie mis je nog meer op straat?’','‘Ik zag een streep licht langs het luik. Kon jij vanaf de straat zien wie er beneden zat?’']]
  ]][r][v[10]];
  if(n===11)return card(interview,exchanges[2],exchanges[0]+' · verbeeld gesprek',exchanges[1],'Vraag door');
  const reply=SCENES[interview.options[v[11]].to];
@@ -431,7 +478,7 @@ function route15(v){
  [['James zag de meester buiten. Het gezin beneden bleef uit beeld.','James hoorde de mensen in de kelder niet.'],['De vrouw zag de mensen bij haar deur. Het gezin bij de school bleef buiten beeld.','Vanaf de straat zag je het werk in de zaal niet.']],
  [['James dacht aan koffie. Binnen staat de emmer nog klaar.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen is de vrouw nog aan het werk.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
  [['Het meisje kent de naam van de gast niet.','De gast kreeg een bed. Het gezin sliep zelf beneden.'],['Een knik kan meer dan één ding betekenen.','Een kopje kan helpen als je elkaars taal niet spreekt.']],
- [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
+ [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Van buiten lijkt het stil. Onder het luik zit een gezin.']]
  ][r][v[10]][v[11]];
  if(n===13)return {...page(road?'begroeting-deuropening':'begroeting-straat',road?'Vanuit het café':'Vanaf de straat',bridge+' '+(road?'Kijk langs de vrouw naar buiten. Wat zie je hier binnen dat je maatje op straat kan missen?':'Kijk naar de handdruk en de mensen eromheen. Wat zie je van de vrouw bij het café?'),['Blijf nog even op straat'],'Mesch · 12 september 1944','Onthoud één detail voor je maatje.'),alt:road?'Een vrouw met een borstel kijkt vanuit het café naar de handdruk buiten.':'Een soldaat en een man met een pet schudden elkaar de hand. Een vrouw kijkt vanuit de deur toe.'};
  if(n===14)return {...page('lege-straat','Als de soldaten verder trekken',road?'Buiten is het stil geworden. De bewoners gaan weer naar binnen. Wat zou je vanaf deze plek nog kunnen zien van het werk in het café?':'De patrouille is om de hoek verdwenen. Hier in Mesch is de bezetting voorbij. Waar moeten mensen nog wachten?', ['Bekijk de kaart van Limburg'],'Mesch · Later die dag','Op 5 mei vieren we de vrijheid. Mesch was al op 12 september 1944 vrij.'),alt:'Een verlaten dorpsstraat met een stoel tegen de gevel en sporen op de keien.'};
