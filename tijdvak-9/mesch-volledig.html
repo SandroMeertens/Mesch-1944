@@ -297,17 +297,17 @@ const SOURCE='https://bel-memorial.org/documents/De_bevrijding_van_Eijsden-Margr
 let state=fresh();
 let storageOK=true, reading=false, plateSeq=0, focusPlate=false, inModal=false, previousFocus=null, soundContext;
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY15='mesch-les-d-v3';
+const KEY15='mesch-les-d-v4';
 function fresh(){return {phase:'film',sound:false,path:null,scene:null,steps:[]}}
 function save(){try{sessionStorage.setItem(KEY15,JSON.stringify(state))}catch{storageOK=false}}
-function load(){try{const x=JSON.parse(sessionStorage.getItem(KEY15));if(x&&['arrival','scene','end'].includes(x.phase)&&Array.isArray(x.steps)&&x.steps.length<=14&&x.steps.every((j,n)=>j===0||j===1&&branches.includes(n)))state=x}catch{storageOK=false}}
-const branches=[0,2,3,5,7,9,10,12];
+function load(){try{const x=JSON.parse(sessionStorage.getItem(KEY15));if(x&&['arrival','scene','end'].includes(x.phase)&&Array.isArray(x.steps)&&x.steps.length<=15&&x.steps.every((j,n)=>j===0||j===1&&branches.includes(n)))state=x}catch{storageOK=false}}
+const branches=[0,2,3,5,7,8,9,12];
 const path15=[
  ['pad4','Een hand omhoog','Een Amerikaanse soldaat gebaart dat je moet wachten. Hij kijkt langs de heg. Dan laat hij zijn hand zakken.'],
  ['pad6','Een waarschuwing','‘Wacht even. Ik hoorde schoten bij het dorp.’ De vrouw bij het hek luistert. Dan knikt ze je toe.']
 ];
 function route15(v){
- const n=v.length,road=v[0]||0,r=[[0,1],[2,3]][road][v[2]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
+ const n=v.length,road=v[0]||0,r=[[2,3],[0,1]][road][v[2]||0],root='abcd'[r],get=x=>SCENES[root+'-'+x];
  const page=(img,title,body,opts,tag='',note='')=>({image:'beelden/'+img+'.webp',title,body,opts,tag,note});
  const art={
  'a-2-1-onderzoek':'school-kelder','a-3-1-onderzoek':'a-nacht','a-3-2-onderzoek':'kelderlicht',
@@ -316,9 +316,9 @@ function route15(v){
  'd-3-1-onderzoek':'cafe-gewoon','d-3-2-onderzoek':'cafe-opruimen'
  };
  const card=(s,opts,tag='',body=s.body,title=s.title,note='')=>({image:art[s.id]?'beelden/'+art[s.id]+'.webp':s.image.replace('portret-james.webp','portret-james-binnen.webp'),id:s.id,title,body,opts,tag,note});
- if(n===0)return page('pad2','Twee paden naar Mesch','Op D-Day, 6 juni 1944, landden de geallieerden in Normandië. Ruim drie maanden later bereiken Amerikaanse soldaten de grens bij Mesch. Kies elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'12 september 1944 · Bij de grens');
+ if(n===0)return page('pad2','Twee paden naar Mesch','Op D-Day, 6 juni 1944, landden de geallieerden in Normandië, Frankrijk. Daarna moesten ze verder vechten om bezet gebied te bevrijden. Vandaag bereiken Amerikanen Mesch. Kies elk een ander pad.',['↖  Door de boomgaard','Langs de wei  ↗'],'12 september 1944 · Bij de grens');
  if(n===1)return page(...path15[road],['Loop het dorp in'],'Onderweg','Vraag 1 · Noteer je eerste indruk.');
- if(n===2)return page('dorpsstraat','De eerste huizen',road?'De Duitse bezetting van Mesch loopt ten einde. Je kunt met een Amerikaan meelopen of terugkijken naar de tijd dat het Duitse leger het café gebruikte.':'De Duitse bezetting van Mesch loopt ten einde. Een gordijn beweegt bij de school. Verderop gaat de deur van het café open. Wie durft er al naar buiten?',road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september 1944');
+ if(n===2)return page('dorpsstraat','De eerste huizen',!road?'De Duitse bezetting van Mesch loopt ten einde. Je kunt met een Amerikaan meelopen of terugkijken naar de tijd dat het Duitse leger het café gebruikte.':'De Duitse bezetting van Mesch loopt ten einde. Een gordijn beweegt bij de school. Verderop gaat de deur van het café open. Wie durft er al naar buiten?',!road?['Volg de Amerikaan','Kijk terug naar het café tijdens de bezetting']:['Naar de schoolwoning','Naar café Van Hoven'],'Mesch · 12 september 1944');
  const q=k=>get('keuze-'+k), labels=s=>s.options.map(o=>o.label);
  const who=ROLES[r].name,one=get('1-'+(1+v[3])+'-onderzoek'),two=get('2-'+(1+v[5])+'-onderzoek'),three=get('3-'+(1+v[7])+'-onderzoek');
  if(n===3)return card(get('welcome'),labels(q(1)),who,['‘Van beneden hoor ik de straat, maar ik kan niets zien. Kijk jij eens voor me?’','‘Je komt net van buiten. Hierbinnen herken ik mijn eigen café haast niet meer. Kijk eens wat er ligt.’','‘Hello! Ik ben James. Ik probeer de meester iets te vertellen, maar hij verstaat me niet. Help je me?’','Je kijkt terug naar de bezetting. Deze Duitse soldaat is een bedacht personage. Zoek in de zaal naar sporen van het vroegere café.'][r],['Bij de school','De zaal is vrij','Twee talen','Terugblik · Het café'][r]);
@@ -359,13 +359,12 @@ function route15(v){
  ['Een Amerikaan sliep bij het gezin Warnier in een bed. Het gezin zelf ging die nacht weer naar de kelder.','Het verslag noemt een ruil met een Amerikaan. De naam James is voor het spel bedacht.'],
  ['Het café was een Duits noodziekenhuis geweest. De bewoners kregen de zaal terug.','Na het gebruik als noodziekenhuis moesten de bewoners de zaal schoonmaken.']
  ][r][v[7]];
- if(n===8)return card(three,['Volg een ander verhaal'],'Uit het verslag',second(),['Vrij, maar weer beneden','De zaal is weer van ons','Een Amerikaan bij de meester','Van ziekenzaal naar café'][r],'Vraag 2 · Noteer één feit. Wat kun je daarmee nog niet bewijzen?');
- if(n===9)return page(['keuken','cafe-ingang','meester-ontmoeting','cafe-ruimte-herstel'][r],'Een ander gezichtspunt',split72[root][0],labels(q(4)),'Terug op straat');
- const interview=get('4-'+(1+v[9])+'-onderzoek'),person=ROLES[interview.role].name;
+ if(n===8)return card(three,labels(q(4)),'Uit het verslag',second(),['Vrij, maar weer beneden','De zaal is weer van ons','Een Amerikaan bij de meester','Van ziekenzaal naar café'][r],'Vraag 2 · Noteer één feit. Wie vraag je om een ander perspectief?');
+ const interview=get('4-'+(1+v[8])+'-onderzoek'),person=ROLES[interview.role].name;
  const exchanges=[
  [
  ['James','‘Toen ik hier aankwam, leek het huis leeg.’',['Wie zag je bij de school?','Hoorde je de mensen beneden?'],['‘Een man rende naar buiten. Ik keek naar hem en miste wat er achter het raam gebeurde. Wie kon mij wel zien?’','‘Nee. Mijn laarzen maakten lawaai. Ik wist niet eens dat er iemand onder de vloer zat. Wat hoorden zij van mij?’']],
- ['De cafébewoonster','‘Ik stond bij de deur toen de mensen de straat op kwamen.’',['Kon je de school zien?','Was het werk toen klaar?'],['‘Ik zag de mensen bij mijn deur. Wie bij de school binnen bleef, kon ik niet zien. Wat heb jij daar ontdekt?’','‘Klaar? Ik had de emmer nog in mijn hand. Zag je vanaf de weg hoeveel er nog moest gebeuren?’']]
+ ['De cafébewoonster','‘Buiten zwaaiden de buren. Ik stond met een emmer in de deuropening. Wanneer kon ik weer gasten ontvangen?’',['Kon je de school zien?','Was het werk toen klaar?'],['‘Ik zag de mensen bij mijn deur. Wie bij de school binnen bleef, kon ik niet zien. Wat heb jij daar ontdekt?’','‘Klaar? Ik had de emmer nog in mijn hand. Zag je vanaf de weg hoeveel er nog moest gebeuren?’']]
  ],[
  ['James','‘Vanaf de straat leek het een gewoon café.’',['Wat verwachtte je binnen?','Wat viel je op bij de deur?'],['‘Koffie, stoelen, iemand achter de bar. Ik had geen idee wat er gebeurd was. Wat vond jij binnen?’','‘Er lag iets wits op de grond. Ik zag pas later dat het verband was. Hoe kwam dat in een café terecht?’']],
  ['Het meisje','‘Vroeger zat ik met mijn vader altijd aan dezelfde tafel.’',['Wat betekent vrijheid voor jou?','Herken je de spullen?'],['‘Met mijn vader naar het café lopen en weer aan onze tafel zitten. Wat zou jij als eerste doen?’','‘Zo’n schaar hebben wij ook. Waarom weet jij dat ze hier ook gewonden hielpen?’']]
@@ -375,20 +374,29 @@ function route15(v){
  ],[
  ['De cafébewoonster','‘Nu is de zaal weer van ons. Toch kan ik de deur nog niet openzetten.’',['Wat kun je nu zelf beslissen?','Waar begin je mee?'],['‘Ik bepaal weer waar de tafels staan. Straks zitten de buren hier weer. Wat zou jij als eerste willen terugkrijgen?’','‘Eerst de vloer schoon en het verband weg. Wat zou jij een bezoeker over die spullen vertellen?’']],
  ['Het meisje','‘Terwijl jij langs het café liep, zat ik beneden.’',['Wat kon ik niet zien?','Wat zag jij van buiten?'],['‘Ons gezin. Je liep vlak langs ons en wist van niets. Wie mis je nog meer op straat?’','‘Vanaf de trap zag ik een strook licht. Jij zag de ramen. Vertellen wij dan hetzelfde verhaal?’']]
- ]][r][v[9]];
- if(n===10)return card(interview,exchanges[2],exchanges[0]+' · verbeeld gesprek',exchanges[1],'Vraag door');
- const reply=SCENES[interview.options[v[10]].to];
- if(n===11)return card(reply,['Bekijk de begroeting'],exchanges[0]+' · verbeeld gesprek',exchanges[3][v[10]],exchanges[2][v[10]],'Geef mondeling antwoord. Gebruik één detail van jouw route.');
+ ]][r][v[8]];
+ if(n===9)return card(interview,exchanges[2],exchanges[0]+' · verbeeld gesprek',exchanges[1],'Vraag door');
+ const reply=SCENES[interview.options[v[9]].to];
+ if(n===10)return card(reply,['Bekijk de begroeting'],exchanges[0]+' · verbeeld gesprek',exchanges[3][v[9]],exchanges[2][v[9]],'Geef mondeling antwoord. Gebruik één detail van jouw route.');
  const bridge=[
  [['James zag de meester buiten. Het gezin beneden bleef uit beeld.','James hoorde de mensen in de kelder niet.'],['De vrouw zag de mensen bij haar deur. Het gezin bij de school bleef buiten beeld.','Vanaf de straat zag je het werk in de zaal niet.']],
  [['James dacht aan koffie. Binnen staat de emmer nog klaar.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen is de vrouw nog aan het werk.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
  [['Het meisje kent de naam van de gast niet.','De gast kreeg een bed. Het gezin sliep zelf beneden.'],['Een knik kan meer dan één ding betekenen.','Een kopje kan helpen als je elkaars taal niet spreekt.']],
  [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
- ][r][v[9]][v[10]];
- if(n===12)return page('begroeting-deuropening','Niet overal tegelijk',bridge+' Mesch was op 12 september 1944 vrij. In de Hongerwinter van 1944–1945 leden mensen in het nog bezette westen van Nederland honger.',['Een naam op straat','Een gezicht op een schoolfoto'],'Mesch · De begroeting','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. Kies elk een ander spoor naar Maastricht.');
- const detail=v[12]?'Op de foto van de Joodse school uit 1942 zit Wita vooraan in het midden.':'Wita Schmidt woonde aan de Capucijnenstraat 96 in Maastricht. Daar ligt haar struikelsteen.';
- if(n===13)return page(v[12]?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was een Joods meisje. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Vergelijk jullie vondsten'],'Maastricht · Herdenken','Een Stolperstein is een steen in de stoep die een slachtoffer van de nazi’s bij naam herdenkt. '+(v[12]?'Vraag 3 · Wat voegt een klassenfoto aan een naam toe?':'Vraag 3 · Waarom zou de steen juist op deze plek liggen?'));
- return {...page(road?'herstel':'hongerwinter','Vieren en herdenken','Vergelijk jullie platen met de begroeting in Mesch. Wat veranderde er door de bevrijding? Waarom herdenken we Wita?',[],road?'Nederland na de oorlog · 1945 · Vraag 4':'West-Nederland · Hongerwinter 1944–1945 · Vraag 4'),facts:['Bevrijding · '+second(),'Vrijheid · '+['Het gezin kon naar buiten. Was de angst meteen weg?','De bewoners kregen hun café terug. Konden ze meteen gasten ontvangen?','De meester kon een Amerikaan verwelkomen. Wat was er thuis nog anders?','De zaal was weer van de bewoners. Wat konden ze nu zelf beslissen?'][r],'Herdenken · '+detail]};
+ ][r][v[8]][v[9]];
+ if(n===11)return page('begroeting-deuropening','Wie zie je niet?',bridge+' Mesch is vrij. Kijk door de deuropening. Wat zou je missen als je alleen de begroeting zag?',['Kijk verder dan Mesch'],'Mesch · 12 september 1944');
+ if(n===12)return page('limburg','Bijna een half jaar later','In Mesch was de bezetting voorbij. Verder naar het noorden hielden Duitse troepen de geallieerden tegen. Langs de Maas lag het front maandenlang stil. Pas op 3 maart 1945 werd ook Arcen bevrijd.',road?['Bekijk de straat na de oorlog','Ga mee naar een leeg huis']:['Wacht bij de gaarkeuken','Volg een hongertocht'],'Limburg · Van zuid naar noord',road?'Wat troffen mensen aan toen ze terugkwamen?':'Hoe kwamen mensen in het bezette westen aan eten?');
+ const choice=road*2+v[12];
+ const aftermath=[
+ ['hongerwinter','Wachten met een lege pan','In het bezette westen stokte het vervoer van voedsel en brandstof. Gezinnen stonden met hun pan in de rij bij een gaarkeuken. Hoeveel eten zouden ze mee naar huis krijgen?','Een gaarkeuken deelde eten uit.','Mensen wachten met lege pannen in de winterkou.'],
+ ['hongertocht','Op zoek naar eten','In het bezette westen kwam te weinig voedsel aan. Mensen liepen soms dagen naar boerderijen. Ze ruilden bijvoorbeeld beddengoed voor aardappelen. Wat als je niets meer te ruilen had?','Mensen trokken naar boeren om eten te ruilen.','Een vrouw duwt haar fiets met een zak over een winterse weg.'],
+ ['herstel','Terug in de straat','De oorlog was voorbij. In sommige straten waren de huizen onbewoonbaar. Wie uit een kamp of van een onderduikadres terugkwam, kon soms nergens terecht. Wat had je dan als eerste nodig?','Niet iedereen had nog een huis om naar terug te keren.','Mensen met bagage in een verwoeste straat.'],
+ ['thuiskomst','De deur gaat open','Sommige mensen kwamen na de bevrijding terug uit een kamp of van een onderduikadres. Hun huis was leeg of er woonden anderen. Vaak wisten ze nog niet wie van hun familie had overleefd.','Een huis terugvinden betekende nog niet dat je je familie terugzag.','Een vrouw met een koffer staat in de deuropening van een lege kamer.']
+ ][choice];
+ if(n===13)return {...page(aftermath[0],aftermath[1],aftermath[2],[road?'Bekijk een klassenfoto uit Maastricht':'Lees een naam in Maastricht'],road?'Nederland · Na de oorlog, 1945':'West-Nederland · Hongerwinter 1944–1945','Vertel straks je maatje welk probleem jij zag.'),alt:aftermath[4]};
+ const detail=road?'Op de foto van de Joodse school uit 1942 zit Wita vooraan in het midden.':'Wita Schmidt woonde aan de Capucijnenstraat 96 in Maastricht. Daar ligt haar struikelsteen.';
+ if(n===14)return page(road?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was Joods. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Leg jullie verhalen naast elkaar'],'Maastricht · Wie we missen','Een Stolperstein herinnert aan een slachtoffer van de nazi’s. '+(road?'Vraag 3 · Wat vertelt deze foto dat een naam alleen niet vertelt?':'Vraag 3 · Waarom ligt deze steen bij haar vroegere huis?'));
+ return {...page('herdenking','Wat geven we door?','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. Welk verhaal bewaren jullie voor kinderen over honderd jaar?',[],'Samen · Vraag 4 op papier'),alt:'Een hand legt een witte roos bij een monument.',facts:['Bevrijding · '+second(),'Vrijheid · '+aftermath[3],'Herdenken · '+detail]};
 }
 const plateCache=new Map();
 function preparePlate(url){
@@ -504,20 +512,21 @@ function render(focus=false){
  stopReading();resetPlateView();
  const film=state.phase==='film',p=$('panel'),n=state.steps.length;
  $('cinema').hidden=!film;
- $('frame').classList.toggle('memoryD',!film&&n===13);$('view').hidden=false;
+ $('frame').classList.toggle('memoryD',!film&&[12,14].includes(n));$('view').hidden=false;
  for(const name of ['panel','toolbar','counter','legend'])$(name).hidden=film;
  $('arrival').hidden=$('walk').hidden=true;
  $('wind').textContent=state.sound?'Geluid uit':'Geluid aan';
  stopDocumentary();
  if(film){quiet();$('cover').hidden=false;$('documentary').hidden=$('filmTools').hidden=true;setPlate(opening,'Mesch vanuit de lucht');return}
  const s=route15(state.steps);
- state.phase=n===14?'end':'scene';state.scene=s.id||null;
- if(n===13)quiet();else ambience();$('legend').textContent=n===13?'Bron · Struikelsteentjes Maastricht':'Reconstructie · gesprekken zijn verbeeld';
- $('counter').textContent=n===14?'✓ Reis afgerond':(n+1)+' / 15';
- p.className='panel'+(n===14?' endpanel':[3,10,11].includes(n)?' talking':'');
- panelContent(s.tag,s.title,s.body,[3,10,11].includes(n));
+ state.phase=n===15?'end':'scene';state.scene=s.id||null;
+ if(n>=12)quiet();else ambience();$('legend').textContent=n===12?'Schematische kaart':n===14?'Bron · Struikelsteentjes Maastricht':'Reconstructie · gesprekken zijn verbeeld';
+ $('counter').textContent=n===15?'✓ Reis afgerond':(n+1)+' / 16';
+ p.className='panel'+(n===15?' endpanel':[3,9,10].includes(n)?' talking':'');
+ panelContent(s.tag,s.title,s.body,[3,9,10].includes(n));
  if(s.note){const note=document.createElement('p');note.className='remembered';note.textContent=s.note;p.append(note)}
- if(n===13){const link=document.createElement('a');link.className='sourceD';link.href='https://www.struikelsteentjes-maastricht.nl/wp-content/uploads/2021/11/b21898_att-schmidt.pdf';link.target='_blank';link.rel='noopener';link.textContent=state.steps[12]?'Klassenfoto · collectie H. Dello ↗':'Steen · Struikelsteentjes Maastricht ↗';p.append(link)}
+ if(n===12){const a=document.createElement('a');a.className='sourceD';a.href='https://ons.limburgsmuseum.nl/onderwerp/bezetting-en-bevrijding-van-limburg/261245';a.target='_blank';a.rel='noopener';a.textContent='Bron · Limburgs Museum ↗';p.append(a)}
+ if(n===14){const link=document.createElement('a');link.className='sourceD';link.href='https://www.struikelsteentjes-maastricht.nl/wp-content/uploads/2021/11/b21898_att-schmidt.pdf';link.target='_blank';link.rel='noopener';link.textContent=state.steps[0]?'Klassenfoto · collectie H. Dello ↗':'Steen · Struikelsteentjes Maastricht ↗';p.append(link)}
  if(s.facts){
  const facts=document.createElement('div');facts.className='evidence';
  s.facts.forEach((f,i)=>{const item=document.createElement('div');item.className='item';item.textContent=(i+1)+' · '+f;facts.append(item)});p.append(facts);p.append(addButton("Praatplaat en museum",museumD,true))
@@ -532,7 +541,7 @@ function render(focus=false){
  box.append(btn)
  });p.append(box)
  }
- setPlate(s.image,n===13?s.body:n===14?(state.steps[0]?'Mensen met koffers in een verwoeste straat in Nederland na de oorlog.':'Mensen met lege kommen wachten in de Hongerwinter.'):n===12?'Vanuit het café kijkt een vrouw met een borstel naar een soldaat die een dorpsbewoner de hand schudt.':s.image.endsWith('cafe-verbandtafel.webp')?'Schaar en verband op een cafétafel, met een kopje en een veldbed op de achtergrond.':s.title).then(ok=>{if(!ok)return;
+ setPlate(s.image,s.alt||([12,14].includes(n)?s.body:n===11?'Vanuit het café kijkt een vrouw met een borstel naar een soldaat die een dorpsbewoner de hand schudt.':s.image.endsWith('cafe-verbandtafel.webp')?'Schaar en verband op een cafétafel, met een kopje en een veldbed op de achtergrond.':s.title)).then(ok=>{if(!ok)return;
  if(focus)p.querySelector('h2').focus({preventScroll:true});
  s.opts.forEach((_,i)=>preparePlate(route15(state.steps.concat(i)).image).catch(()=>{}))
  });
@@ -545,12 +554,12 @@ function museumD(){
  const assignments=[
  ['D-Day','Leg 6 juni en 12 september 1944 op een tijdlijn. Welk deel van de opmars ontbreekt tussen Normandië en Mesch?'],
  ['Hongerwinter','Vergelijk de straat in Mesch met een bron over voedsel in het westen. Hoe konden vrijheid en honger tegelijk bestaan?'],
- ['Bevrijding van Limburg','Zoek een andere Limburgse plaats die later vrij werd. Zet de twee plaatsen met hun bevrijdingsdatum op een kaart.'],
+ ['Bevrijding van Limburg','Vergelijk Mesch en Arcen. Waarom hield de opmars bij de Maas op? Zoek een spoor van die strijd in je eigen regio.'],
  ['Leven na de oorlog','Vergelijk de schoonmaak of de keldernacht met een verhaal over thuiskomen na de oorlog. Wat kon iemand herstellen en welk verlies bleef?'],
  ['Stolpersteine','Combineer het adres van Wita met de schoolfoto. Welke herinnering aan haar leven wil je aan een voorbijganger meegeven?'],
- ['Herdenken','Vergelijk de bloemen op de praatplaat met de steen voor Wita. Wat kun je met elk van deze manieren van herdenken vertellen?']
+ ['Herdenken','Vergelijk de schoolfoto uit 1942 met de later gelegde steen. Wat vertelt elk over Wita en over de tijd waarin het is gemaakt?']
  ];
- modal('Van Mesch naar jullie museum','<p>Bekijk de praatplaat één minuut in stilte. Noteer drie details, één verschil tussen bevrijding en herdenken en één eigen vraag.</p><p><a target="_blank" rel="noopener" href="'+lessonURL+'">Open de praatplaat van les D ↗</a></p><label for="groepD">Kies jullie onderzoekskaart</label> <select id="groepD" style="font:inherit;background:#203832;color:white;padding:.35em;max-width:100%"><option value="">Onderwerp uit de les</option>'+assignments.map(([title],i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')+'</select><p id="onderzoekD" aria-live="polite"></p><p>Beantwoord de drie kaartvragen en jullie eigen vraag met een bron. Maak een schets en een tekst voor bezoekers. Vertel wat ze zien, wat er gebeurde en waarom dat ertoe doet.</p>');
+ modal('Van Mesch naar jullie museum','<p>Bekijk de praatplaat één minuut in stilte. Noteer drie details, één verschil tussen bevrijding en herdenken en één eigen vraag.</p><p><a target="_blank" rel="noopener" href="'+lessonURL+'">Open de praatplaat van les D ↗</a></p><label for="groepD">Kies jullie onderzoekskaart</label> <select id="groepD" style="font:inherit;background:#203832;color:white;padding:.35em;max-width:100%"><option value="">Onderwerp uit de les</option>'+assignments.map(([title],i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')+'</select><p id="onderzoekD" aria-live="polite"></p><p>Lees de rijke leestekst. Beantwoord de drie kaartvragen en jullie eigen vraag met een bron. Deel twee ontdekkingen met de klas. Maak een schets en een tekst voor bezoekers. Vertel wat ze zien, wat er gebeurde en waarom dat ertoe doet.</p>');
  $('groepD').onchange=e=>{
   const i=e.target.value;
   const fromRoute=[state.steps[0]?'Je kwam via de wei bij de grens.':'Je kwam via de boomgaard bij de grens.','Jij zag de begroeting in Mesch.',facts[0],facts[0],facts[2],facts[2]];
@@ -655,7 +664,7 @@ function modal(title,html){
 }
 function closeModal(){for(const e of $('frame').children)e.inert=false;$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
 function teacher(){
- modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Verdeel bij de begroeting de twee sporen over het tweetal. Bespreek waarom we op 4 mei herdenken en op 5 mei vrijheid vieren.</p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Wita Schmidt is een historische persoon. Haar steen in Maastricht is een afzonderlijk voorbeeld van herdenken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.struikelsteentjes-maastricht.nl/namenlijst/schmidt-wita/">Wita Schmidt · Struikelsteentjes Maastricht ↗</a></p>');
+ modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Boomgaard · militairen, Hongerwinter en steen. Wei · bewoners, thuiskomst en schoolfoto. Laat beide leerlingen één bron toelichten. Bespreek waarom we op 4 mei herdenken en op 5 mei vrijheid vieren.</p><p>Print voor de les · <a target="_blank" rel="noopener" href="Mesch-Les-D-Werkblad.pdf">Werkblad</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Leerkracht.pdf">Handleiding</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Onderzoek.pdf">Onderzoek</a></p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Wita Schmidt is een historische persoon. Haar steen in Maastricht is een afzonderlijk voorbeeld van herdenken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.struikelsteentjes-maastricht.nl/namenlijst/schmidt-wita/">Wita Schmidt · Struikelsteentjes Maastricht ↗</a></p>');
  $('modal').append(addButton('Nieuwe presentatie',confirmReset))
 }
 function confirmReset(){
