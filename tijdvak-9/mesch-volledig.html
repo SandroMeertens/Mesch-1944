@@ -298,6 +298,17 @@
 .bronZoom p{margin:.45em 0;font-size:clamp(13px,1.3vw,20px)}
 .bronZoom button{margin:auto;justify-content:center;max-width:26em}
 @media(max-height:500px){.bronZoom img{height:55dvh}.beeldD img{height:38px}}
+</style><style>
+@media(max-aspect-ratio:4/3){
+.frame:not(.arriving) #panel.panel:not(.endpanel){padding:.68em .9em;gap:.32em;line-height:1.32}
+.frame:not(.arriving) #panel.panel h2{font-size:1.48em;line-height:1.08}
+#panel.panel .dialogue{font-size:1.05em;line-height:1.32}
+#panel.panel .choices{gap:.32em}
+#panel.panel .choice{padding:.52em .7em;min-height:44px;line-height:1.22}
+#panel.panel .remembered{margin:0;padding-block:.12em}
+.frame:not(.arriving) #panel.endpanel{top:12%;max-height:86%;padding:.55em .8em;gap:.28em}
+.frame:has(.endpanel) #counter,.frame:has(.endpanel) #legend{display:none}
+}
 </style></head>
 <body><main id="frame" class="frame"><img id="plate" class="plate" alt="" src="beelden/vogelvlucht.webp"><div class="shade"></div><div id="hotspots" class="hotspots" role="group" aria-label="Aanklikbare details in de schildering"></div><span class="loading-note" aria-hidden="true">Beeld laden…</span><div class="toolbar" id="toolbar" hidden><span class="brand">Mesch 1944</span><div class="tools"><button class="tool" id="wind" hidden>Geluid aan</button><button class="tool" id="listen" aria-label="Lees de huidige scène hardop"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> Luister</button><button class="tool" id="view">Bekijk plaat</button><button class="tool" id="fullscreen">Volledig scherm</button><button class="tool" id="teacher">Leerkracht</button></div></div><section class="arrival" id="arrival" aria-label="Dorpsstraat" hidden><div class="arrival-note"><span class="eyebrow">Mesch · 12 september 1944</span><h1>Kijk rond in het dorp</h1><p>Loop naar een plek in het dorp. Pas daar ontdek je wie je ontmoet.</p><div id="arrivalFallback" class="arrival-fallback" hidden></div></div></section><section id="walk" hidden aria-live="polite"></section><div id="panel" class="panel" aria-live="polite" hidden></div><div id="counter" class="counter" hidden></div><span class="legend" id="legend" hidden>Historische reconstructie</span>
 <section id="cinema" aria-label="Documentaireopening"><div id="documentary" class="documentary" hidden><img class="doc-image doc-aerial" id="docAerial" src="beelden/vogelvlucht.webp" alt="Verbeelde vogelvlucht over Mesch"><img class="doc-image doc-street" id="docStreet" src="beelden/pad0.webp" alt="Weiland bij de grens"><img class="doc-image" id="soldier" src="beelden/portret-james.webp" alt="James aan de dorpsrand"><div class="doc-vignette"></div><div class="doc-location">MESCH · ZUID-LIMBURG · 1944</div><div class="doc-caption" aria-live="polite"><h2 id="docTitle"></h2><p id="docSubtitle"></p></div><div class="doc-reconstruction">Historische reconstructie · geen archieffilm</div></div><div id="cover" class="center"><div class="opening"><span class="eyebrow">12 september 1944 · Zuid-Limburg</span><h1>Mesch 1944</h1><p>Voorbij de grens · Vier verhalen uit één dorp</p><button hidden id="clip78" title="Kies een eigen video voor de introductie op dit apparaat">James · eigen video</button><input type="file" id="file78" accept="video/mp4,video/webm" hidden><button id="play" class="choice primary">Start de reis</button><button id="skip" class="secondary">Begin bij de grens</button><p class="notice" id="filmStatus" role="status"></p></div></div><div id="filmTools" class="filmtools" hidden><span class="doc-time"><progress id="docProgress" value="0" max="25" aria-label="Voortgang documentaire"></progress><span id="docClock">0:00 / 0:25</span></span><button class="tool" id="pause">Pauze</button><button class="tool" id="mute">Geluid uit</button><button class="tool" id="skipPlaying">Naar de grens →</button></div></section>
@@ -459,21 +470,47 @@ function route15(v){
  const interview=get('4-'+(1+v[10])+'-onderzoek'),person=ROLES[interview.role].name;
  const exchanges=[
  [
- ['James','‘Toen ik hier aankwam, leek het huis leeg.’',['Wie zag je bij de school?','Hoorde je de mensen beneden?'],['‘Een man rende naar buiten. Ik keek naar hem en miste wat er achter het raam gebeurde. Wie kon mij wel zien?’','‘Nee. Mijn laarzen maakten lawaai. Ik wist niet eens dat er iemand onder de vloer zat. Wat hoorden zij van mij?’']],
- ['De cafébewoonster','‘Buiten zwaaiden de buren. Ik stond met een emmer in de deuropening. Wanneer kon ik weer gasten ontvangen?’',['Kon je de school zien?','Was het werk toen klaar?'],['‘Ik zag de mensen bij mijn deur. Wie bij de school binnen bleef, kon ik niet zien. Wat heb jij daar ontdekt?’','‘Klaar? Ik had de emmer nog in mijn hand. Zag je vanaf de weg hoeveel er nog moest gebeuren?’']]
+ ['James',['Wie zag je bij de school?','Hoorde je de mensen beneden?'],['‘Een man rende naar buiten. Ik keek naar hem en miste wat er achter het raam gebeurde. Wie kon mij wel zien?’','‘Nee. Mijn laarzen maakten lawaai. Ik wist niet eens dat er iemand onder de vloer zat. Wat hoorden zij van mij?’']],
+ ['De cafébewoonster',['Kon je de school zien?','Was het werk toen klaar?'],['‘Ik zag de mensen bij mijn deur. Wie bij de school binnen bleef, kon ik niet zien. Wat heb jij daar ontdekt?’','‘Klaar? Ik had de emmer nog in mijn hand. Zag je vanaf de weg hoeveel er nog moest gebeuren?’']]
  ],[
- ['James','‘Vanaf de straat leek het een gewoon café.’',['Wat verwachtte je binnen?','Wat viel je op bij de deur?'],['‘Koffie, stoelen, iemand achter de bar. Ik had geen idee wat er gebeurd was. Wat vond jij binnen?’','‘Er stak een rol verband uit haar schort. Wat zag je naast die rol? Waarom zou dat in een café liggen?’']],
- ['Het meisje','‘Vroeger zat ik met mijn vader altijd aan dezelfde tafel.’',['Wat betekent vrijheid voor jou?','Herken je de spullen?'],['‘Met mijn vader naar het café lopen en weer aan onze tafel zitten. Wat zou jij als eerste doen?’','‘Zo’n schaar hebben wij ook. Waarom weet jij dat ze hier ook gewonden hielpen?’']]
+ ['James',['Wat verwachtte je binnen?','Wat viel je op bij de deur?'],['‘Koffie, stoelen, iemand achter de bar. Ik had geen idee wat er gebeurd was. Wat vond jij binnen?’','‘Er stak een rol verband uit haar schort. Wat zag je naast die rol? Waarom zou dat in een café liggen?’']],
+ ['Het meisje',['Wat betekent vrijheid voor jou?','Herken je de spullen?'],['‘Met mijn vader naar het café lopen en weer aan onze tafel zitten. Wat zou jij als eerste doen?’','‘Zo’n schaar hebben wij ook. Waarom weet jij dat ze hier ook gewonden hielpen?’']]
  ],[
- ['Het meisje','‘Er bleef een Amerikaanse soldaat bij ons slapen.’',['Was dat James?','Waar sliepen jullie?'],['‘Ik heb zijn naam niet gehoord. Hoe zou je kunnen nagaan wie het was?’','‘We gingen weer naar de kelder. Ik vond het vreemd dat hij boven sliep. Had je dat verwacht?’']],
- ['De cafébewoonster','‘Ik wil de soldaat iets aanbieden, maar hij spreekt mijn taal niet.’',['Hoe weet je of hij je begrijpt?','Kun je het laten zien?'],['‘Hij knikte toen ik iets vroeg. Misschien was hij gewoon beleefd. Hoe zou jij dat controleren?’','‘Ik houd een kopje omhoog. Dan kan hij het aanwijzen. Hoe maakte jij iets duidelijk?’']]
+ ['Het meisje',['Was dat James?','Waar sliepen jullie?'],['‘Ik heb zijn naam niet gehoord. Hoe zou je kunnen nagaan wie het was?’','‘We gingen weer naar de kelder. Ik vond het vreemd dat hij boven sliep. Had je dat verwacht?’']],
+ ['De cafébewoonster',['Hoe weet je of hij je begrijpt?','Kun je het laten zien?'],['‘Hij knikte toen ik iets vroeg. Misschien was hij gewoon beleefd. Hoe zou jij dat controleren?’','‘Ik houd een kopje omhoog. Dan kan hij het aanwijzen. Wat hielp bij de school?’']]
  ],[
- ['De cafébewoonster','‘De zaal is weer van ons. Maar ik kan nog geen gasten ontvangen.’',['Wat kun je nu zelf beslissen?','Waar begin je mee?'],['‘Ik bepaal weer waar de tafels staan. Straks zitten de buren hier weer. Wat zou jij als eerste willen terugkrijgen?’','‘Eerst de vloer schoon en het verband weg. Wat zou jij een bezoeker over die spullen vertellen?’']],
- ['Het meisje','‘Terwijl jij langs het café liep, zat ik beneden.’',['Wat kon ik niet zien?','Wat zag jij van buiten?'],['‘Ons gezin. Je liep vlak langs ons en wist van niets. Wie mis je nog meer op straat?’','‘Ik zag een streep licht langs het luik. Kon jij vanaf de straat zien wie er beneden zat?’']]
+ ['De cafébewoonster',['Wat kun je nu zelf beslissen?','Waar begin je mee?'],['‘Ik bepaal weer waar de tafels staan. Straks zitten de buren hier weer. Wat zou jij als eerste willen terugkrijgen?’','‘Eerst de vloer schoon en het verband weg. Wat zou jij een bezoeker over die spullen vertellen?’']],
+ ['Het meisje',['Wat kon ik niet zien?','Wat zag jij van buiten?'],['‘Ons gezin. Je liep vlak langs ons en wist van niets. Wie mis je nog meer op straat?’','‘Ik zag een streep licht langs het luik. Kon jij vanaf de straat zien wie er beneden zat?’']]
  ]][r][v[10]];
- if(n===11)return card(interview,exchanges[2],exchanges[0]+' · verbeeld gesprek',exchanges[1],'Vraag door');
+ const openings=[
+  [
+   ['‘Je hoorde stappen? Ik dacht dat de school leeg was.’','‘Je keek door het gordijn? Ik zag niemand achter het raam.’'],
+   ['‘Jij hoorde stappen. Ik hoorde de buren juichen terwijl ik nog stond te poetsen.’','‘Hoeveel zag je door die kier? Vanaf mijn deur zag ik vooral de buren.’']
+  ],[
+   ['‘Scharen, zeg je? Vanaf de straat leek het een gewoon café.’','‘Verband onder de tafel? Van buiten leek het een gewoon café.’'],
+   ['‘Je vond daar scharen? Vroeger zat ik met papa altijd aan dezelfde tafel.’','‘Onder die tafel lag verband? Ik zat hier vroeger met papa.’']
+  ],[
+   ['‘Je zag hem bij de school? Bij ons bleef een Amerikaan slapen.’','‘Jij zag de tekening. Ik zag een Amerikaan die bij ons bleef slapen.’'],
+   ['‘Met woorden lukte het nauwelijks. Hoe bied ik hem nu koffie aan?’','‘Hij tekende voor de meester. Hoe bied ik hem zonder woorden koffie aan?’']
+  ],[
+   ['‘De stoelen kan ik rechtzetten. Maar gasten ontvangen? Dat lukt nog niet.’','‘De kopjes staan er nog. Toch kan ik nog geen koffie schenken.’'],
+   ['‘Jij zag de stoelen in het café. Ik zat in de kelder bij de school.’','‘Jij zag de kopjes in het café. Ik zag vanuit onze kelder bijna niets.’']
+  ]
+ ][r][v[10]][v[5]];
+ if(n===11)return card(interview,exchanges[1],exchanges[0]+' · verbeeld gesprek',openings,'Vraag door');
+ const recall= r===2 && !v[10] ? (v[11]?'Vergelijk het bed met de kelder.':'Is James een bron of een spelpersonage?')
+ :r===2 ? (v[5]?'Denk aan de tekening.':'Denk aan het gebaar bij de school.')
+ :r===3 && v[10] ? 'Wat kon je zelf niet zien?'
+ :r===1 && v[10] && !v[11] ? 'Noem iets uit je eigen leven.'
+ :r===0 && v[10] && v[11] ? 'Kijk naar de emmer.'
+ :[
+  ['Denk aan het gezin in de kelder.','Denk aan het zicht vanaf de trap.'],
+  ['Denk aan de natte vloer.','Denk aan de spullen in de kast.'],
+  ['Denk aan de inkt van de meester.','Denk aan de ruil met de soldaat.'],
+  ['Denk aan de bedden in de zaal.','Denk aan de spullen op tafel.']
+ ][r][v[7]];
  const reply=SCENES[interview.options[v[11]].to];
- if(n===12)return card(reply,['Bekijk de begroeting'],exchanges[0]+' · verbeeld gesprek',exchanges[3][v[11]],exchanges[2][v[11]],'Geef mondeling antwoord. Gebruik één detail van jouw route.');
+ if(n===12)return card(reply,[road?'Kijk vanuit de cafédeur':'Bekijk de begroeting op straat'],exchanges[0]+' · verbeeld gesprek',exchanges[2][v[11]],exchanges[1][v[11]],'Antwoord hardop. '+recall);
  const bridge=[
  [['James zag de meester buiten. Het gezin beneden bleef uit beeld.','James hoorde de mensen in de kelder niet.'],['De vrouw zag de mensen bij haar deur. Het gezin bij de school bleef buiten beeld.','Vanaf de straat zag je het werk in de zaal niet.']],
  [['James dacht aan koffie. Binnen staat de emmer nog klaar.','Het verband vertelt een ander verhaal dan de begroeting buiten.'],['Het meisje denkt aan haar plek aan tafel. Binnen is de vrouw nog aan het werk.','Het meisje herkent een voorwerp. Jij weet waarom het hier lag.']],
