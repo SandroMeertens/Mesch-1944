@@ -284,6 +284,18 @@
 </style><style>
 #retryPlate{position:absolute;z-index:6;left:4%;top:20%;background:#213b33;color:#fff}
 @media(max-aspect-ratio:4/3){#retryPlate{top:17%;left:50%;transform:translateX(-50%);white-space:nowrap}}
+</style><style>
+#panel .evidence .item:not(.away79){display:flex;align-items:center;gap:.6em;padding:.35em .5em}
+.beeldD{position:relative;flex:0 0 23%;border:1px solid #d6bd89;background:#121b19;cursor:zoom-in;padding:0;border-radius:3px;overflow:hidden}
+.beeldD img{display:block;width:100%;height:clamp(44px,7.8vh,95px);object-fit:cover}
+.item:last-child .beeldD img{object-fit:contain}
+.beeldD:after{content:'+';position:absolute;bottom:0;right:0;padding:0 4px;background:#102019dc;color:white;font-size:15px}
+.bronZoom{background:#12221f;color:#fff4db;max-width:96vw;max-height:96dvh;padding:12px;border:1px solid #c9ab72;margin:auto;text-align:center}
+.bronZoom::backdrop{background:#07120ff2}
+.bronZoom img{display:block;width:90vw;height:68dvh;object-fit:contain;cursor:zoom-out}
+.bronZoom p{margin:.45em 0;font-size:clamp(13px,1.3vw,20px)}
+.bronZoom button{margin:auto;justify-content:center;max-width:26em}
+@media(max-height:500px){.bronZoom img{height:55dvh}.beeldD img{height:38px}}
 </style></head>
 <body><main id="frame" class="frame"><img id="plate" class="plate" alt="" src="beelden/vogelvlucht.webp"><div class="shade"></div><div id="hotspots" class="hotspots" role="group" aria-label="Aanklikbare details in de schildering"></div><span class="loading-note" aria-hidden="true">Beeld laden…</span><div class="toolbar" id="toolbar" hidden><span class="brand">Mesch 1944</span><div class="tools"><button class="tool" id="wind" hidden>Geluid aan</button><button class="tool" id="listen" aria-label="Lees de huidige scène hardop"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg> Luister</button><button class="tool" id="view">Bekijk plaat</button><button class="tool" id="fullscreen">Volledig scherm</button><button class="tool" id="teacher">Leerkracht</button></div></div><section class="arrival" id="arrival" aria-label="Dorpsstraat" hidden><div class="arrival-note"><span class="eyebrow">Mesch · 12 september 1944</span><h1>Kijk rond in het dorp</h1><p>Loop naar een plek in het dorp. Pas daar ontdek je wie je ontmoet.</p><div id="arrivalFallback" class="arrival-fallback" hidden></div></div></section><section id="walk" hidden aria-live="polite"></section><div id="panel" class="panel" aria-live="polite" hidden></div><div id="counter" class="counter" hidden></div><span class="legend" id="legend" hidden>Historische reconstructie</span>
 <section id="cinema" aria-label="Documentaireopening"><div id="documentary" class="documentary" hidden><img class="doc-image doc-aerial" id="docAerial" src="beelden/vogelvlucht.webp" alt="Verbeelde vogelvlucht over Mesch"><img class="doc-image doc-street" id="docStreet" src="beelden/pad0.webp" alt="Weiland bij de grens"><img class="doc-image" id="soldier" src="beelden/portret-james.webp" alt="James aan de dorpsrand"><div class="doc-vignette"></div><div class="doc-location">MESCH · ZUID-LIMBURG · 1944</div><div class="doc-caption" aria-live="polite"><h2 id="docTitle"></h2><p id="docSubtitle"></p></div><div class="doc-reconstruction">Historische reconstructie · geen archieffilm</div></div><div id="cover" class="center"><div class="opening"><span class="eyebrow">12 september 1944 · Zuid-Limburg</span><h1>Mesch 1944</h1><p>Voorbij de grens · Vier verhalen uit één dorp</p><button hidden id="clip78" title="Kies een eigen video voor de introductie op dit apparaat">James · eigen video</button><input type="file" id="file78" accept="video/mp4,video/webm" hidden><button id="play" class="choice primary">Start de reis</button><button id="skip" class="secondary">Begin bij de grens</button><p class="notice" id="filmStatus" role="status"></p></div></div><div id="filmTools" class="filmtools" hidden><span class="doc-time"><progress id="docProgress" value="0" max="25" aria-label="Voortgang documentaire"></progress><span id="docClock">0:00 / 0:25</span></span><button class="tool" id="pause">Pauze</button><button class="tool" id="mute">Geluid uit</button><button class="tool" id="skipPlaying">Naar de grens →</button></div></section>
@@ -422,7 +434,7 @@ function route15(v){
  [['De vrouw mag weer zelf beslissen over haar zaal.','De vrouw moet eerst de zaal opruimen.'],['Het meisje in de kelder bleef uit het zicht.','Het raam laat de straat zien, niet wat er beneden gebeurt.']]
  ][r][v[10]][v[11]];
  if(n===13)return {...page(road?'begroeting-deuropening':'begroeting-straat',road?'Vanuit het café':'Vanaf de straat',bridge+' '+(road?'Kijk langs de vrouw naar buiten. Wat zie je hier binnen dat je maatje op straat kan missen?':'Kijk naar de handdruk en de mensen eromheen. Wat zie je van de vrouw bij het café?'),['Blijf nog even op straat'],'Mesch · 12 september 1944','Onthoud één detail voor je maatje.'),alt:road?'Een vrouw met een borstel kijkt vanuit het café naar de handdruk buiten.':'Een soldaat en een man met een pet schudden elkaar de hand. Een vrouw kijkt vanuit de deur toe.'};
- if(n===14)return {...page('lege-straat','Als de soldaten verder trekken',road?'Buiten is het stil geworden. De bewoners gaan weer naar binnen. Wat zou je vanaf deze plek nog kunnen zien van het werk in het café?':'De patrouille is om de hoek verdwenen. Hier in Mesch is de bezetting voorbij. Waar moeten mensen nog wachten?', ['Bekijk de kaart van Limburg'],'Mesch · Later die dag'),alt:'Een verlaten dorpsstraat met een stoel tegen de gevel en sporen op de keien.'};
+ if(n===14)return {...page('lege-straat','Als de soldaten verder trekken',road?'Buiten is het stil geworden. De bewoners gaan weer naar binnen. Wat zou je vanaf deze plek nog kunnen zien van het werk in het café?':'De patrouille is om de hoek verdwenen. Hier in Mesch is de bezetting voorbij. Waar moeten mensen nog wachten?', ['Bekijk de kaart van Limburg'],'Mesch · Later die dag','Op 5 mei vieren we de vrijheid. Mesch was al op 12 september 1944 vrij.'),alt:'Een verlaten dorpsstraat met een stoel tegen de gevel en sporen op de keien.'};
  if(n===15)return page('limburg','Bijna een half jaar later','In Mesch was de bezetting voorbij. Verder naar het noorden hielden Duitse troepen de geallieerden tegen. Langs de Maas lag het front maandenlang stil. Pas op 3 maart 1945 werd ook Arcen bevrijd.',road?['Bekijk de straat na de oorlog','Ga mee naar een leeg huis']:['Wacht bij de gaarkeuken','Volg een hongertocht'],'Limburg · Van zuid naar noord',road?'Wat troffen mensen aan toen ze terugkwamen?':'Hoe kwamen mensen in het bezette westen aan eten?');
  const choice=road*2+v[15];
  const aftermath=[
@@ -434,8 +446,8 @@ function route15(v){
  if(n===16)return {...page(aftermath[0],aftermath[1],aftermath[2],['Ga naar het Maastricht van nu'],road?'Nederland · Na de oorlog, 1945':'West-Nederland · Hongerwinter 1944–1945','Vertel straks je maatje welk probleem jij zag.'),alt:aftermath[4]};
  if(n===17)return {...page('maastricht-nu','Wie woonde hier?',road?'Je loopt nu door Maastricht. Hier ging Wita naar school. Op een oude klassenfoto staat ze tussen haar klasgenoten.':'Je loopt in Maastricht langs voordeuren en fietsen. Soms vertelt een kleine steen in de stoep wie er achter zo’n deur woonde.',[road?'Zoek Wita op de schoolfoto':'Lees de naam op de steen'],'Maastricht · Nu','De straat is verbeeld. Hierna zie je een echte bron.'),alt:'Een leerling met een gele jas loopt langs geparkeerde fietsen in een hedendaagse straat.'};
  const detail=road?'Op de foto van de Joodse school uit 1942 zit Wita vooraan in het midden.':'Wita Schmidt woonde aan de Capucijnenstraat 96 in Maastricht. Daar ligt haar struikelsteen.';
- if(n===18)return page(road?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was Joods. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Leg jullie verhalen naast elkaar'],'Maastricht · Wie we missen','Een Stolperstein herinnert aan een slachtoffer van de nazi’s. '+(road?'Vraag 3 · Kies een detail dat je aan je maatje kunt beschrijven.':'Vraag 3 · Noteer het adres. Waarom ligt de steen juist daar?'));
- return {...page('herdenking','Wat geven we door?','Op 4 mei herdenken we oorlogsslachtoffers. Op 5 mei vieren we de vrijheid. '+(road?'Vraag je maatje waar Wita’s steen ligt en waarom juist daar.':'Vraag je maatje welk detail op de schoolfoto iets over Wita vertelt.'),[],'Samen · Vraag 4 op papier'),alt:'Een hand legt een witte roos bij een monument.',facts:['Bevrijding · '+second(),'Vrijheid · '+aftermath[3],'Herdenken · '+detail]};
+ if(n===18)return page(road?'wita-klas':'wita-steen','Wita Schmidt',detail+' Wita was Joods. De nazi’s vermoordden haar in 1943 in Sobibor. Ze was 17.',['Leg jullie verhalen naast elkaar'],'Maastricht · Wie we missen','Een Stolperstein herinnert aan een slachtoffer van de nazi’s. Op 4 mei herdenken we oorlogsslachtoffers. '+(road?'Vraag 3 · Kies een detail dat je aan je maatje kunt beschrijven.':'Vraag 3 · Noteer het adres. Waarom ligt de steen juist daar?'));
+ return {...page('herdenking','Wat geven we door?','Kijk één minuut in stilte. Vergelijk dan jullie beelden bij vraag 4. '+(road?'Vraag je maatje waarom Wita’s steen juist daar ligt.':'Wat ziet je maatje op Wita’s schoolfoto?'),[],'Samen · Bekijk je drie beelden'),alt:'Een hand legt een witte roos bij een monument.',facts:['Bevrijding · '+second(),'Vrijheid · '+aftermath[3],'Herdenken · '+detail]};
 }
 const plateCache=new Map();
 function preparePlate(url){
@@ -551,6 +563,19 @@ function panelContent(k,title,body,dialogue=false){
  const p=$('panel');p.innerHTML='<span class="eyebrow">'+escapeHtml(k)+'</span><h2 tabindex="-1">'+escapeHtml(title)+'</h2><p class="'+(dialogue?'dialogue':'')+'">'+escapeHtml(body)+'</p>';return p;
 }
 function resetPlateView(){focusPlate=false;$('frame').classList.remove('focusPlate');$('view').textContent='Bekijk plaat';}
+function routebeelden(steps){
+ return [13,16,18].map(n=>route15(steps.slice(0,n)))
+}
+function vergrootBron(sc,label){
+ const d=document.createElement('dialog');d.className='bronZoom';d.setAttribute('aria-label',label);
+ const img=document.createElement('img');img.src=sc.image;img.alt=sc.alt||sc.body;
+ const caption=document.createElement('p');caption.textContent=label;
+ const close=addButton('Terug naar de drie beelden',()=>d.close(),true);
+ d.append(img,caption,close);d.onclose=()=>d.remove();
+ d.onclick=e=>{if(e.target===d||e.target===img)d.close()};
+ d.onkeydown=e=>e.stopPropagation();
+ document.body.append(d);d.showModal()
+}
 function render(focus=false){
  stopReading();resetPlateView();
  const film=state.phase==='film',p=$('panel'),n=state.steps.length;
@@ -563,7 +588,7 @@ function render(focus=false){
  if(film){quiet();$('cover').hidden=false;$('documentary').hidden=$('filmTools').hidden=true;setPlate(opening,'Mesch vanuit de lucht');return}
  const s=route15(state.steps);
  state.phase=n===19?'end':'scene';state.scene=s.id||null;
- if(n>=15)quiet();else ambience();$('legend').textContent=n===17?'Verbeeld straatbeeld · Maastricht nu':n===15?'Schematische kaart':n===18?'Bron · Struikelsteentjes Maastricht':'Reconstructie · gesprekken zijn verbeeld';
+ if(n>=15)quiet();else ambience();$('legend').textContent=n===19?'Herdenking · geschilderd':n===17?'Verbeeld straatbeeld · Maastricht nu':n===15?'Schematische kaart':n===18?'Bron · Struikelsteentjes Maastricht':'Reconstructie · gesprekken zijn verbeeld';
  $('counter').textContent=n===19?'✓ Reis afgerond':(n+1)+' / 20';
  p.className='panel'+(n===19?' endpanel':[5,11,12].includes(n)?' talking':'');
  panelContent(s.tag,s.title,s.body,[5,11,12].includes(n));
@@ -572,7 +597,16 @@ function render(focus=false){
  if(n===18){const link=document.createElement('a');link.className='sourceD';link.href='https://www.struikelsteentjes-maastricht.nl/wp-content/uploads/2021/11/b21898_att-schmidt.pdf';link.target='_blank';link.rel='noopener';link.textContent=state.steps[0]?'Klassenfoto · collectie H. Dello ↗':'Steen · Struikelsteentjes Maastricht ↗';p.append(link)}
  if(s.facts){
  const facts=document.createElement('div');facts.className='evidence';
- s.facts.forEach((f,i)=>{const item=document.createElement('div');item.className='item';item.textContent=(i+1)+' · '+f;facts.append(item)});p.append(facts);p.append(addButton("Praatplaat en museum",museumD,true))
+ const terug=routebeelden(state.steps);
+ s.facts.forEach((f,i)=>{
+ const sc=terug[i],item=document.createElement('div');item.className='item';
+ const label=i===2?(state.steps[0]?'Klassenfoto uit 1942 · Collectie H. Dello':'Struikelsteen · Struikelsteentjes Maastricht'):sc.title+' · Geschilderde reconstructie';
+ const thumb=document.createElement('button');thumb.className='beeldD';thumb.setAttribute('aria-label','Vergroot '+label);
+ const img=document.createElement('img');img.src=sc.image;img.alt='';thumb.append(img);
+ thumb.onclick=()=>vergrootBron(sc,label);
+ const info=document.createElement('span');info.textContent=f;
+ item.append(thumb);item.append(info);facts.append(item)
+ });p.append(facts);p.append(addButton("Naar de leestekst en het onderzoek",museumD,true))
  }else{
  const box=document.createElement('div');box.className='choices';
  s.opts.forEach((label,i)=>{
@@ -591,6 +625,8 @@ function render(focus=false){
  fit()
 }
 
+const leestekstD='https://drive.google.com/file/d/1V0AZUQRDecatOkzxPhyv7OExwtpZcpWV/view';
+const kaartenD='https://drive.google.com/file/d/1lOdYtrbgkgIyHKc1si2mVBBRuq8ceGjd/view';
 const lessonURL='https://sites.google.com/view/wereldoorlogen/homepage/les-d-8-bevrijding-herinneringen-en-stolpersteine';
 function museumD(){
  const facts=route15(state.steps).facts;
@@ -602,7 +638,7 @@ function museumD(){
  ['Stolpersteine','Combineer het adres van Wita met de schoolfoto. Welke herinnering aan haar leven wil je aan een voorbijganger meegeven?'],
  ['Herdenken','Vergelijk de schoolfoto uit 1942 met de later gelegde steen. Wat vertelt elk over Wita en over de tijd waarin het is gemaakt?']
  ];
- modal('Van Mesch naar jullie museum','<p>Bekijk de praatplaat één minuut in stilte. Noteer drie details, één verschil tussen bevrijding en herdenken en één eigen vraag.</p><p><a target="_blank" rel="noopener" href="'+lessonURL+'">Open de praatplaat van les D ↗</a></p><label for="groepD">Kies jullie onderzoekskaart</label> <select id="groepD" style="font:inherit;background:#203832;color:white;padding:.35em;max-width:100%"><option value="">Onderwerp uit de les</option>'+assignments.map(([title],i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')+'</select><p id="onderzoekD" aria-live="polite"></p><p>Lees de rijke leestekst. Beantwoord de drie kaartvragen en jullie eigen vraag met een bron. Deel twee ontdekkingen met de klas. Maak een schets en een tekst voor bezoekers. Vertel wat ze zien, wat er gebeurde en waarom dat ertoe doet.</p>');
+ modal('Van Mesch naar jullie onderzoek','<p>Welke vraag bleef bij jullie over? Lees de tekst en zoek een zin die helpt om die vraag te beantwoorden.</p><p><a target="_blank" rel="noopener" href="'+leestekstD+'">1 · Lees de rijke leestekst ↗</a></p><p><a target="_blank" rel="noopener" href="'+kaartenD+'">2 · Open de zes onderzoekskaarten ↗</a></p><label for="groepD">Kies het onderwerp van jullie groep</label> <select id="groepD" style="font:inherit;background:#203832;color:white;padding:.35em;max-width:100%"><option value="">Onderwerp uit de les</option>'+assignments.map(([title],i)=>'<option value="'+i+'">'+(i+1)+' · '+title+'</option>').join('')+'</select><p id="onderzoekD" aria-live="polite"></p><p>Gebruik het <a href="Mesch-Les-D-Onderzoek.pdf" target="_blank" rel="noopener">onderzoeksblad</a>. Beantwoord de drie kaartvragen en jullie eigen vraag met een bron. Deel twee ontdekkingen en maak een schets met een museumkaartje.</p><p>Ook onderaan <a href="'+lessonURL+'" target="_blank" rel="noopener">les D ↗</a> vind je beide documenten.</p>');
  $('groepD').onchange=e=>{
   const i=e.target.value;
   const fromRoute=['Na de landing in Normandië duurde het ruim drie maanden voordat de Amerikanen Mesch bereikten.',state.steps[0]?'Vraag je maatje hoe gezinnen aan eten kwamen.':facts[1],'Mesch was vrij op 12 september 1944. Arcen volgde op 3 maart 1945.',state.steps[0]?facts[1]:'Vraag je maatje wat mensen bij thuiskomst aantroffen.',facts[2],facts[2]];
@@ -707,7 +743,7 @@ function modal(title,html){
 }
 function closeModal(){for(const e of $('frame').children)e.inert=false;$('jamesClip')?.pause();inModal=false;ambience();$('overlay').hidden=true;if(previousFocus?.isConnected)previousFocus.focus()}
 function teacher(){
- modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Boomgaard · militairen, Hongerwinter en steen. Wei · bewoners, thuiskomst en schoolfoto. Laat beide leerlingen één bron toelichten. Bespreek waarom we op 4 mei herdenken en op 5 mei vrijheid vieren.</p><p>Print voor de les · <a target="_blank" rel="noopener" href="Mesch-Les-D-Werkblad.pdf">Werkblad</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Leerkracht.pdf">Handleiding</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Onderzoek.pdf">Onderzoek</a></p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Wita Schmidt is een historische persoon. Haar steen in Maastricht is een afzonderlijk voorbeeld van herdenken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.struikelsteentjes-maastricht.nl/namenlijst/schmidt-wita/">Wita Schmidt · Struikelsteentjes Maastricht ↗</a></p>');
+ modal('Mesch · 12 september 1944','<p>Speel in tweetallen op twee schermen. Kies ieder een ander pad. Boomgaard · militairen, Hongerwinter en steen. Wei · bewoners, thuiskomst en schoolfoto. Laat de leerlingen op het eindscherm één minuut stil kijken en vraag 4 samen maken. Bespreek in de klas wat bevrijding voor mensen betekende en waarom we herdenken. Ga direct naar de leestekst.</p><p>Print voor de les · <a target="_blank" rel="noopener" href="Mesch-Les-D-Werkblad.pdf">Werkblad</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Leerkracht.pdf">Handleiding</a> · <a target="_blank" rel="noopener" href="Mesch-Les-D-Onderzoek.pdf">Onderzoek</a></p><p>De route, gesprekken en schilderingen zijn reconstructies. James is een samengesteld personage. Wita Schmidt is een historische persoon. Haar steen in Maastricht is een afzonderlijk voorbeeld van herdenken.</p><p><a href="'+SOURCE+'" target="_blank" rel="noopener">Stichting Eijsdens Verleden · blz. 83–85 ↗</a></p><p><a target="_blank" rel="noopener" href="https://www.struikelsteentjes-maastricht.nl/namenlijst/schmidt-wita/">Wita Schmidt · Struikelsteentjes Maastricht ↗</a></p>');
  $('modal').append(addButton('Nieuwe presentatie',confirmReset))
 }
 function confirmReset(){
