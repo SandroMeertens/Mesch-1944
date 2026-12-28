@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820">
+<rect width="1160" height="820" fill="#faf2dd"/><rect width="1160" height="106" fill="#183c36"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#173c36" font-size="33">
+<text x="45" y="69" fill="#fff5da" font-size="48" font-weight="bold">Van Normandië naar Limburg</text>
+<path stroke="#bfa889" fill="none" stroke-width="3" d="M555 140V723"/>
+<path stroke="#ab4b2f" fill="none" stroke-width="7" d="M72 196V610"/>
+<path fill="#ab4b2f" d="M54 295H90L72 314Z M54 495H90L72 514Z"/>
+<g fill="#ab4b2f" stroke="#faf2dd" stroke-width="5"><circle cx="72" cy="188" r="18"/><circle cx="72" cy="388" r="18"/><circle cx="72" cy="586" r="18"/></g>
+<g font-weight="bold" font-size="43"><text x="116" y="201">Normandië</text><text x="116" y="401">België</text><text x="116" y="599">Mesch</text></g>
+<text x="116" y="250">D-Day · 6 juni 1944</text><text x="116" y="448">september 1944</text><text x="116" y="647">12 september 1944</text>
+<path d="M713 720Q746 634 722 553T773 423Q893 338 817 268T836 130" stroke="#387c90" stroke-width="14" fill="none"/>
+<g fill="#ab4b2f"><circle cx="762" cy="583" r="16"/><circle cx="860" cy="195" r="16"/></g>
+<text x="891" y="209" font-size="43" font-weight="bold">Arcen</text><text x="863" y="260" font-size="30">nog bezet</text>
+<text x="803" y="599" font-size="43" font-weight="bold">Mesch</text><text x="607" y="375" fill="#24637b">Maas</text>
+<path d="M760 540L857 302" stroke-width="6" stroke-dasharray="11 11" stroke="#ab4b2f"/>
+<rect x="630" y="416" width="490" height="75" rx="9" fill="#eed5b3"/><text x="875" y="466" text-anchor="middle" font-weight="bold">Front aan de Maas</text>
+<text x="44" y="783" font-size="27">Najaar 1944  ·  Schematische kaart, niet op schaal</text></g><g fill="#183c36" font-family="DejaVu Sans" font-size="29"><text x="116" y="302">Landing in Frankrijk</text><text x="116" y="503">Op weg naar Limburg</text></g></svg>
