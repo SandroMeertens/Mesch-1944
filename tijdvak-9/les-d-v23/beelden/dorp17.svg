@@ -1,0 +1,9 @@
+<svg viewBox="0 0 720 324" xmlns="http://www.w3.org/2000/svg">
+<rect width="720" height="324" rx="14" fill="#ede5cc"/>
+<path d="M360 325V164L169 84M360 164L548 84" stroke="#fffaf0" stroke-width="58" fill="none"/>
+<g fill="#9ea880"><circle cx="293" cy="68" r="26"/><circle cx="336" cy="46" r="21"/><circle cx="429" cy="68" r="23"/><circle cx="627" cy="207" r="33"/><circle cx="96" cy="226" r="26"/></g>
+<g stroke="#473c32" stroke-width="3"><path fill="#fdf5db" d="M56 96V57l44-33h112v72Z"/><path fill="#525952" d="M56 58l44-34h112l33 34Z"/><path fill="#ad694a" d="M475 96V52h186v44Z"/><path fill="#594a40" d="M464 55l27-31h156l26 31Z"/><path d="M121 96V66h24v30M540 96V66h25v30" fill="#50392c"/></g>
+<path d="M360 225V165L240 114M360 165l120-51" fill="none" stroke="#a1532a" stroke-dasharray="10 7" stroke-width="6"/>
+<g fill="#173c36" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle">
+<text x="132" y="146">Schoolwoning</text><text x="132" y="177" font-size="19">Keuken · kelder</text><text x="586" y="146">Café Van Hoven</text><text x="586" y="177" font-size="19">Deur · zaal</text>
+<circle cx="360" cy="232" r="11"/><text x="360" y="274">Je staat hier</text><text x="360" y="302" font-size="19">Dorpsstraat</text></g></svg>
