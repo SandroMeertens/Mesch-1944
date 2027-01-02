@@ -117,6 +117,12 @@ function advance(idx){
  else{state.scene=o.to;state.visited.push(o.to);const role=SCENES[o.to].role;if(!['remember','freedom','steen','margraten','thuiskomst','winter','maas','west','huis','adres','graf','muur'].includes(o.to)&&!state.people.includes(role))state.people.push(role);}
  save();render(true);
 }
+function clueText(clue){
+ // Houd oudere opgeslagen routes leesbaar en geef iedere aanwijzing een eigen functie.
+ if(clue.id==='d-context' && state.clues.some(c=>c.id==='d-hospital'))
+  return 'Op 12 september kregen de militairen ook de opdracht om in het café slaapplaatsen in te richten.'
+ return clue.text
+}
 function sceneBody(s){
  if(state.reply?.id===s.id)return state.reply.response;
  if(s.id==='b-cup'&&state.exchanges?.['b-return'])return (state.exchanges['b-return'].label===answers['b-return'][0][0]?'‘We begonnen met schoonmaken. Toen pas kon de deur weer open voor de buren.’':'‘Dat zitten kwam pas later. Toen we boven kwamen, zijn we meteen gaan poetsen.’')+' Volgens het verslag lagen er scharen en verband. Hoe kwamen die in een café?'
@@ -174,8 +180,8 @@ function render(focus=false){
   p.classList.add('endpanel');
   setPlate(opening,'Verbeelde vogelvlucht van Mesch');
   const role=ROLES[state.start];
-  p.innerHTML='<span class="eyebrow">Mijn logboek · Reis afgerond</span><h2 tabindex="-1">Jij hebt een deel van het verhaal</h2><p class="endsub">Je ontmoette '+state.people.map(j=>escapeHtml(ROLES[j].name)).join(' en ')+'. Neem deze drie aanwijzingen mee naar je groep.</p><div class="evidence"></div><p class="question">'+escapeHtml(role.question)+'</p><p class="endsub">Jouw code · '+own()+' · Zoek een andere plek.</p><div class="choices"></div>';
-  const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+(c.source?' · blz. 83–85':'')+'</small>'+escapeHtml(c.text);evidence.append(el)});
+  p.innerHTML='<span class="eyebrow">Mijn logboek · Reis afgerond</span><h2 tabindex="-1">Jij hebt een deel van het verhaal</h2><p class="endsub">Je ontmoette '+state.people.map(j=>escapeHtml(j===2?ROLES[j].name:ROLES[j].name.replace(/^./,ch=>ch.toLowerCase()))).join(' en ')+'. Neem deze drie aanwijzingen mee naar je groep.</p><div class="evidence"></div><p class="question">'+escapeHtml(role.question)+'</p><p class="endsub">Jouw code · '+own()+' · Zoek een andere plek.</p><div class="choices"></div>';
+  const evidence=p.querySelector('.evidence');state.clues.forEach(c=>{const el=document.createElement('div');el.className='item';el.innerHTML='<small>'+escapeHtml(c.kind)+(c.source?' · blz. 83–85':'')+'</small>'+escapeHtml(clueText(c));evidence.append(el)});
   p.querySelector('.choices').append(addButton('Samen verder · Les D',group,true));
   $('counter').innerHTML='<span>✓ Reis afgerond</span>';
  }
@@ -308,7 +314,7 @@ function backup52(){
  exportWork()
 }
 function exportWork(){
- const lines=['Mesch 1944 · Les D',state.visited.includes('maas')?'Maasroute':'Voedselroute','https://www.tracelimburg.nl/sites/default/files/maaslandse-monografieen/MM%2038%20def.pdf#page=47','https://www.annefrank.org/nl/timeline/91/hongerwinter-honger-en-kou-in-nederland/',state.groupChosen?topic().name:'Nog geen onderwerp gekozen','Mijn aanwijzingen',...state.clues.map(c=>c.kind+' — '+c.text),SOURCE+'#page=83','Mijn code '+own(),partner()?state.partner+' · '+partner()[1]:'Nog uitwisselen',memorial().source,memorial().url,...(state.groupChosen?[topic().source,topic().url]:[])]
+ const lines=['Mesch 1944 · Les D',state.visited.includes('maas')?'Maasroute':'Voedselroute','https://www.tracelimburg.nl/sites/default/files/maaslandse-monografieen/MM%2038%20def.pdf#page=47','https://www.annefrank.org/nl/timeline/91/hongerwinter-honger-en-kou-in-nederland/',state.groupChosen?topic().name:'Nog geen onderwerp gekozen','Mijn aanwijzingen',...state.clues.map(c=>c.kind+' — '+clueText(c)),SOURCE+'#page=83','Mijn code '+own(),partner()?state.partner+' · '+partner()[1]:'Nog uitwisselen',memorial().source,memorial().url,...(state.groupChosen?[topic().source,topic().url]:[])]
  if(state.prediction)lines.push('Mijn eerste verklaring',state.prediction.question,state.prediction.answer);
  for(const [id,x] of Object.entries(state.exchanges||{}))lines.push('',SCENES[id].title,'Mijn keuze — '+x.label,'In het verhaal — '+x.response)
  lessonPages().forEach(([title,,question],i)=>{if(!state.groupChosen&&i>=4)return;if(i===4)prompts(state.topic).forEach((q,n)=>lines.push('', 'Leskaart · '+(n+1),'Hulpvraag · '+q,notesFor(4)['q'+(n+1)]||'…'));lines.push('',title,question,notesFor(i)[i]||'…');if(extra51[i])lines.push(extra51[i][1],notesFor(i)[extra51[i][0]]||'…')})
